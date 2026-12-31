@@ -13,7 +13,7 @@
       --muted: #655346;
       --brown: #8c6239;
       --brown-dark: #54371d;
-      --gold: #d99b16;
+      --gold: #d99b16; --gold-soft: rgba(217, 155, 22, 0.16);
       --teal: #0f766e;
       --teal-soft: rgba(15, 118, 110, 0.13);
       --border: rgba(140, 98, 57, 0.24);
@@ -31,7 +31,7 @@
       --muted: #cbb9a8;
       --brown: #c9925a;
       --brown-dark: #eab87c;
-      --gold: #f2b830;
+      --gold: #f2b830; --gold-soft: rgba(217, 155, 22, 0.16);
       --teal: #2dd4bf;
       --teal-soft: rgba(45, 212, 191, 0.14);
       --border: rgba(201, 146, 90, 0.26);
@@ -87,19 +87,15 @@
       transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
     .node:hover { border-color: var(--teal); }
-    .node.active {
-      border-color: var(--teal);
-      border-width: 2px;
-      background: var(--teal-soft);
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
-      transform: translateY(-1px);
-    }
+    .node.active { border-color: var(--gold); background: var(--gold-soft); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(217, 155, 22, 0.22); }
     .node .step-num { font-size: 0.72rem; font-weight: 800; color: var(--teal); }
     .node .stage { font-weight: 800; font-size: 1.02rem; margin-top: 2px; }
     .node .tool { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
     .connector { position: relative; width: 28px; height: 2px; background: var(--border); flex-shrink: 0; transition: background-color 0.22s ease; }
     .connector::after { content: "→"; position: absolute; right: -5px; top: -12px; font-size: 16px; color: var(--muted); transition: color 0.22s ease; }
     .connector.active { background: var(--teal); }
+    .connector.active::before { content: ""; position: absolute; top: -3px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); animation: packetX 0.55s linear infinite; }
+    @keyframes packetX { 0% { left: 0; opacity: 1; } 100% { left: 22px; opacity: 0.2; } }
     .connector.active::after { color: var(--teal); }
     @media (max-width: 960px) {
       .flow-wrap { flex-direction: column; align-items: stretch; gap: 6px; }
@@ -273,8 +269,8 @@
     let eventsCount = 1240, timer = null, startTimer = null;
 
     function setStep(s) {
-      nodes.forEach((n, i) => n.classList.toggle('active', i === s));
-      conns.forEach((c, i) => c.classList.toggle('active', i === s - 1));
+      nodes.forEach((n, i) => n.classList.toggle('active', i <= s));
+      conns.forEach((c, i) => c.classList.toggle('active', i < s));
       flowLog.textContent = msgs[s];
     }
 
@@ -328,3 +324,4 @@
   </script>
 </body>
 </html>
+
