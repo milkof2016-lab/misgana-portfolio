@@ -225,11 +225,11 @@
             document.getElementById('kpiRows').textContent = Math.floor(4400 + Math.random()*1100).toLocaleString();
           }
         }
-      }, 650);
+      }, 950);
     }
     nodes.forEach((n,i)=>n.addEventListener('click', ()=>{ clearInterval(timer); sendBtn.disabled=false; setStep(i); }));
     sendBtn.addEventListener('click', ()=>runTrace(true));
-    runTrace(false);
+    setTimeout(() => runTrace(false), 900);
     const chips = [...document.querySelectorAll('.chip')], cards = [...document.querySelectorAll('#projectGrid .card')], search = document.getElementById('projectSearch');
     let cat = 'All';
     function filter() { const q = search.value.trim().toLowerCase(); cards.forEach(c => { c.style.display = ((cat==='All'||c.dataset.cat===cat) && c.textContent.toLowerCase().includes(q)) ? '' : 'none'; }); }
@@ -244,3 +244,4 @@
   </script>
 </body>
 </html>
+
