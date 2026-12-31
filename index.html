@@ -253,26 +253,25 @@
 
     /* Load-time Entrance & Pulse */
     @keyframes nodeEnter {
-      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes btnPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.42); }
       50% { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
     }
-    .flow-wrap.boot .node {
-      opacity: 0;
-      animation: nodeEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .flow-wrap.animating .node {
+      animation: nodeEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .flow-wrap.boot .node[data-step="0"] { animation-delay: 0.06s; }
-    .flow-wrap.boot .node[data-step="1"] { animation-delay: 0.16s; }
-    .flow-wrap.boot .node[data-step="2"] { animation-delay: 0.26s; }
-    .flow-wrap.boot .node[data-step="3"] { animation-delay: 0.36s; }
-    .flow-wrap.boot .node[data-step="4"] { animation-delay: 0.46s; }
+    .flow-wrap.animating .node[data-step="0"] { animation-delay: 0.05s; }
+    .flow-wrap.animating .node[data-step="1"] { animation-delay: 0.14s; }
+    .flow-wrap.animating .node[data-step="2"] { animation-delay: 0.23s; }
+    .flow-wrap.animating .node[data-step="3"] { animation-delay: 0.32s; }
+    .flow-wrap.animating .node[data-step="4"] { animation-delay: 0.41s; }
     #sendEventBtn.ready-pulse { animation: btnPulse 2.2s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .flow-wrap.boot .node, #sendEventBtn.ready-pulse { animation: none !important; opacity: 1 !important; }
+      .flow-wrap.animating .node, #sendEventBtn.ready-pulse { animation: none !important; opacity: 1 !important; }
     }
 
     .log {
@@ -378,7 +377,7 @@
         <button class="btn primary ready-pulse" id="sendEventBtn" type="button">Send an event</button>
       </div>
 
-      <div class="flow-wrap boot" id="flow">
+      <div class="flow-wrap" id="flow">
         <div class="node" data-step="0">
           <div class="step-num">01 · Ingest</div>
           <div class="stage">INGEST</div>
@@ -512,4 +511,137 @@
 
     const flowWrap = document.getElementById('flow');
     const nodes = [...document.querySelectorAll('#flow .node')];
-    const con
+    const conns = [...document.querySelectorAll('#flow .connector')];
+    const flowLog = document.getElementById('flowLog');
+    const sendBtn = document.getElementById('sendEventBtn');
+    let eventsCount = 1240;
+    let pipelineTimer = null;
+    let hasUserInteracted = false;
+
+    const stepMessages = [
+      '01 · INGEST: Oracle DB (ODS) row updated.',
+      '02 · CDC: Debezium LogMiner captured change from redo logs.',
+      '03 · STREAM: Apache Kafka topic delivered ordered event.',
+      '04 · STORE: ClickHouse MergeTree batch materialized.',
+      '05 · SERVE & MONITOR: Superset refreshed; Grafana & cAdvisor healthy.'
+    ];
+
+    function setActiveStep(step) {
+      nodes.forEach((n, idx) => n.classList.toggle('active', idx <= step));
+      conns.forEach((c, idx) => c.classList.toggle('active', idx < step));
+      flowLog.textContent = stepMessages[step];
+    }
+
+    function runPipelineTrace({ updateMetrics = true } = {}) {
+      clearInterval(pipelineTimer);
+      sendBtn.disabled = true;
+      sendBtn.classList.remove('ready-pulse');
+      nodes.forEach(n => n.classList.remove('active'));
+      conns.forEach(c => c.classList.remove('active'));
+
+      let i = 0;
+      pipelineTimer = setInterval(() => {
+        if (i < nodes.length) {
+          setActiveStep(i);
+          i++;
+        } else {
+          clearInterval(pipelineTimer);
+          pipelineTimer = null;
+          if (updateMetrics) {
+            eventsCount += 1;
+            document.getElementById('kpiEvents').textContent = eventsCount.toLocaleString();
+            document.getElementById('kpiLag').textContent = Math.floor(140 + Math.random() * 90);
+            document.getElementById('kpiRows').textContent = Math.floor(4400 + Math.random() * 1100).toLocaleString();
+            const cdcPct = Math.floor(72 + Math.random() * 20);
+            const kafkaPct = Math.floor(78 + Math.random() * 18);
+            const biPct = Math.floor(85 + Math.random() * 13);
+            document.getElementById('barCdc').style.width = cdcPct + '%';
+            document.getElementById('lblCdc').textContent = cdcPct + '%';
+            document.getElementById('barKafka').style.width = kafkaPct + '%';
+            document.getElementById('lblKafka').textContent = kafkaPct + '%';
+            document.getElementById('barBi').style.width = biPct + '%';
+            document.getElementById('lblBi').textContent = biPct + '%';
+          }
+          sendBtn.disabled = false;
+          sendBtn.classList.add('ready-pulse');
+        }
+      }, 620);
+    }
+
+    function triggerBootAnimation() {
+      flowWrap.classList.remove('animating');
+      void flowWrap.offsetWidth;
+      flowWrap.classList.add('animating');
+
+      if (!hasUserInteracted && !pipelineTimer) {
+        setTimeout(() => {
+          if (!hasUserInteracted && !pipelineTimer) {
+            runPipelineTrace({ updateMetrics: false });
+          }
+        }, 250);
+      }
+    }
+
+    nodes.forEach((node, idx) => {
+      node.addEventListener('click', () => {
+        hasUserInteracted = true;
+        clearInterval(pipelineTimer);
+        pipelineTimer = null;
+        sendBtn.disabled = false;
+        setActiveStep(idx);
+      });
+    });
+
+    sendBtn.addEventListener('click', () => {
+      hasUserInteracted = true;
+      runPipelineTrace({ updateMetrics: true });
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', triggerBootAnimation);
+    } else {
+      triggerBootAnimation();
+    }
+
+    const chips = [...document.querySelectorAll('.chip')];
+    const cards = [...document.querySelectorAll('#projectGrid .card')];
+    const searchInput = document.getElementById('projectSearch');
+    let activeCat = 'All';
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const matchCat = activeCat === 'All' || card.dataset.cat === activeCat;
+        const matchText = card.textContent.toLowerCase().includes(q);
+        card.style.display = matchCat && matchText ? '' : 'none';
+      });
+    }
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    }));
+    searchInput.addEventListener('input', applyFilter);
+
+    document.querySelectorAll('.pill').forEach(p => {
+      p.addEventListener('click', () => p.classList.toggle('selected'));
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      document.getElementById('formStatus').textContent = `Saved locally for ${name} (connect Formspree/backend for live email delivery).`;
+      e.target.reset();
+    });
+
+    const modal = document.getElementById('authModal');
+    document.getElementById('signInBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('demoLogin').addEventListener('click', () => {
+      modal.classList.remove('open');
+      document.getElementById('signInBtn').textContent = 'Misgana (Demo)';
+    });
+  </script>
+</body>
+</html>
