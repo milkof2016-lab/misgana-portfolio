@@ -173,30 +173,30 @@
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     h2 { margin: 0; font-size: 1.38rem; }
 
-    /* Pipeline Flow: Desktop horizontal, Mobile vertical */
+    /* Pipeline Flow: Single-active step highlight matching screen recording */
     .flow-wrap {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(9, auto);
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 2px 10px;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 4px 12px;
     }
     .node {
-      min-width: 148px;
+      flex: 1 1 0;
+      min-width: 152px;
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       border-radius: 12px;
-      padding: 13px 14px;
-      transition: 0.25s ease;
+      padding: 14px;
       cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
     .node:hover { border-color: var(--brown); }
     .node.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(217, 155, 22, 0.22);
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18), 0 10px 22px rgba(36, 24, 18, 0.08);
+      transform: translateY(-2px);
     }
     .node .step-num { font-size: 0.7rem; font-weight: 800; color: var(--teal); text-transform: uppercase; }
     .node .stage { font-weight: 800; font-size: 0.96rem; margin-top: 2px; }
@@ -204,71 +204,50 @@
 
     .connector {
       position: relative;
-      width: 30px;
-      height: 3px;
-      border-radius: 999px;
+      width: 26px;
+      height: 2px;
       background: var(--border);
       flex-shrink: 0;
+      transition: background-color 0.25s ease;
     }
     .connector::after {
-      content: "▸";
+      content: "→";
       position: absolute;
-      right: -6px;
-      top: -10px;
-      font-size: 14px;
-      color: var(--brown);
+      right: -5px;
+      top: -12px;
+      font-size: 16px;
+      color: var(--muted);
+      transition: color 0.25s ease, transform 0.25s ease;
     }
-    .connector.active { background: linear-gradient(90deg, var(--teal), var(--gold)); }
-    .connector.active::before {
-      content: "";
-      position: absolute;
-      top: -3px;
-      left: 0;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--teal);
-      animation: packetX 0.55s linear infinite;
-    }
-    @keyframes packetX {
-      0% { left: 0; opacity: 1; }
-      100% { left: 22px; opacity: 0.2; }
-    }
+    .connector.active { background: var(--teal); }
+    .connector.active::after { color: var(--teal); transform: translateX(2px); }
 
     @media (max-width: 960px) {
-      .flow-wrap { grid-template-columns: 1fr; justify-items: stretch; gap: 4px; }
-      .node { min-width: 0; width: 100%; }
-      .connector { width: 3px; height: 22px; margin: 0 auto; }
-      .connector::after { content: "▾"; right: -5px; top: auto; bottom: -8px; }
-      .connector.active::before {
-        top: 0;
-        left: -3px;
-        animation: packetY 0.55s linear infinite;
-      }
-      @keyframes packetY {
-        0% { top: 0; opacity: 1; }
-        100% { top: 14px; opacity: 0.2; }
-      }
+      .flow-wrap { flex-direction: column; align-items: stretch; gap: 4px; }
+      .node { min-width: 0; }
+      .connector { width: 2px; height: 20px; margin: 0 auto; }
+      .connector::after { content: "↓"; right: -5px; top: auto; bottom: -10px; }
+      .connector.active::after { transform: translateY(2px); }
     }
 
     /* Load-time Entrance & Pulse */
     @keyframes nodeEnter {
-      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes btnPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.42); }
-      50% { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.35); }
+      50% { box-shadow: 0 0 0 9px rgba(15, 118, 110, 0); }
     }
     .flow-wrap.animating .node {
-      animation: nodeEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: nodeEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .flow-wrap.animating .node[data-step="0"] { animation-delay: 0.05s; }
     .flow-wrap.animating .node[data-step="1"] { animation-delay: 0.14s; }
     .flow-wrap.animating .node[data-step="2"] { animation-delay: 0.23s; }
     .flow-wrap.animating .node[data-step="3"] { animation-delay: 0.32s; }
     .flow-wrap.animating .node[data-step="4"] { animation-delay: 0.41s; }
-    #sendEventBtn.ready-pulse { animation: btnPulse 2.2s ease-in-out infinite; }
+    #sendEventBtn.ready-pulse { animation: btnPulse 2.4s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
       .flow-wrap.animating .node, #sendEventBtn.ready-pulse { animation: none !important; opacity: 1 !important; }
@@ -420,228 +399,4 @@
 
       <div class="bars">
         <div class="bar-row"><span>Oracle / CDC</span><div class="bar-track"><div class="bar-fill" id="barCdc" style="width:76%;"></div></div><span id="lblCdc">76%</span></div>
-        <div class="bar-row"><span>Kafka Throughput</span><div class="bar-track"><div class="bar-fill" id="barKafka" style="width:84%;"></div></div><span id="lblKafka">84%</span></div>
-        <div class="bar-row"><span>Superset / Grafana</span><div class="bar-track"><div class="bar-fill" id="barBi" style="width:91%;"></div></div><span id="lblBi">91%</span></div>
-      </div>
-    </section>
-
-    <section class="panel" id="projects">
-      <div class="section-head"><h2>Selected Work &amp; Innovations.</h2></div>
-      <div class="toolbar">
-        <div class="filters" id="filters">
-          <button class="chip active" data-cat="All">All</button>
-          <button class="chip" data-cat="CDC & Streaming">CDC &amp; Streaming</button>
-          <button class="chip" data-cat="Oracle SQL">Oracle SQL</button>
-          <button class="chip" data-cat="BI & Catalog">BI &amp; Catalog</button>
-        </div>
-        <input class="search" id="projectSearch" type="search" placeholder="Search projects..." />
-      </div>
-      <div class="grid-3" id="projectGrid">
-        <article class="card" data-cat="CDC & Streaming">
-          <span class="badge">CDC &amp; Streaming</span>
-          <h3>Oracle → Kafka → ClickHouse CDC</h3>
-          <p>Dockerized real-time pipeline using Debezium, Kafka (KRaft), ClickHouse, Grafana, and cAdvisor.</p>
-        </article>
-        <article class="card" data-cat="Oracle SQL">
-          <span class="badge">Oracle SQL</span>
-          <h3>Core Banking &amp; Regulatory Views</h3>
-          <p>Structured Oracle SQL views, RTGS summaries, and post-ETL reconciliation queries for banking reporting.</p>
-        </article>
-        <article class="card" data-cat="BI & Catalog">
-          <span class="badge">BI &amp; Catalog</span>
-          <h3>Data Dictionary &amp; Ops Portals</h3>
-          <p>Apache Superset, Power BI star schemas, FastAPI metadata services, and Streamlit operational trackers.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="panel" id="skills">
-      <h2>Technologies &amp; Expertise</h2>
-      <div class="tech-row"><strong>Move &amp; CDC data</strong><div class="pills"><span class="pill">Oracle DB</span><span class="pill">Debezium CDC</span><span class="pill">Apache Kafka</span><span class="pill">Data Pump / ETL</span></div></div>
-      <div class="tech-row"><strong>Store &amp; model</strong><div class="pills"><span class="pill">ClickHouse</span><span class="pill">Oracle SQL</span><span class="pill">Star Schema</span><span class="pill">PostgreSQL</span></div></div>
-      <div class="tech-row"><strong>Serve &amp; monitor</strong><div class="pills"><span class="pill">Apache Superset</span><span class="pill">Power BI</span><span class="pill">Grafana</span><span class="pill">cAdvisor</span></div></div>
-      <div class="tech-row" style="border-bottom:0;"><strong>Automate &amp; govern</strong><div class="pills"><span class="pill">Python</span><span class="pill">FastAPI / Streamlit</span><span class="pill">Docker</span><span class="pill">Data Lineage</span></div></div>
-    </section>
-
-    <section class="panel" id="education">
-      <h2>Academic Background</h2>
-      <div class="edu-item"><strong>Data Engineering &amp; Operations Experience</strong><div class="meta-note" style="text-align:left;">Banking ETL, Standby Monitoring, Metadata Catalogs &amp; BI Delivery</div></div>
-      <div class="edu-item" style="margin-bottom:0;"><strong>Computing &amp; Analytics Foundation</strong><div class="meta-note" style="text-align:left;">Database systems, SQL warehousing, Python automation, and executive reporting.</div></div>
-    </section>
-
-    <section class="panel" id="contact">
-      <h2>Let's Connect &amp; Collaborate</h2>
-      <div class="contact-grid">
-        <div>
-          <p class="bio">Open to data engineering architecture discussions, CDC/OLAP consulting, and BI collaborations.</p>
-          <div class="panel" style="padding:14px; background:var(--surface-2);"><strong>Recent Note</strong><div class="meta-note" style="text-align:left;">Static portfolio hosted on GitHub Pages; form preview runs locally.</div></div>
-        </div>
-        <form class="form-grid" id="contactForm">
-          <input type="text" id="senderName" placeholder="Your name" required />
-          <input type="text" id="senderRole" placeholder="Role or organization" />
-          <textarea rows="4" id="senderMsg" placeholder="Message" required></textarea>
-          <button class="btn primary" type="submit">Send message</button>
-          <div class="meta-note" id="formStatus" style="text-align:left;"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>Misgana Abera Binagde · NIB &amp; DEO Telemetry Theme · GitHub Pages</footer>
-
-  <div class="modal-backdrop" id="authModal" aria-hidden="true">
-    <div class="modal">
-      <h3 style="margin:0;">Sign in (Demo)</h3>
-      <input type="text" placeholder="Username" />
-      <input type="password" placeholder="Password" />
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn" id="closeModal" type="button">Close</button>
-        <button class="btn primary" id="demoLogin" type="button">Sign in</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const roles = ['Data Engineer', 'CDC & Streaming Specialist', 'BI & Analytics Developer'];
-    let rIdx = 0;
-    const roleEl = document.getElementById('roleRotator');
-    setInterval(() => { rIdx = (rIdx + 1) % roles.length; roleEl.textContent = roles[rIdx]; }, 2600);
-
-    document.getElementById('themeBtn').addEventListener('click', () => document.body.classList.toggle('dark'));
-
-    const flowWrap = document.getElementById('flow');
-    const nodes = [...document.querySelectorAll('#flow .node')];
-    const conns = [...document.querySelectorAll('#flow .connector')];
-    const flowLog = document.getElementById('flowLog');
-    const sendBtn = document.getElementById('sendEventBtn');
-    let eventsCount = 1240;
-    let pipelineTimer = null;
-    let hasUserInteracted = false;
-
-    const stepMessages = [
-      '01 · INGEST: Oracle DB (ODS) row updated.',
-      '02 · CDC: Debezium LogMiner captured change from redo logs.',
-      '03 · STREAM: Apache Kafka topic delivered ordered event.',
-      '04 · STORE: ClickHouse MergeTree batch materialized.',
-      '05 · SERVE & MONITOR: Superset refreshed; Grafana & cAdvisor healthy.'
-    ];
-
-    function setActiveStep(step) {
-      nodes.forEach((n, idx) => n.classList.toggle('active', idx <= step));
-      conns.forEach((c, idx) => c.classList.toggle('active', idx < step));
-      flowLog.textContent = stepMessages[step];
-    }
-
-    function runPipelineTrace({ updateMetrics = true } = {}) {
-      clearInterval(pipelineTimer);
-      sendBtn.disabled = true;
-      sendBtn.classList.remove('ready-pulse');
-      nodes.forEach(n => n.classList.remove('active'));
-      conns.forEach(c => c.classList.remove('active'));
-
-      let i = 0;
-      pipelineTimer = setInterval(() => {
-        if (i < nodes.length) {
-          setActiveStep(i);
-          i++;
-        } else {
-          clearInterval(pipelineTimer);
-          pipelineTimer = null;
-          if (updateMetrics) {
-            eventsCount += 1;
-            document.getElementById('kpiEvents').textContent = eventsCount.toLocaleString();
-            document.getElementById('kpiLag').textContent = Math.floor(140 + Math.random() * 90);
-            document.getElementById('kpiRows').textContent = Math.floor(4400 + Math.random() * 1100).toLocaleString();
-            const cdcPct = Math.floor(72 + Math.random() * 20);
-            const kafkaPct = Math.floor(78 + Math.random() * 18);
-            const biPct = Math.floor(85 + Math.random() * 13);
-            document.getElementById('barCdc').style.width = cdcPct + '%';
-            document.getElementById('lblCdc').textContent = cdcPct + '%';
-            document.getElementById('barKafka').style.width = kafkaPct + '%';
-            document.getElementById('lblKafka').textContent = kafkaPct + '%';
-            document.getElementById('barBi').style.width = biPct + '%';
-            document.getElementById('lblBi').textContent = biPct + '%';
-          }
-          sendBtn.disabled = false;
-          sendBtn.classList.add('ready-pulse');
-        }
-      }, 620);
-    }
-
-    function triggerBootAnimation() {
-      flowWrap.classList.remove('animating');
-      void flowWrap.offsetWidth;
-      flowWrap.classList.add('animating');
-
-      if (!hasUserInteracted && !pipelineTimer) {
-        setTimeout(() => {
-          if (!hasUserInteracted && !pipelineTimer) {
-            runPipelineTrace({ updateMetrics: false });
-          }
-        }, 250);
-      }
-    }
-
-    nodes.forEach((node, idx) => {
-      node.addEventListener('click', () => {
-        hasUserInteracted = true;
-        clearInterval(pipelineTimer);
-        pipelineTimer = null;
-        sendBtn.disabled = false;
-        setActiveStep(idx);
-      });
-    });
-
-    sendBtn.addEventListener('click', () => {
-      hasUserInteracted = true;
-      runPipelineTrace({ updateMetrics: true });
-    });
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', triggerBootAnimation);
-    } else {
-      triggerBootAnimation();
-    }
-
-    const chips = [...document.querySelectorAll('.chip')];
-    const cards = [...document.querySelectorAll('#projectGrid .card')];
-    const searchInput = document.getElementById('projectSearch');
-    let activeCat = 'All';
-
-    function applyFilter() {
-      const q = searchInput.value.trim().toLowerCase();
-      cards.forEach(card => {
-        const matchCat = activeCat === 'All' || card.dataset.cat === activeCat;
-        const matchText = card.textContent.toLowerCase().includes(q);
-        card.style.display = matchCat && matchText ? '' : 'none';
-      });
-    }
-    chips.forEach(chip => chip.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeCat = chip.dataset.cat;
-      applyFilter();
-    }));
-    searchInput.addEventListener('input', applyFilter);
-
-    document.querySelectorAll('.pill').forEach(p => {
-      p.addEventListener('click', () => p.classList.toggle('selected'));
-    });
-
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('senderName').value.trim();
-      document.getElementById('formStatus').textContent = `Saved locally for ${name} (connect Formspree/backend for live email delivery).`;
-      e.target.reset();
-    });
-
-    const modal = document.getElementById('authModal');
-    document.getElementById('signInBtn').addEventListener('click', () => modal.classList.add('open'));
-    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
-    document.getElementById('demoLogin').addEventListener('click', () => {
-      modal.classList.remove('open');
-      document.getElementById('signInBtn').textContent = 'Misgana (Demo)';
-    });
-  </script>
-</body>
-</html>
+        <div class="bar-row"><span>
