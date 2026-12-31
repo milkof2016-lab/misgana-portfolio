@@ -6,23 +6,47 @@
   <title>Misgana Abera Binagde — Data Engineering Portfolio</title>
   <style>
     :root {
-      --bg: #f5f0e8; --surface: rgba(255, 253, 249, 0.92); --surface-2: rgba(242, 233, 219, 0.88);
-      --ink: #241812; --muted: #655346; --brown: #8c6239; --brown-dark: #54371d;
-      --gold: #d99b16; --teal: #0f766e; --teal-soft: rgba(15, 118, 110, 0.13);
-      --border: rgba(140, 98, 57, 0.24); --dot: rgba(140, 98, 57, 0.14);
-      --glow-1: rgba(217, 155, 22, 0.22); --glow-2: rgba(15, 118, 110, 0.12);
-      --glow-3: rgba(84, 55, 29, 0.12); --shadow: 0 14px 36px rgba(36, 24, 18, 0.08);
+      --bg: #f5f0e8;
+      --surface: rgba(255, 253, 249, 0.94);
+      --surface-2: rgba(242, 233, 219, 0.88);
+      --ink: #241812;
+      --muted: #655346;
+      --brown: #8c6239;
+      --brown-dark: #54371d;
+      --gold: #d99b16;
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.13);
+      --border: rgba(140, 98, 57, 0.24);
+      --dot: rgba(140, 98, 57, 0.14);
+      --glow-1: rgba(217, 155, 22, 0.20);
+      --glow-2: rgba(15, 118, 110, 0.12);
+      --glow-3: rgba(84, 55, 29, 0.10);
+      --shadow: 0 14px 36px rgba(36, 24, 18, 0.08);
     }
     body.dark {
-      --bg: #120d0a; --surface: rgba(34, 25, 20, 0.92); --surface-2: rgba(49, 36, 28, 0.86);
-      --ink: #f7efe6; --muted: #cbb9a8; --brown: #c9925a; --brown-dark: #eab87c;
-      --gold: #f2b830; --teal: #2dd4bf; --teal-soft: rgba(45, 212, 191, 0.14);
-      --border: rgba(201, 146, 90, 0.26); --dot: rgba(242, 184, 48, 0.10);
-      --glow-1: rgba(217, 155, 22, 0.18); --glow-2: rgba(45, 212, 191, 0.10);
-      --glow-3: rgba(56, 36, 22, 0.35); --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --bg: #120d0a;
+      --surface: rgba(34, 25, 20, 0.94);
+      --surface-2: rgba(49, 36, 28, 0.86);
+      --ink: #f7efe6;
+      --muted: #cbb9a8;
+      --brown: #c9925a;
+      --brown-dark: #eab87c;
+      --gold: #f2b830;
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --border: rgba(201, 146, 90, 0.26);
+      --dot: rgba(242, 184, 48, 0.10);
+      --glow-1: rgba(217, 155, 22, 0.16);
+      --glow-2: rgba(45, 212, 191, 0.10);
+      --glow-3: rgba(56, 36, 22, 0.35);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; scroll-behavior: smooth; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-x: hidden; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55; overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
     .bg-canvas { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(circle at 12% 14%, var(--glow-1), transparent 42%), radial-gradient(circle at 88% 18%, var(--glow-2), transparent 45%), radial-gradient(circle at 55% 92%, var(--glow-3), transparent 50%), linear-gradient(160deg, var(--bg) 0%, var(--surface-2) 100%); }
     .bg-grid { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(var(--dot) 1.15px, transparent 1.15px); background-size: 24px 24px; }
     header { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 3px solid var(--gold); backdrop-filter: blur(12px); }
@@ -31,7 +55,7 @@
     .brand span { color: var(--brown); }
     nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     nav a { text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
-    .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); padding: 7px 13px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); padding: 7px 14px; border-radius: 9px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
     .btn.primary { background: linear-gradient(135deg, var(--brown), var(--brown-dark)); color: #fff; border-color: transparent; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 22px; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
@@ -45,18 +69,46 @@
     .avatar { width: 196px; height: 196px; border-radius: 22px; object-fit: cover; border: 4px solid var(--gold); }
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     h2 { margin: 0; font-size: 1.38rem; }
-    .flow-wrap { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 8px 4px 12px; }
-    .node { flex: 1 1 0; min-width: 152px; border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 14px; cursor: pointer; transition: 0.25s ease; }
-    .node.active { border-color: var(--teal); background: var(--teal-soft); transform: translateY(-2px); }
-    .node .step-num { font-size: 0.7rem; font-weight: 800; color: var(--teal); }
-    .node .stage { font-weight: 800; font-size: 0.96rem; margin-top: 2px; }
-    .node .tool { font-size: 0.79rem; color: var(--muted); }
-    .connector { position: relative; width: 26px; height: 2px; background: var(--border); flex-shrink: 0; }
-    .connector::after { content: "→"; position: absolute; right: -5px; top: -12px; font-size: 16px; color: var(--muted); }
+
+    /* Video-style single-active horizontal flow */
+    .flow-wrap { display: flex; align-items: center; gap: 10px; overflow-x: auto; padding: 8px 4px 14px; }
+    .node {
+      flex: 1 1 0;
+      min-width: 158px;
+      min-height: 112px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+    .node:hover { border-color: var(--teal); }
+    .node.active {
+      border-color: var(--teal);
+      border-width: 2px;
+      background: var(--teal-soft);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+      transform: translateY(-1px);
+    }
+    .node .step-num { font-size: 0.72rem; font-weight: 800; color: var(--teal); }
+    .node .stage { font-weight: 800; font-size: 1.02rem; margin-top: 2px; }
+    .node .tool { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .connector { position: relative; width: 28px; height: 2px; background: var(--border); flex-shrink: 0; transition: background-color 0.22s ease; }
+    .connector::after { content: "→"; position: absolute; right: -5px; top: -12px; font-size: 16px; color: var(--muted); transition: color 0.22s ease; }
     .connector.active { background: var(--teal); }
     .connector.active::after { color: var(--teal); }
-    @media (max-width: 960px) { .flow-wrap { flex-direction: column; align-items: stretch; } .connector { width: 2px; height: 20px; margin: 0 auto; } .connector::after { content: "↓"; right: -5px; top: auto; bottom: -10px; } }
-    .log { margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: var(--surface-2); border-left: 4px solid var(--teal); color: var(--muted); }
+    @media (max-width: 960px) {
+      .flow-wrap { flex-direction: column; align-items: stretch; gap: 6px; }
+      .node { min-width: 0; min-height: 0; }
+      .connector { width: 2px; height: 20px; margin: 0 auto; }
+      .connector::after { content: "↓"; right: -5px; top: auto; bottom: -10px; }
+    }
+
+    .log { margin-top: 10px; padding: 11px 14px; border-radius: 10px; background: var(--surface-2); border-left: 4px solid var(--teal); color: var(--muted); }
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px; }
     @media (max-width: 760px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
@@ -123,10 +175,10 @@
     <section class="panel" id="pipeline">
       <div class="section-head">
         <h2>Follow an event through my stack</h2>
-        <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
+        <button class="btn" id="sendEventBtn" type="button">Send an event</button>
       </div>
       <div class="flow-wrap" id="flow">
-        <div class="node" data-step="0"><div class="step-num">01</div><div class="stage">INGEST</div><div class="tool">Oracle DB (ODS)</div></div>
+        <div class="node active" data-step="0"><div class="step-num">01</div><div class="stage">INGEST</div><div class="tool">Oracle DB (ODS)</div></div>
         <div class="connector" data-conn="0"></div>
         <div class="node" data-step="1"><div class="step-num">02</div><div class="stage">CDC</div><div class="tool">Debezium LogMiner</div></div>
         <div class="connector" data-conn="1"></div>
@@ -136,7 +188,7 @@
         <div class="connector" data-conn="3"></div>
         <div class="node" data-step="4"><div class="step-num">05</div><div class="stage">SERVE &amp; MONITOR</div><div class="tool">Superset · Grafana · cAdvisor</div></div>
       </div>
-      <div class="log" id="flowLog">Ready. Click "Send an event" to trace INGEST → CDC → STREAM → STORE → SERVE &amp; MONITOR.</div>
+      <div class="log" id="flowLog">01 · INGEST: Oracle DB (ODS) row updated.</div>
       <div class="kpi-grid">
         <div class="kpi"><div class="meta-note">Events Traced</div><div class="val" id="kpiEvents">1,240</div></div>
         <div class="kpi"><div class="meta-note">CDC Lag (ms)</div><div class="val" id="kpiLag">180</div></div>
@@ -208,28 +260,60 @@
     let rIdx = 0;
     setInterval(() => { rIdx = (rIdx + 1) % roles.length; document.getElementById('roleRotator').textContent = roles[rIdx]; }, 2600);
     document.getElementById('themeBtn').addEventListener('click', () => document.body.classList.toggle('dark'));
+
     const nodes = [...document.querySelectorAll('#flow .node')], conns = [...document.querySelectorAll('#flow .connector')];
     const flowLog = document.getElementById('flowLog'), sendBtn = document.getElementById('sendEventBtn');
-    const msgs = ['01 · INGEST: Oracle DB (ODS) updated.', '02 · CDC: Debezium captured change.', '03 · STREAM: Kafka delivered event.', '04 · STORE: ClickHouse materialized.', '05 · SERVE & MONITOR: Superset & Grafana healthy.'];
-    let eventsCount = 1240, timer = null;
-    function setStep(s) { nodes.forEach((n,i)=>n.classList.toggle('active',i===s)); conns.forEach((c,i)=>c.classList.toggle('active',i===s-1)); flowLog.textContent = msgs[s]; }
-    function runTrace(bump=true) {
-      clearInterval(timer); sendBtn.disabled = true; setStep(0); let i = 1;
+    const msgs = [
+      '01 · INGEST: Oracle DB (ODS) row updated.',
+      '02 · CDC: Debezium LogMiner captured change.',
+      '03 · STREAM: Apache Kafka delivered event.',
+      '04 · STORE: ClickHouse materialized.',
+      '05 · SERVE & MONITOR: Superset & Grafana healthy.'
+    ];
+    let eventsCount = 1240, timer = null, startTimer = null;
+
+    function setStep(s) {
+      nodes.forEach((n, i) => n.classList.toggle('active', i === s));
+      conns.forEach((c, i) => c.classList.toggle('active', i === s - 1));
+      flowLog.textContent = msgs[s];
+    }
+
+    function runTrace(bump = true) {
+      clearInterval(timer);
+      sendBtn.disabled = true;
+      setStep(0);
+      let i = 1;
       timer = setInterval(() => {
-        if (i < nodes.length) { setStep(i++); }
-        else {
-          clearInterval(timer); sendBtn.disabled = false;
+        if (i < nodes.length) {
+          setStep(i++);
+        } else {
+          clearInterval(timer);
+          sendBtn.disabled = false;
           if (bump) {
-            eventsCount += 1; document.getElementById('kpiEvents').textContent = eventsCount.toLocaleString();
-            document.getElementById('kpiLag').textContent = Math.floor(140 + Math.random()*90);
-            document.getElementById('kpiRows').textContent = Math.floor(4400 + Math.random()*1100).toLocaleString();
+            eventsCount += 1;
+            document.getElementById('kpiEvents').textContent = eventsCount.toLocaleString();
+            document.getElementById('kpiLag').textContent = Math.floor(140 + Math.random() * 90);
+            document.getElementById('kpiRows').textContent = Math.floor(4400 + Math.random() * 1100).toLocaleString();
           }
         }
-      }, 950);
+      }, 1150);
     }
-    nodes.forEach((n,i)=>n.addEventListener('click', ()=>{ clearInterval(timer); sendBtn.disabled=false; setStep(i); }));
-    sendBtn.addEventListener('click', ()=>runTrace(true));
-    setTimeout(() => runTrace(false), 900);
+
+    nodes.forEach((n, i) => n.addEventListener('click', () => {
+      clearTimeout(startTimer);
+      clearInterval(timer);
+      sendBtn.disabled = false;
+      setStep(i);
+    }));
+
+    sendBtn.addEventListener('click', () => {
+      clearTimeout(startTimer);
+      runTrace(true);
+    });
+
+    setStep(0);
+    startTimer = setTimeout(() => runTrace(false), 1100);
+
     const chips = [...document.querySelectorAll('.chip')], cards = [...document.querySelectorAll('#projectGrid .card')], search = document.getElementById('projectSearch');
     let cat = 'All';
     function filter() { const q = search.value.trim().toLowerCase(); cards.forEach(c => { c.style.display = ((cat==='All'||c.dataset.cat===cat) && c.textContent.toLowerCase().includes(q)) ? '' : 'none'; }); }
@@ -244,4 +328,3 @@
   </script>
 </body>
 </html>
-
