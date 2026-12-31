@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Misgana Abera Binagde — Data Engineering Stack</title>
+  <title>Misgana Abera Binagde — Data Engineer</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -21,15 +21,57 @@
       background: var(--bg);
       color: var(--ink);
       padding: 32px 16px;
+      line-height: 1.5;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; }
+    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 22px; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
+      padding: 26px;
       box-shadow: 0 6px 24px rgba(0,0,0,0.04);
     }
+
+    /* Profile / Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .hero-info { flex: 1; min-width: 240px; }
+    .hero-info h1 { margin: 0; font-size: 1.75rem; }
+    .role { color: var(--accent); font-weight: 600; margin: 4px 0 8px; }
+    .bio { color: var(--muted); margin: 0 0 14px; font-size: 0.96rem; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: #fff;
+    }
+    .btn-link.primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn-link:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-link.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Interactive Stack Flow */
     .top {
       display: flex;
       justify-content: space-between;
@@ -38,7 +80,7 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-    h1 { font-size: 1.35rem; margin: 0; }
+    h2 { font-size: 1.25rem; margin: 0; }
     .sub { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
     button {
       background: var(--ink);
@@ -50,6 +92,7 @@
       cursor: pointer;
     }
     button:hover { background: var(--accent); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .flow {
       display: grid;
       grid-template-columns: repeat(5, minmax(140px, 1fr));
@@ -80,25 +123,56 @@
       border-radius: 8px;
       padding: 10px 14px;
     }
-    .pillars {
+
+    /* Pillars / Projects / Skills */
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-top: 26px;
+      margin-top: 18px;
     }
-    @media (max-width: 720px) { .pillars { grid-template-columns: 1fr; } }
-    .pillar { border-top: 3px solid var(--accent); padding-top: 10px; }
-    .pillar h2 { font-size: 1rem; margin: 0 0 6px; }
-    .pillar p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card-item { border-top: 3px solid var(--accent); padding-top: 10px; }
+    .card-item h3 { font-size: 1rem; margin: 0 0 6px; }
+    .card-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 6px 0 12px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="panel">
+    <!-- 1. Profile Header -->
+    <section class="panel hero">
+      <img src="profile.jpg" alt="Misgana Abera Binagde" class="avatar" />
+      <div class="hero-info">
+        <h1>Misgana Abera Binagde</h1>
+        <div class="role">Data Engineer &amp; Operations</div>
+        <p class="bio">
+          Building reliable ETL/CDC pipelines, OLAP analytics warehouses, and executive BI dashboards
+          for banking and operational systems using Oracle, Kafka, Debezium, ClickHouse, Apache Superset, Grafana, and cAdvisor.
+        </p>
+        <div class="links">
+          <a class="btn-link primary" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener">GitHub Profile</a>
+          <a class="btn-link" href="#pipeline">Live Stack Flow</a>
+          <a class="btn-link" href="#projects">Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Pipeline Flow -->
+    <section class="panel" id="pipeline">
       <div class="top">
         <div>
-          <h1>Follow an event through my stack</h1>
-          <p class="sub">Real-time CDC &amp; observability architecture (profile: <strong>profile.jpg</strong>)</p>
+          <h2>Follow an event through my stack</h2>
+          <p class="sub">Real-time CDC &amp; observability architecture</p>
         </div>
         <button id="sendBtn" type="button">Send an event</button>
       </div>
@@ -128,21 +202,54 @@
 
       <div class="log" id="log">Ready. Click "Send an event" to trace a core banking change event.</div>
 
-      <div class="pillars">
-        <div class="pillar">
-          <h2>CDC &amp; Streaming</h2>
+      <div class="grid-3">
+        <div class="card-item">
+          <h3>CDC &amp; Streaming</h3>
           <p>Capturing Oracle DML changes via Debezium and streaming ordered topics through Kafka.</p>
         </div>
-        <div class="pillar">
-          <h2>OLAP Analytics</h2>
+        <div class="card-item">
+          <h3>OLAP Analytics</h3>
           <p>High-compression ClickHouse tables powering fast BI queries in Apache Superset.</p>
         </div>
-        <div class="pillar">
-          <h2>Observability</h2>
+        <div class="card-item">
+          <h3>Observability</h3>
           <p>Container and runtime telemetry tracked continuously with Grafana and cAdvisor.</p>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 3. Projects & Tech Stack -->
+    <section class="panel" id="projects">
+      <h2>Featured Work &amp; Core Stack</h2>
+      <div class="grid-3">
+        <div class="card-item">
+          <h3>Real-Time CDC Pipeline</h3>
+          <p>Containerized Oracle 21c XE, Kafka (KRaft), Debezium, ClickHouse, Superset, Grafana, and cAdvisor stack.</p>
+        </div>
+        <div class="card-item">
+          <h3>Oracle SQL Reporting</h3>
+          <p>Operational, financial, and dashboard summary views built with clean Oracle SQL and automated ETL workflows.</p>
+        </div>
+        <div class="card-item">
+          <h3>BI &amp; Metadata Portals</h3>
+          <p>Interactive Apache Superset, Power BI, and Python/Streamlit data dictionaries and task-tracking apps.</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Oracle DB</span>
+        <span class="tag">Apache Kafka</span>
+        <span class="tag">Debezium CDC</span>
+        <span class="tag">ClickHouse</span>
+        <span class="tag">Apache Superset</span>
+        <span class="tag">Grafana</span>
+        <span class="tag">cAdvisor</span>
+        <span class="tag">Python</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Power BI</span>
+      </div>
+    </section>
+
+    <footer>&copy; 2026 Misgana Abera Binagde · Built on GitHub Pages</footer>
   </div>
 
   <script>
