@@ -207,6 +207,79 @@
       will-change: transform !important;
     }
 
+  
+    .flow-seq-bar {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .flow-seq-step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.35;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .flow-seq-step strong {
+      display: block;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .flow-seq-step.is-active {
+      border-color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent-2) 14%, var(--surface));
+      transform: translateY(-1px);
+    }
+    .flow-payload {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .flow-payload code { color: var(--teal); font-weight: 700; }
+    @media (max-width: 900px) {
+      .flow-seq-bar { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+  
+    .data-packet {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 40;
+      pointer-events: none;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), var(--accent));
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+    .data-packet.pkt-alt {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      font-size: 9.5px;
+      padding: 2px 7px;
+    }
+
   </style>
 </head>
 <body id="home">
@@ -758,6 +831,173 @@
         requestAnimationFrame(runPipelineLoop);
       }
       requestAnimationFrame(runPipelineLoop);
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      const telemetry = document.querySelector(".telemetry");
+      if (!telemetry || stages.length < 2) return;
+
+      let seqBar = document.getElementById("flowSeqBar");
+      if (!seqBar) {
+        seqBar = document.createElement("div");
+        seqBar.id = "flowSeqBar";
+        seqBar.className = "flow-seq-bar";
+        telemetry.appendChild(seqBar);
+      }
+
+      let payloadBar = document.getElementById("flowPayload");
+      if (!payloadBar) {
+        payloadBar = document.createElement("div");
+        payloadBar.id = "flowPayload";
+        telemetry.classList.add("flow-payload");
+        telemetry.parentNode.insertBefore(payloadBar, telemetry.nextSibling);
+      }
+
+      const sequenceData = [
+        {
+          code: "1 ? SOURCE",
+          label: "Oracle 26i (ODB)",
+          detail: "SCN #984120 ? TXN_COMMIT",
+          topic: "odb.rta.corridor_events",
+          rows: "+1,240 rows",
+          lag: "42ms"
+        },
+        {
+          code: "2 ? CDC",
+          label: "Debezium LogMiner",
+          detail: "op=c ? before/after JSON",
+          topic: "cdc.eth_regions.flow_v1",
+          rows: "+1,240 deltas",
+          lag: "118ms"
+        },
+        {
+          code: "3 ? STREAM",
+          label: "Apache Kafka",
+          detail: "part-03 ? offset 482910",
+          topic: "stream.rta.corridor.ordered",
+          rows: "4,680 msg/s",
+          lag: "164ms"
+        },
+        {
+          code: "4 ? STORE",
+          label: "ClickHouse Mart",
+          detail: "ReplacingMergeTree ? TTL OK",
+          topic: "mart.rta_region_hourly",
+          rows: "18.4M rows",
+          lag: "219ms"
+        },
+        {
+          code: "5 ? SUPERSET",
+          label: "RTA Bar Chart Sync",
+          detail: "Addis 92% ? Oromia 84% ? Amhara 71%",
+          topic: "superset.dash.rta_regions",
+          rows: "6 regions live",
+          lag: "245ms"
+        }
+      ];
+
+      seqBar.innerHTML = sequenceData.map((s, i) =>
+        `<div class="flow-seq-step" data-seq="${i}"><strong>${s.code}</strong><div>${s.label}</div><span style="color:var(--muted);">${s.detail}</span></div>`
+      ).join("");
+
+      const steps = [...seqBar.querySelectorAll(".flow-seq-step")];
+      const mLag = document.getElementById("mLag");
+      const mRows = document.getElementById("mRows");
+      const descEl = document.getElementById("stageDesc");
+
+      function syncSequence(idx) {
+        const item = sequenceData[idx % sequenceData.length];
+        steps.forEach((el, k) => el.classList.toggle("is-active", k === idx));
+        if (descEl) {
+          descEl.innerHTML = `<strong>${item.code}:</strong> ${item.label} ? <code>${item.detail}</code>`;
+        }
+        if (mLag) mLag.textContent = item.lag.replace("ms", "");
+        if (mRows) mRows.textContent = item.rows;
+        const batchId = `BATCH-${String(7400 + (idx * 17) + (Math.floor(performance.now() / 5000) % 90))}`;
+        payloadBar.innerHTML = `
+          <span>SEQ: <code>${item.code}</code> ? <code>${item.topic}</code></span>
+          <span>${batchId} ? LAG <code>${item.lag}</code></span>
+        `;
+      }
+
+      const observer = new MutationObserver(() => {
+        const activeIdx = stages.findIndex((el) => el.classList.contains("active"));
+        if (activeIdx >= 0) syncSequence(activeIdx);
+      });
+      stages.forEach((el) => observer.observe(el, { attributes: true, attributeFilter: ["class"] }));
+
+      steps.forEach((el, i) => {
+        el.style.cursor = "pointer";
+        el.addEventListener("click", () => {
+          stages[i]?.click();
+          syncSequence(i);
+        });
+      });
+
+      syncSequence(0);
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      if (!track || stages.length < 2) return;
+
+      const labels = [
+        "SCN #984120",
+        "op=c JSON",
+        "part-03",
+        "+1,240 rows",
+        "RTA 92%"
+      ];
+
+      const packets = [0, 1, 2].map((i) => {
+        const el = document.createElement("div");
+        el.className = i === 0 ? "data-packet" : "data-packet pkt-alt";
+        el.setAttribute("aria-hidden", "true");
+        el.textContent = labels[i];
+        track.appendChild(el);
+        return { el, phase: i / 3 };
+      });
+
+      const t0 = performance.now();
+      const cycleMs = 5400;
+
+      function movePackets(now) {
+        const tr = track.getBoundingClientRect();
+        const segs = stages.length - 1;
+        const centers = stages.map((s) => {
+          const r = s.getBoundingClientRect();
+          return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+        });
+
+        packets.forEach((pkt, idx) => {
+          const u = (((now - t0) / cycleMs) + pkt.phase) % 1;
+          const scaled = u * segs;
+          const seg = Math.min(segs - 1, Math.floor(scaled));
+          const t = scaled - seg;
+          const a = centers[seg];
+          const b = centers[seg + 1];
+
+          const x = a.x + (b.x - a.x) * t;
+          const laneOffset = window.innerWidth > 900 ? (idx === 0 ? -24 : idx === 1 ? 24 : 34) : 0;
+          const y = a.y + (b.y - a.y) * t + laneOffset - Math.sin(t * Math.PI) * 6;
+
+          pkt.el.textContent = labels[(seg + idx) % labels.length];
+          pkt.el.style.opacity = t < 0.08 ? String(t / 0.08) : t > 0.92 ? String((1 - t) / 0.08) : "0.96";
+          pkt.el.style.transform = `translate3d(${(x - 28).toFixed(1)}px, ${(y - 10).toFixed(1)}px, 0)`;
+        });
+
+        requestAnimationFrame(movePackets);
+      }
+
+      requestAnimationFrame(movePackets);
     })();
   </script>
 
