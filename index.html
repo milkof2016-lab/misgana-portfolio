@@ -371,6 +371,82 @@
     }
     .rta-pill-btn:hover { color: var(--text); border-color: var(--accent); }
 
+  
+    .data-packet, .pkt-alt, #flowPayload { display: none !important; }
+    .stage-track { overflow: visible !important; }
+    .flow-arrow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .flow-arrow-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .flow-arrow-node.is-lit {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+    #postMover {
+      z-index: 45 !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 5px var(--glow), 0 8px 18px rgba(0,0,0,0.25) !important;
+    }
+    .process-flow-strip {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .process-flow-strip .pf-item {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+    }
+    .process-flow-strip .pf-item.is-active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+    }
+    .process-flow-strip .pf-arrow {
+      color: var(--accent);
+      font-weight: 800;
+      animation: pfPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes pfPulse {
+      0%, 100% { opacity: 0.35; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(3px); }
+    }
+    @media (max-width: 900px) {
+      .flow-arrow-layer { display: none; }
+    }
+
   </style>
 </head>
 <body id="home">
@@ -1212,6 +1288,77 @@
           stamp();
         });
       }
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      if (!track || stages.length < 2) return;
+
+      // 1. Connector arrows between consecutive pipeline stages
+      let arrowLayer = track.querySelector(".flow-arrow-layer");
+      if (!arrowLayer) {
+        arrowLayer = document.createElement("div");
+        arrowLayer.className = "flow-arrow-layer";
+        arrowLayer.setAttribute("aria-hidden", "true");
+        track.appendChild(arrowLayer);
+      }
+
+      const gapCount = stages.length - 1;
+      while (arrowLayer.children.length < gapCount) {
+        const node = document.createElement("div");
+        node.className = "flow-arrow-node";
+        node.innerHTML = '<span class="pf-arr">&rarr;</span>';
+        arrowLayer.appendChild(node);
+      }
+      const arrowNodes = [...arrowLayer.children];
+
+      // 2. Clean process flow strip (posta + arrows only, no noisy packet text)
+      const telemetry = document.querySelector(".telemetry");
+      let strip = document.getElementById("processFlowStrip");
+      if (!strip && telemetry) {
+        strip = document.createElement("div");
+        strip.id = "processFlowStrip";
+        strip.className = "process-flow-strip";
+        const labels = ["01 INGEST", "02 CDC", "03 STREAM", "04 STORE", "05 SERVE"];
+        strip.innerHTML = labels
+          .map((lbl, i) => `<span class="pf-item" data-pf="${i}">${lbl}</span>${i < labels.length - 1 ? '<span class="pf-arrow">&rarr;</span>' : ""}`)
+          .join("");
+        telemetry.parentNode.insertBefore(strip, telemetry.nextSibling);
+      }
+      const pfItems = strip ? [...strip.querySelectorAll(".pf-item")] : [];
+
+      function positionArrows() {
+        const tr = track.getBoundingClientRect();
+        for (let i = 0; i < gapCount; i++) {
+          const rA = stages[i].getBoundingClientRect();
+          const rB = stages[i + 1].getBoundingClientRect();
+          const midX = ((rA.right + rB.left) / 2) - tr.left;
+          const midY = ((rA.top + rB.bottom) / 2) - tr.top;
+          arrowNodes[i].style.left = midX.toFixed(1) + "px";
+          arrowNodes[i].style.top = midY.toFixed(1) + "px";
+        }
+      }
+
+      const t0 = performance.now();
+      const cycleMs = 4500;
+
+      function tickArrows(now) {
+        positionArrows();
+        const u = ((now - t0) % cycleMs) / cycleMs;
+        const activeGap = Math.floor(u * gapCount) % gapCount;
+        const activeStage = Math.floor(u * stages.length) % stages.length;
+
+        arrowNodes.forEach((n, idx) => n.classList.toggle("is-lit", idx === activeGap));
+        pfItems.forEach((el, idx) => el.classList.toggle("is-active", idx === activeStage));
+        requestAnimationFrame(tickArrows);
+      }
+
+      window.addEventListener("resize", positionArrows);
+      requestAnimationFrame(tickArrows);
     })();
   </script>
 
