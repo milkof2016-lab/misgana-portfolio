@@ -634,6 +634,23 @@
       }
     }
 
+  
+    /* SAFE_CONNECTOR_DOTS_V2 */
+    .connector-dots-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden;
+    }
+    .connector-dot {
+      position: absolute; top: 50%; left: 0; width: 8px; height: 8px; border-radius: 999px;
+      background: var(--teal); border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 24%, transparent);
+      transform: translate3d(-999px, -50%, 0); will-change: transform, opacity;
+    }
+    .connector-dot.is-accent {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+    @media (max-width: 900px) { .connector-dots-layer { display: none; } }
+
   </style>
 </head>
 <body id="home">
@@ -1686,6 +1703,69 @@
       }
 
       requestAnimationFrame(glidePosta);
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach((node) => {
+        const el = node.parentElement;
+        if (!el || ["SCRIPT", "STYLE", "CODE", "PRE", "A"].includes(el.tagName)) return;
+        if (node.nodeValue && (node.nodeValue.includes("\ufffd") || node.nodeValue.includes(" ? "))) {
+          node.nodeValue = node.nodeValue
+            .replace(/\ufffd/g, " ? ")
+            .replace(/\s+\?\s+/g, " ? ");
+        }
+      });
+
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      if (!track || stages.length < 2) return;
+
+      let layer = track.querySelector(".connector-dots-layer");
+      if (!layer) {
+        layer = document.createElement("div");
+        layer.className = "connector-dots-layer";
+        layer.setAttribute("aria-hidden", "true");
+        track.appendChild(layer);
+      }
+
+      const dotCount = 6;
+      while (layer.children.length < dotCount) {
+        const d = document.createElement("span");
+        d.className = layer.children.length % 2 === 0 ? "connector-dot" : "connector-dot is-accent";
+        layer.appendChild(d);
+      }
+      const dots = [...layer.children];
+      const cycleMs = 3600;
+      const t0 = performance.now();
+
+      function tickDotsV2(now) {
+        const tr = track.getBoundingClientRect();
+        const centers = stages.map((s) => {
+          const r = s.getBoundingClientRect();
+          return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+        });
+        const segs = centers.length - 1;
+        dots.forEach((dot, idx) => {
+          const u = (((now - t0) / cycleMs) + idx / dotCount) % 1;
+          const scaled = u * segs;
+          const i = Math.min(segs - 1, Math.floor(scaled));
+          const frac = scaled - i;
+          const a = centers[i];
+          const b = centers[i + 1];
+          const x = a.x + (b.x - a.x) * frac;
+          const y = a.y + (b.y - a.y) * frac;
+          dot.style.opacity = frac < 0.08 || frac > 0.92 ? "0.25" : "0.95";
+          dot.style.transform = `translate3d(${(x - 4).toFixed(1)}px, ${(y - 4).toFixed(1)}px, 0)`;
+        });
+        requestAnimationFrame(tickDotsV2);
+      }
+      requestAnimationFrame(tickDotsV2);
     })();
   </script>
 
