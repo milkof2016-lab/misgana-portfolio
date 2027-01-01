@@ -15,26 +15,34 @@
       --brown: #5c4028;
       --brown-hover: #47311e;
       --gold: #b8963e;
+      --gold-soft: rgba(184, 150, 62, 0.22);
       --mint-bg: #dff2ec;
       --mint-ink: #1b6b5a;
       --li-blue: #0a66c2;
       --fb-blue: #1877f2;
       --radius: 14px;
-      --shadow: 0 10px 28px rgba(20, 20, 19, 0.06);
+      --shadow: 0 12px 32px rgba(20, 20, 19, 0.07);
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--ink);
-      padding: 28px 18px 56px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: auto;
+    }
+
+    body {
+      padding: 28px 24px 60px;
     }
 
     .wrap {
-      max-width: 1120px;
+      width: 100%;
+      min-width: 0;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
@@ -56,6 +64,12 @@
       height: 8px;
       border-radius: 999px;
       background: #2e9e86;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
     .pipeline-card {
@@ -66,6 +80,22 @@
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
+      min-width: 0;
+    }
+
+    .pipeline-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brown), var(--gold), var(--mint-ink), var(--gold), var(--brown));
+      background-size: 220% 100%;
+      animation: barShift 6s linear infinite;
+    }
+
+    @keyframes barShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
     }
 
     .top-bar {
@@ -117,6 +147,7 @@
     button:hover, .social-pill:hover {
       border-color: var(--brown);
       transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(92, 64, 40, 0.1);
     }
 
     button:disabled {
@@ -126,13 +157,13 @@
     }
 
     button.primary {
-      background: var(--brown);
+      background: linear-gradient(135deg, var(--brown), #7a5536);
       color: #fff;
       border-color: var(--brown);
     }
 
     button.primary:hover {
-      background: var(--brown-hover);
+      background: linear-gradient(135deg, var(--brown-hover), var(--brown));
     }
 
     button.active-toggle {
@@ -148,19 +179,48 @@
       justify-content: center;
     }
 
-    .icon-btn svg, .social-pill svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
+    /* Stage track + animated SVG bus */
+    .stage-track {
+      position: relative;
+      margin-top: 8px;
     }
 
-    /* Stages */
+    .bus-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .bus-line {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .bus-flow {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 10 14;
+      animation: flowDash 1.3s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -48; }
+    }
+
     .stages {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 28px;
-      margin-top: 8px;
+      gap: 24px;
       position: relative;
+      z-index: 2;
     }
 
     .stage {
@@ -171,27 +231,30 @@
       padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .stage:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--gold);
     }
 
     .stage.active {
       border-color: var(--brown);
-      box-shadow: 0 0 0 3px rgba(184, 150, 62, 0.28), 0 12px 24px rgba(92, 64, 40, 0.12);
-      transform: translateY(-4px);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+      box-shadow: 0 0 0 3px var(--gold-soft), 0 14px 26px rgba(92, 64, 40, 0.14);
+      transform: translateY(-5px) scale(1.02);
     }
 
     .stage.pulse {
-      animation: stagePulse 0.6s ease;
+      animation: stageRipple 0.7s ease;
     }
 
-    @keyframes stagePulse {
-      0% { box-shadow: 0 0 0 0 rgba(184, 150, 62, 0.65); }
-      100% { box-shadow: 0 0 0 16px rgba(184, 150, 62, 0); }
+    @keyframes stageRipple {
+      0% { box-shadow: 0 0 0 0 rgba(184, 150, 62, 0.75); }
+      100% { box-shadow: 0 0 0 22px rgba(184, 150, 62, 0); }
     }
 
     .stage-num {
@@ -201,7 +264,7 @@
       color: var(--brown);
       background: var(--card);
       border: 1px solid var(--line);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
@@ -218,38 +281,14 @@
       line-height: 1.35;
     }
 
-    .stage:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: -23px;
-      width: 16px;
-      height: 2px;
-      background: var(--gold);
-      transform: translateY(-50%);
-    }
-
-    .stage:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: -10px;
-      width: 0;
-      height: 0;
-      border-top: 5px solid transparent;
-      border-bottom: 5px solid transparent;
-      border-left: 7px solid var(--brown);
-      transform: translateY(-50%);
-    }
-
     /* Animated packet & trail */
     .packet {
       position: fixed;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 999px;
-      background: radial-gradient(circle at 35% 35%, #fff6d6, var(--gold) 55%, var(--brown));
-      box-shadow: 0 0 0 5px rgba(184, 150, 62, 0.25), 0 0 18px rgba(92, 64, 40, 0.65);
+      background: radial-gradient(circle at 35% 35%, #ffffff, var(--gold) 52%, var(--brown));
+      box-shadow: 0 0 0 6px rgba(184, 150, 62, 0.3), 0 0 22px rgba(92, 64, 40, 0.75);
       pointer-events: none;
       z-index: 999;
       transform: translate(-50%, -50%);
@@ -257,23 +296,23 @@
 
     .trail {
       position: fixed;
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
-      background: rgba(184, 150, 62, 0.45);
+      background: rgba(184, 150, 62, 0.5);
       pointer-events: none;
       z-index: 998;
       transform: translate(-50%, -50%);
-      animation: fadeTrail 0.42s ease forwards;
+      animation: fadeTrail 0.45s ease forwards;
     }
 
     @keyframes fadeTrail {
-      from { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
-      to { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+      from { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(0.15); }
     }
 
     .description {
-      margin: 20px 0 0;
+      margin: 22px 0 0;
       color: #2f2e2a;
       font-size: 14.5px;
       line-height: 1.65;
@@ -299,7 +338,6 @@
       font-weight: 800;
     }
 
-    /* Footer social pills */
     .card-footer {
       margin-top: 18px;
       padding-top: 16px;
@@ -344,7 +382,6 @@
       font-weight: 800;
     }
 
-    /* Bottom 3 columns */
     .columns {
       margin-top: 24px;
       display: grid;
@@ -357,6 +394,12 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .col:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
     }
 
     .col h2 {
@@ -395,13 +438,10 @@
     }
 
     @media (max-width: 880px) {
+      .bus-svg { display: none; }
       .stages {
         grid-template-columns: 1fr;
         gap: 12px;
-      }
-      .stage:not(:last-child)::after,
-      .stage:not(:last-child)::before {
-        display: none;
       }
       .columns {
         grid-template-columns: 1fr;
@@ -429,38 +469,45 @@
           <button id="autoBtn" type="button">Auto-play: Off</button>
           <button id="speedBtn" type="button">Speed: 1x</button>
           <button class="icon-btn" id="posterBtn" type="button" title="Download Poster PNG" aria-label="Download Poster PNG">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 4v4h10V6H7zm0 7v2h6v-2H7zm0 4v2h10v-2H7z"/>
             </svg>
           </button>
         </div>
       </div>
 
-      <div class="stages" id="stages">
-        <div class="stage active" data-index="0">
-          <div class="stage-num">01</div>
-          <div class="stage-title">Ingest</div>
-          <div class="stage-tools">Apache NiFi</div>
-        </div>
-        <div class="stage" data-index="1">
-          <div class="stage-num">02</div>
-          <div class="stage-title">Stream</div>
-          <div class="stage-tools">Apache Kafka</div>
-        </div>
-        <div class="stage" data-index="2">
-          <div class="stage-num">03</div>
-          <div class="stage-title">Process</div>
-          <div class="stage-tools">Apache Flink and Apache Spark</div>
-        </div>
-        <div class="stage" data-index="3">
-          <div class="stage-num">04</div>
-          <div class="stage-title">Store</div>
-          <div class="stage-tools">Apache Iceberg, Project Nessie</div>
-        </div>
-        <div class="stage" data-index="4">
-          <div class="stage-num">05</div>
-          <div class="stage-title">Serve</div>
-          <div class="stage-tools">Trino, ClickHouse, BI</div>
+      <div class="stage-track" id="stageTrack">
+        <svg class="bus-svg" id="busSvg" aria-hidden="true">
+          <path class="bus-line" id="busBase" d=""></path>
+          <path class="bus-flow" id="busFlow" d=""></path>
+        </svg>
+
+        <div class="stages" id="stages">
+          <div class="stage active" data-index="0">
+            <div class="stage-num">01</div>
+            <div class="stage-title">Ingest</div>
+            <div class="stage-tools">Apache NiFi</div>
+          </div>
+          <div class="stage" data-index="1">
+            <div class="stage-num">02</div>
+            <div class="stage-title">Stream</div>
+            <div class="stage-tools">Apache Kafka</div>
+          </div>
+          <div class="stage" data-index="2">
+            <div class="stage-num">03</div>
+            <div class="stage-title">Process</div>
+            <div class="stage-tools">Apache Flink and Apache Spark</div>
+          </div>
+          <div class="stage" data-index="3">
+            <div class="stage-num">04</div>
+            <div class="stage-title">Store</div>
+            <div class="stage-tools">Apache Iceberg, Project Nessie</div>
+          </div>
+          <div class="stage" data-index="4">
+            <div class="stage-num">05</div>
+            <div class="stage-title">Serve</div>
+            <div class="stage-tools">Trino, ClickHouse, BI</div>
+          </div>
         </div>
       </div>
 
@@ -472,6 +519,7 @@
         <div><span class="tag">STAGE:</span> <span id="inspStage">Ingest (Apache NiFi)</span></div>
         <div><span class="tag">EVENT ID:</span> <span id="inspEvent">evt_ready</span></div>
         <div><span class="tag">LATENCY:</span> <span id="inspLatency">12 ms</span></div>
+        <div><span class="tag">EVENTS:</span> <span id="inspCount">0</span></div>
       </div>
 
       <div class="card-footer">
@@ -527,4 +575,267 @@
         desc: "Enrich, deduplicate, window, and aggregate events in real time with Flink while running heavy batch transformations with Spark."
       },
       {
-        name:
+        name: "Store",
+        tools: "Apache Iceberg, Project Nessie",
+        latency: "110 ms",
+        desc: "Commit ACID lakehouse tables to object storage with Nessie branching, time travel, and safe schema evolution."
+      },
+      {
+        name: "Serve",
+        tools: "Trino, ClickHouse, BI",
+        latency: "29 ms",
+        desc: "Expose curated analytical views, low-latency serving tables, and executive BI dashboards for banking intelligence."
+      }
+    ];
+
+    const trackEl = document.getElementById("stageTrack");
+    const busBase = document.getElementById("busBase");
+    const busFlow = document.getElementById("busFlow");
+    const stageEls = Array.from(document.querySelectorAll(".stage"));
+    const descEl = document.getElementById("desc");
+    const inspStage = document.getElementById("inspStage");
+    const inspEvent = document.getElementById("inspEvent");
+    const inspLatency = document.getElementById("inspLatency");
+    const inspCount = document.getElementById("inspCount");
+
+    const sendBtn = document.getElementById("sendBtn");
+    const burstBtn = document.getElementById("burstBtn");
+    const autoBtn = document.getElementById("autoBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const posterBtn = document.getElementById("posterBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const toastEl = document.getElementById("toast");
+
+    let activeIndex = 0;
+    let speedMultiplier = 1;
+    let autoTimer = null;
+    let isRunning = false;
+    let totalEvents = 0;
+
+    function layoutBus() {
+      const tRect = trackEl.getBoundingClientRect();
+      if (!tRect.width || window.innerWidth <= 880) return;
+      const pts = stageEls.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - tRect.left, y: r.top + r.height / 2 - tRect.top };
+      });
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      busBase.setAttribute("d", d);
+      busFlow.setAttribute("d", d);
+    }
+
+    window.addEventListener("resize", layoutBus);
+    requestAnimationFrame(layoutBus);
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    }
+
+    function selectStage(index, eventId = null) {
+      activeIndex = index;
+      stageEls.forEach((el, i) => el.classList.toggle("active", i === index));
+      const meta = stageMeta[index];
+      descEl.textContent = meta.desc;
+      inspStage.textContent = `${meta.name} (${meta.tools})`;
+      inspLatency.textContent = meta.latency;
+      if (eventId) inspEvent.textContent = eventId;
+    }
+
+    stageEls.forEach((el) => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.index);
+        selectStage(idx);
+        el.classList.remove("pulse");
+        void el.offsetWidth;
+        el.classList.add("pulse");
+      });
+    });
+
+    function spawnTrail(x, y) {
+      const t = document.createElement("div");
+      t.className = "trail";
+      t.style.left = `${x}px`;
+      t.style.top = `${y}px`;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 450);
+    }
+
+    function animatePacket(fromEl, toEl, durationMs) {
+      return new Promise((resolve) => {
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+        const x1 = r1.left + r1.width / 2;
+        const y1 = r1.top + r1.height / 2;
+        const x2 = r2.left + r2.width / 2;
+        const y2 = r2.top + r2.height / 2;
+
+        const dot = document.createElement("div");
+        dot.className = "packet";
+        dot.style.left = `${x1}px`;
+        dot.style.top = `${y1}px`;
+        document.body.appendChild(dot);
+
+        const start = performance.now();
+        let lastTrail = 0;
+
+        function frame(now) {
+          const t = Math.min(1, (now - start) / durationMs);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const x = x1 + (x2 - x1) * ease;
+          const y = y1 + (y2 - y1) * ease - Math.sin(t * Math.PI) * 26;
+          dot.style.left = `${x}px`;
+          dot.style.top = `${y}px`;
+
+          if (now - lastTrail > 40) {
+            spawnTrail(x, y);
+            lastTrail = now;
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            dot.remove();
+            resolve();
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    async function runEvent(labelPrefix = "evt") {
+      totalEvents += 1;
+      inspCount.textContent = String(totalEvents);
+      const eventId = `${labelPrefix}_${Math.floor(1000 + Math.random() * 9000)}`;
+      selectStage(0, eventId);
+      stageEls[0].classList.add("pulse");
+
+      for (let i = 0; i < stageEls.length - 1; i++) {
+        await animatePacket(stageEls[i], stageEls[i + 1], 480 / speedMultiplier);
+        selectStage(i + 1, eventId);
+        stageEls[i + 1].classList.remove("pulse");
+        void stageEls[i + 1].offsetWidth;
+        stageEls[i + 1].classList.add("pulse");
+      }
+    }
+
+    sendBtn.addEventListener("click", async () => {
+      if (isRunning) return;
+      isRunning = true;
+      sendBtn.disabled = true;
+      try { await runEvent("evt"); } finally {
+        sendBtn.disabled = false;
+        isRunning = false;
+      }
+    });
+
+    burstBtn.addEventListener("click", async () => {
+      if (isRunning) return;
+      isRunning = true;
+      burstBtn.disabled = true;
+      try {
+        for (let b = 1; b <= 3; b++) await runEvent(`burst${b}`);
+      } finally {
+        burstBtn.disabled = false;
+        isRunning = false;
+      }
+    });
+
+    autoBtn.addEventListener("click", () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        autoBtn.textContent = "Auto-play: Off";
+        autoBtn.classList.remove("active-toggle");
+      } else {
+        autoBtn.textContent = "Auto-play: On";
+        autoBtn.classList.add("active-toggle");
+        const tick = async () => {
+          if (!isRunning) {
+            isRunning = true;
+            try { await runEvent("auto"); } finally { isRunning = false; }
+          }
+        };
+        tick();
+        autoTimer = setInterval(tick, 3200);
+      }
+    });
+
+    speedBtn.addEventListener("click", () => {
+      speedMultiplier = speedMultiplier === 1 ? 1.75 : speedMultiplier === 1.75 ? 0.65 : 1;
+      speedBtn.textContent = `Speed: ${speedMultiplier}x`;
+    });
+
+    posterBtn.addEventListener("click", () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 675;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#faf9f5";
+      ctx.fillRect(0, 0, 1200, 675);
+
+      ctx.fillStyle = "#f3efe6";
+      ctx.beginPath();
+      ctx.roundRect(40, 40, 1120, 595, 22);
+      ctx.fill();
+
+      ctx.fillStyle = "#5c4028";
+      ctx.font = "800 40px system-ui, sans-serif";
+      ctx.fillText("Follow an event through my stack", 78, 118);
+
+      ctx.fillStyle = "#5c5a54";
+      ctx.font = "600 20px system-ui, sans-serif";
+      ctx.fillText("Misgana Abera Binagde · BI & Analytics Developer", 78, 158);
+
+      const boxW = 192;
+      const gap = 22;
+      stageMeta.forEach((s, i) => {
+        const x = 78 + i * (boxW + gap);
+        const y = 225;
+        ctx.fillStyle = i === activeIndex ? "#5c4028" : "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(x, y, boxW, 150, 16);
+        ctx.fill();
+
+        ctx.fillStyle = i === activeIndex ? "#f3efe6" : "#5c4028";
+        ctx.font = "700 14px monospace";
+        ctx.fillText(`0${i + 1}`, x + 18, y + 36);
+
+        ctx.fillStyle = i === activeIndex ? "#ffffff" : "#141413";
+        ctx.font = "800 22px system-ui, sans-serif";
+        ctx.fillText(s.name, x + 18, y + 76);
+
+        ctx.fillStyle = i === activeIndex ? "#e6dfd1" : "#5c5a54";
+        ctx.font = "500 13px system-ui, sans-serif";
+        ctx.fillText(s.tools.slice(0, 24), x + 18, y + 112);
+      });
+
+      ctx.fillStyle = "#141413";
+      ctx.font = "600 18px system-ui, sans-serif";
+      ctx.fillText("Streaming (Kafka & Flink)  •  Lakehouse (Iceberg & Nessie)  •  Analytics (Banking BI)", 78, 468);
+
+      ctx.fillStyle = "#5c4028";
+      ctx.font = "700 17px monospace";
+      ctx.fillText("GitHub: milkof2016-lab  |  LinkedIn  |  Facebook", 78, 575);
+
+      const link = document.createElement("a");
+      link.download = "pipeline-poster.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Poster PNG downloaded!");
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Link copied!");
+      } catch {
+        showToast("Copy URL from address bar.");
+      }
+    });
+  </script>
+</body>
+</html>
