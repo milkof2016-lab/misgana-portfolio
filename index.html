@@ -174,7 +174,7 @@
       animation: ringSpin 9s linear infinite reverse;
     }
     .photo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo-fallback { font-size: 40px; font-weight: 900; color: var(--accent); }
+    .photo-fallback { font-size: 40px; font-weight: 900; color: var(--accent); place-items: center; width: 100%; height: 100%; }
 
     .section { margin-top: 34px; }
     .section h2 { margin: 0 0 14px; font-size: 26px; letter-spacing: -0.02em; }
@@ -234,8 +234,8 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
@@ -348,7 +348,7 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
-      .bus-svg, .post-mover { display: none; }
+      .bus-svg { display: none; }
       .hero, .grid-3, .grid-2, .metrics, .contact-grid, .stages { grid-template-columns: 1fr; }
     }
   </style>
@@ -395,7 +395,7 @@
       <aside class="portrait">
         <div class="photo-ring">
           <div class="photo-inner" id="photoBox">
-            <img id="profileImg" src="avatar.jpg" alt="Misgana Abera Binagde" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';" />
+            <img id="profileImg" src="avatar.jpg" alt="Misgana Abera Binagde" onload="this.style.display='block'; document.getElementById('photoFallback').style.display='none';" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';" />
             <div class="photo-fallback" id="photoFallback" style="display:none;">MA</div>
           </div>
         </div>
@@ -556,6 +556,12 @@
     const mEvents = document.getElementById("mEvents");
     const mLag = document.getElementById("mLag");
     const mRows = document.getElementById("mRows");
+    const bCdc = document.getElementById("bCdc");
+    const bKafka = document.getElementById("bKafka");
+    const bBi = document.getElementById("bBi");
+    const tCdc = document.getElementById("tCdc");
+    const tKafka = document.getElementById("tKafka");
+    const tBi = document.getElementById("tBi");
     const liveBtn = document.getElementById("liveToggleBtn");
 
     const msgs = [
@@ -615,6 +621,13 @@
       mEvents.textContent = eventsCount.toLocaleString();
       mLag.textContent = String(150 + Math.floor(Math.random() * 80));
       mRows.textContent = String(4500 + Math.floor(Math.random() * 900));
+
+      const cdc = 78 + Math.floor(Math.random() * 14);
+      const kafka = 82 + Math.floor(Math.random() * 12);
+      const bi = 88 + Math.floor(Math.random() * 10);
+      if (bCdc && tCdc) { bCdc.style.width = `${cdc}%`; tCdc.textContent = `${cdc}%`; }
+      if (bKafka && tKafka) { bKafka.style.width = `${kafka}%`; tKafka.textContent = `${kafka}%`; }
+      if (bBi && tBi) { bBi.style.width = `${bi}%`; tBi.textContent = `${bi}%`; }
     }
 
     async function runTrace() {
@@ -649,7 +662,7 @@
     });
 
     function tick(now) {
-      if (liveEnabled && !running && mover && window.innerWidth > 900) {
+      if (liveEnabled && !running && mover) {
         const pts = getCenters();
         const segCount = pts.length - 1;
         const u = ((now - startTime) % cycleMs) / cycleMs;
@@ -658,8 +671,9 @@
         const localT = scaled - seg;
         const ease = localT < 0.5 ? 2 * localT * localT : 1 - Math.pow(-2 * localT + 2, 2) / 2;
 
+        const isMobile = window.innerWidth <= 900;
         const x = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * ease;
-        const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - Math.sin(localT * Math.PI) * 20;
+        const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - (isMobile ? 0 : Math.sin(localT * Math.PI) * 20);
         mover.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
 
         const idx = localT > 0.65 ? seg + 1 : seg;
@@ -668,7 +682,7 @@
           if (idx === 0) bumpMetrics();
         }
 
-        if (now - lastTrailAt > 75) {
+        if (now - lastTrailAt > 85) {
           spawnTrail(x, y);
           lastTrailAt = now;
         }
