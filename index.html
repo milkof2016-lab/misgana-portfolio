@@ -158,6 +158,35 @@
       .btn { min-height: 36px; }
     }
 
+  
+    #postMover {
+      position: absolute !important;
+      z-index: 50 !important;
+      opacity: 1 !important;
+      display: grid !important;
+      place-items: center !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 5px var(--glow), 0 8px 18px rgba(0,0,0,0.25) !important;
+      pointer-events: none !important;
+    }
+    #navPostaDot {
+      position: fixed !important;
+      z-index: 9999 !important;
+      opacity: 1 !important;
+      display: grid !important;
+      place-items: center !important;
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: #fff !important;
+      pointer-events: none !important;
+    }
+
   </style>
 </head>
 <body id="home">
@@ -585,5 +614,77 @@
       requestAnimationFrame(step);
     })();
   </script>
+
+  <script>
+    (function () {
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      let mover = document.getElementById("postMover");
+      if (!mover && track) {
+        mover = document.createElement("div");
+        mover.id = "postMover";
+        mover.textContent = "?";
+        track.appendChild(mover);
+      }
+      if (mover && !mover.innerHTML.trim()) {
+        mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+      }
+
+      let navDot = document.getElementById("navPostaDot");
+      if (!navDot) {
+        navDot = document.createElement("div");
+        navDot.id = "navPostaDot";
+        navDot.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+        document.body.appendChild(navDot);
+      }
+
+      const navLinks = [...document.querySelectorAll(".nav a")];
+      const t0 = performance.now();
+
+      function rescueMoverFrame(now) {
+        const elapsed = now - t0;
+
+        // 1) Continuous move across pipeline stages
+        if (mover && track && stages.length > 1) {
+          const tr = track.getBoundingClientRect();
+          const cycle = 4500;
+          const u = (elapsed % cycle) / cycle;
+          const segs = stages.length - 1;
+          const scaled = u * segs;
+          const i = Math.min(segs - 1, Math.floor(scaled));
+          const frac = scaled - i;
+          const rA = stages[i].getBoundingClientRect();
+          const rB = stages[i + 1].getBoundingClientRect();
+          const ax = rA.left + rA.width / 2 - tr.left;
+          const ay = rA.top + rA.height / 2 - tr.top;
+          const bx = rB.left + rB.width / 2 - tr.left;
+          const by = rB.top + rB.height / 2 - tr.top;
+          const x = ax + (bx - ax) * frac;
+          const y = ay + (by - ay) * frac - Math.sin(frac * Math.PI) * 14;
+          mover.style.left = "0px";
+          mover.style.top = "0px";
+          mover.style.transform = `translate3d(${(x - 17).toFixed(1)}px, ${(y - 17).toFixed(1)}px, 0)`;
+        }
+
+        // 2) Continuous glide across top nav links
+        if (navDot && navLinks.length > 0) {
+          const idx = Math.floor(elapsed / 1400) % navLinks.length;
+          const el = navLinks[idx];
+          if (el) {
+            const r = el.getBoundingClientRect();
+            const x = r.left + r.width / 2 - 14;
+            const y = Math.max(4, r.top - 18);
+            navDot.style.left = "0px";
+            navDot.style.top = "0px";
+            navDot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+
 </body>
 </html>
