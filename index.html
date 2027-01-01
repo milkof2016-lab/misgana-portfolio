@@ -483,5 +483,107 @@
     })();
   </script>
 
+<script>
+    (function () {
+      const existing = document.getElementById("navPostaDot");
+      if (existing) existing.remove();
+
+      const dot = document.createElement("div");
+      dot.id = "navPostaDot";
+      dot.className = "nav-posta-dot show";
+      dot.setAttribute("aria-hidden", "true");
+      dot.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+      document.body.appendChild(dot);
+
+      const navLinks = [...document.querySelectorAll(".nav a")];
+      const allTargets = [...document.querySelectorAll(".nav a, .hero-left a.btn")];
+
+      let lockedEl = null;
+      let hoverEl = null;
+      let tourIndex = 0;
+      let lastTourTime = 0;
+      let curX = null;
+      let curY = null;
+
+      function getTargetPos(el) {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return null;
+        return {
+          x: Math.max(20, Math.min(window.innerWidth - 20, r.left + r.width / 2)),
+          y: Math.max(18, r.top - 12)
+        };
+      }
+
+      function syncActiveClasses(activeEl) {
+        allTargets.forEach((t) => t.classList.toggle("posta-active", t === activeEl));
+      }
+
+      function detectSectionLink() {
+        const y = window.scrollY + 140;
+        let current = navLinks[0] || null;
+        for (const a of navLinks) {
+          const href = a.getAttribute("href") || "";
+          if (!href.startsWith("#")) continue;
+          const sec = document.querySelector(href);
+          if (sec && sec.offsetTop <= y) current = a;
+        }
+        return current;
+      }
+
+      function step(now) {
+        let activeEl = lockedEl || hoverEl;
+        if (!activeEl) {
+          if (window.scrollY < 80) {
+            if (now - lastTourTime > 1700 && navLinks.length > 0) {
+              tourIndex = (tourIndex + 1) % navLinks.length;
+              lastTourTime = now;
+            }
+            activeEl = navLinks[tourIndex] || allTargets[0] || null;
+          } else {
+            activeEl = detectSectionLink();
+          }
+        }
+
+        const pos = getTargetPos(activeEl);
+        if (pos) {
+          if (curX === null) { curX = pos.x; curY = pos.y; }
+          curX += (pos.x - curX) * 0.16;
+          curY += (pos.y - curY) * 0.16;
+          dot.style.left = `${curX.toFixed(1)}px`;
+          dot.style.top = `${curY.toFixed(1)}px`;
+          dot.classList.add("show");
+          syncActiveClasses(activeEl);
+        }
+        requestAnimationFrame(step);
+      }
+
+      allTargets.forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          hoverEl = el;
+        });
+        el.addEventListener("mouseleave", () => {
+          if (hoverEl === el) hoverEl = null;
+        });
+        el.addEventListener("click", (e) => {
+          lockedEl = el;
+          const href = el.getAttribute("href") || "";
+          if (href.startsWith("#")) {
+            const stageMap = { "#home": 0, "#about": 1, "#contact": 2, "#skills": 3, "#projects": 4 };
+            const stages = [...document.querySelectorAll("#stages .stage")];
+            const idx = stageMap[href];
+            if (idx !== undefined && stages[idx]) {
+              e.preventDefault();
+              stages[idx].click();
+              const targetEl = document.querySelector(href);
+              if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
+
+      requestAnimationFrame(step);
+    })();
+  </script>
 </body>
 </html>
