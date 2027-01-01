@@ -702,6 +702,22 @@
       .center-connector-dot { display: none; }
     }
 
+  
+    /* CONTINUOUS_POSTA_IMAGE_STYLE */
+    .data-packet, .pkt-alt, #flowPayload, .flow-arrow-layer, .flow-arrow-node, .process-flow-strip {
+      display: none !important;
+    }
+    #postMover {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      z-index: 50 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: none !important;
+      will-change: transform !important;
+    }
+
   </style>
 </head>
 <body id="home">
@@ -1987,6 +2003,89 @@
           requestAnimationFrame(stepCenterDot);
         }
       }, 600);
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      // 1. Clean visible '?' separators in DOM text nodes only (safe against HTML tags)
+      function cleanQuestionMarks() {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((n) => {
+          const el = n.parentElement;
+          if (!el || ["SCRIPT", "STYLE", "CODE", "PRE", "A"].includes(el.tagName)) return;
+          if (n.nodeValue && n.nodeValue.includes(" ? ")) {
+            n.nodeValue = n.nodeValue.replace(/ \? /g, " ? ");
+          }
+        });
+      }
+      cleanQuestionMarks();
+      new MutationObserver(cleanQuestionMarks).observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+
+      // 2. Keep #postMover gliding continuously across stages 01 -> 05 without stopping
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      if (!track || stages.length < 2) return;
+
+      let mover = document.getElementById("postMover");
+      if (!mover) {
+        mover = document.createElement("div");
+        mover.id = "postMover";
+        track.appendChild(mover);
+      }
+
+      const cycleMs = 5000;
+      const origin = performance.now();
+      let lastTick = performance.now();
+      let rafId = 0;
+
+      function animatePosta(now) {
+        if (!document.body.contains(mover)) {
+          track.appendChild(mover);
+        }
+        const tr = track.getBoundingClientRect();
+        const centers = stages.map((s) => {
+          const r = s.getBoundingClientRect();
+          return {
+            x: r.left + r.width / 2 - tr.left,
+            y: r.top + r.height / 2 - tr.top
+          };
+        });
+
+        const segs = centers.length - 1;
+        const u = ((now - origin) % cycleMs) / cycleMs;
+        const scaled = u * segs;
+        const i = Math.min(segs - 1, Math.floor(scaled));
+        const frac = scaled - i;
+
+        const a = centers[i];
+        const b = centers[i + 1];
+        const x = a.x + (b.x - a.x) * frac;
+        const y = a.y + (b.y - a.y) * frac;
+
+        const halfW = (mover.offsetWidth || 34) / 2;
+        const halfH = (mover.offsetHeight || 34) / 2;
+        mover.style.transform = `translate3d(${(x - halfW).toFixed(1)}px, ${(y - halfH).toFixed(1)}px, 0)`;
+
+        lastTick = now;
+        rafId = requestAnimationFrame(animatePosta);
+      }
+
+      // Kill any external pause/stop timers on stage click/hover by re-arming watchdog
+      rafId = requestAnimationFrame(animatePosta);
+      setInterval(() => {
+        if (performance.now() - lastTick > 900) {
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(animatePosta);
+        }
+      }, 500);
     })();
   </script>
 
