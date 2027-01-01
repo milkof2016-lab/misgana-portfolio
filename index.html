@@ -161,10 +161,7 @@
       animation: ringSpin 9s linear infinite;
       position: relative;
     }
-
-    @keyframes ringSpin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes ringSpin { to { transform: rotate(360deg); } }
 
     .photo-inner {
       width: 100%;
@@ -176,19 +173,8 @@
       place-items: center;
       animation: ringSpin 9s linear infinite reverse;
     }
-
-    .photo-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-fallback {
-      font-size: 40px;
-      font-weight: 900;
-      color: var(--accent);
-    }
+    .photo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-fallback { font-size: 40px; font-weight: 900; color: var(--accent); }
 
     .section { margin-top: 34px; }
     .section h2 { margin: 0 0 14px; font-size: 26px; letter-spacing: -0.02em; }
@@ -201,7 +187,6 @@
       position: relative;
       overflow: hidden;
     }
-
     .pipeline-box::before {
       content: "";
       position: absolute;
@@ -241,9 +226,43 @@
       stroke: var(--accent-2);
       stroke-width: 3.5;
       stroke-dasharray: 10 14;
-      animation: flowMove 1.15s linear infinite;
+      animation: flowMove 1.1s linear infinite;
     }
     @keyframes flowMove { to { stroke-dashoffset: -48; } }
+
+    .post-mover {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 6px var(--glow), 0 10px 22px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      z-index: 10;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+
+    .post-trail {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      pointer-events: none;
+      z-index: 9;
+      transform: translate(-50%, -50%);
+      animation: postTrailFade 0.45s ease forwards;
+    }
+    @keyframes postTrailFade {
+      from { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(0.15); }
+    }
 
     .stages {
       display: grid;
@@ -276,31 +295,6 @@
     .stage-code { font-size: 11px; font-weight: 800; color: var(--accent); }
     .stage-name { font-size: 15px; font-weight: 800; margin: 4px 0; }
     .stage-tools { font-size: 12px; color: var(--muted); }
-
-    .packet {
-      position: fixed;
-      width: 16px; height: 16px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 35% 35%, #fff, var(--accent-2) 55%, var(--accent));
-      box-shadow: 0 0 0 6px var(--glow), 0 0 20px var(--accent-2);
-      pointer-events: none;
-      z-index: 999;
-      transform: translate(-50%, -50%);
-    }
-    .trail {
-      position: fixed;
-      width: 10px; height: 10px;
-      border-radius: 999px;
-      background: var(--accent-2);
-      pointer-events: none;
-      z-index: 998;
-      transform: translate(-50%, -50%);
-      animation: trailFade 0.45s ease forwards;
-    }
-    @keyframes trailFade {
-      from { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
-      to { opacity: 0; transform: translate(-50%, -50%) scale(0.15); }
-    }
 
     .telemetry {
       margin-top: 16px;
@@ -354,7 +348,7 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
-      .bus-svg { display: none; }
+      .bus-svg, .post-mover { display: none; }
       .hero, .grid-3, .grid-2, .metrics, .contact-grid, .stages { grid-template-columns: 1fr; }
     }
   </style>
@@ -424,6 +418,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
             <button class="btn" id="burstBtn" type="button">Burst (3x)</button>
+            <button class="btn" id="liveToggleBtn" type="button">Live Flow: On</button>
           </div>
         </div>
 
@@ -432,6 +427,13 @@
             <path class="bus-base" id="busBase" d=""></path>
             <path class="bus-flow" id="busFlow" d=""></path>
           </svg>
+
+          <div class="post-mover" id="postMover" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </div>
+
           <div class="stages" id="stages">
             <div class="stage active" data-i="0"><div class="stage-code">01 · INGEST</div><div class="stage-name">INGEST</div><div class="stage-tools">Oracle 26i (ODB)</div></div>
             <div class="stage" data-i="1"><div class="stage-code">02 · CAPTURE</div><div class="stage-name">CDC</div><div class="stage-tools">Debezium LogMiner</div></div>
@@ -471,4 +473,264 @@
         <article class="card proj" data-cat="cdc"><div class="chip">CDC &amp; Streaming</div><h3>Oracle → Kafka → ClickHouse CDC</h3><p style="color:var(--muted);font-size:14px;">Containerized real-time pipeline using Debezium, Kafka (KRaft), ClickHouse, Grafana, and cAdvisor.</p></article>
         <article class="card proj" data-cat="sql"><div class="chip">Oracle SQL</div><h3>Core Banking &amp; Regulatory Views</h3><p style="color:var(--muted);font-size:14px;">Structured Oracle SQL views, RTGS summaries, and post-ETL reconciliation queries for banking reporting.</p></article>
         <article class="card proj" data-cat="bi"><div class="chip">BI &amp; Catalog</div><h3>Data Dictionary &amp; Ops Portals</h3><p style="color:var(--muted);font-size:14px;">Apache Superset, Power BI star schemas, FastAPI metadata services, and Streamlit operational trackers.</p></article>
-      
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2>Technologies &amp; Expertise</h2>
+      <div class="grid-2">
+        <div class="card"><strong>Move &amp; CDC data</strong><div class="chips"><span class="chip">Oracle DB</span><span class="chip">Debezium CDC</span><span class="chip">Apache Kafka</span><span class="chip">Data Pump / ETL</span></div></div>
+        <div class="card"><strong>Store &amp; model</strong><div class="chips"><span class="chip">ClickHouse</span><span class="chip">Oracle SQL</span><span class="chip">Star Schema</span><span class="chip">PostgreSQL</span></div></div>
+        <div class="card"><strong>Serve &amp; monitor</strong><div class="chips"><span class="chip">Apache Superset</span><span class="chip">Power BI</span><span class="chip">Grafana</span><span class="chip">cAdvisor</span></div></div>
+        <div class="card"><strong>Automate &amp; govern</strong><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI / Streamlit</span><span class="chip">Docker</span><span class="chip">Data Lineage</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <h2>Academic Background</h2>
+      <div class="grid-2">
+        <div class="card"><strong>Data Engineering &amp; Operations Experience</strong><p style="color:var(--muted);margin:6px 0 0;">Banking ETL, Standby Monitoring, Metadata Catalog &amp; BI Delivery.</p></div>
+        <div class="card"><strong>Computing &amp; Analytics Foundation</strong><p style="color:var(--muted);margin:6px 0 0;">Database systems, SQL warehousing, Python automation, and executive reporting.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Let&apos;s Connect &amp; Collaborate</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <p style="margin-top:0;color:var(--muted);">Open to data engineering architecture discussions, CDC/OLAP consulting, and BI collaborations.</p>
+          <div class="card" style="background:var(--surface);"><strong>Recent Note</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">Static portfolio hosted on GitHub Pages; form preview runs locally.</p></div>
+        </div>
+        <form class="card" id="contactForm">
+          <input type="text" placeholder="Your name" required />
+          <input type="text" placeholder="Role or organization" />
+          <textarea rows="4" placeholder="Message" required></textarea>
+          <button class="btn primary" type="submit" style="width:100%;justify-content:center;">Send message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer-links">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+      <span style="font-size:13px;color:var(--muted);">Misgana Abera Binagde · Addis Ababa</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const h = document.documentElement;
+      h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
+    });
+
+    document.getElementById("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const img = document.getElementById("profileImg");
+      const fb = document.getElementById("photoFallback");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+      fb.style.display = "none";
+      toast("Photo preview loaded");
+    });
+
+    const track = document.getElementById("stageTrack");
+    const mover = document.getElementById("postMover");
+    const busBase = document.getElementById("busBase");
+    const busFlow = document.getElementById("busFlow");
+    const stageEls = [...document.querySelectorAll(".stage")];
+    const stageDesc = document.getElementById("stageDesc");
+    const mEvents = document.getElementById("mEvents");
+    const mLag = document.getElementById("mLag");
+    const mRows = document.getElementById("mRows");
+    const liveBtn = document.getElementById("liveToggleBtn");
+
+    const msgs = [
+      "01 · INGEST: Oracle 26i (ODB) source commit captured.",
+      "02 · CAPTURE: Debezium LogMiner extracted change from redo logs.",
+      "03 · STREAM: Apache Kafka partitioned and buffered event stream.",
+      "04 · STORE: ClickHouse materialized analytical rows.",
+      "05 · SERVE & MONITOR: Superset refreshed; Grafana & cAdvisor healthy."
+    ];
+
+    let activeIdx = 0;
+    let eventsCount = 1241;
+    let running = false;
+    let liveEnabled = true;
+    let lastStageIdx = -1;
+    let lastTrailAt = 0;
+    const cycleMs = 5200;
+    let startTime = performance.now();
+
+    function getCenters() {
+      const r0 = track.getBoundingClientRect();
+      return stageEls.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - r0.left, y: r.top + r.height / 2 - r0.top };
+      });
+    }
+
+    function layoutBus() {
+      if (!busBase || !busFlow || window.innerWidth <= 900) return;
+      const pts = getCenters();
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      busBase.setAttribute("d", d);
+      busFlow.setAttribute("d", d);
+    }
+
+    function selectStage(i) {
+      activeIdx = i;
+      lastStageIdx = i;
+      stageEls.forEach((el, idx) => el.classList.toggle("active", idx === i));
+      const parts = msgs[i].split(":");
+      stageDesc.innerHTML = `<strong>${parts[0]}:</strong>${parts.slice(1).join(":")}`;
+    }
+
+    stageEls.forEach((el) => el.addEventListener("click", () => selectStage(Number(el.dataset.i))));
+
+    function spawnTrail(x, y) {
+      const dot = document.createElement("div");
+      dot.className = "post-trail";
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+      track.appendChild(dot);
+      setTimeout(() => dot.remove(), 450);
+    }
+
+    function bumpMetrics() {
+      eventsCount += 1;
+      mEvents.textContent = eventsCount.toLocaleString();
+      mLag.textContent = String(150 + Math.floor(Math.random() * 80));
+      mRows.textContent = String(4500 + Math.floor(Math.random() * 900));
+    }
+
+    async function runTrace() {
+      bumpMetrics();
+      selectStage(0);
+      for (let i = 0; i < stageEls.length - 1; i++) {
+        await new Promise((r) => setTimeout(r, 340));
+        selectStage(i + 1);
+        stageEls[i + 1].classList.remove("pulse");
+        void stageEls[i + 1].offsetWidth;
+        stageEls[i + 1].classList.add("pulse");
+      }
+    }
+
+    document.getElementById("sendEventBtn").addEventListener("click", async () => {
+      if (running) return;
+      running = true;
+      startTime = performance.now();
+      try { await runTrace(); } finally { running = false; }
+    });
+
+    document.getElementById("burstBtn").addEventListener("click", async () => {
+      if (running) return;
+      running = true;
+      try { for (let k = 0; k < 3; k++) await runTrace(); } finally { running = false; }
+    });
+
+    liveBtn.addEventListener("click", () => {
+      liveEnabled = !liveEnabled;
+      liveBtn.textContent = liveEnabled ? "Live Flow: On" : "Live Flow: Off";
+      if (liveEnabled) startTime = performance.now();
+    });
+
+    function tick(now) {
+      if (liveEnabled && !running && mover && window.innerWidth > 900) {
+        const pts = getCenters();
+        const segCount = pts.length - 1;
+        const u = ((now - startTime) % cycleMs) / cycleMs;
+        const scaled = u * segCount;
+        const seg = Math.min(segCount - 1, Math.floor(scaled));
+        const localT = scaled - seg;
+        const ease = localT < 0.5 ? 2 * localT * localT : 1 - Math.pow(-2 * localT + 2, 2) / 2;
+
+        const x = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * ease;
+        const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - Math.sin(localT * Math.PI) * 20;
+        mover.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+
+        const idx = localT > 0.65 ? seg + 1 : seg;
+        if (idx !== lastStageIdx) {
+          selectStage(idx);
+          if (idx === 0) bumpMetrics();
+        }
+
+        if (now - lastTrailAt > 75) {
+          spawnTrail(x, y);
+          lastTrailAt = now;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", layoutBus);
+    layoutBus();
+    requestAnimationFrame(tick);
+
+    document.getElementById("posterBtn").addEventListener("click", () => {
+      const c = document.createElement("canvas");
+      c.width = 1200; c.height = 630;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#f7f4ec"; ctx.fillRect(0, 0, 1200, 630);
+      ctx.fillStyle = "#efe9dc"; ctx.beginPath(); ctx.roundRect(40, 40, 1120, 550, 22); ctx.fill();
+      ctx.fillStyle = "#6b3f22"; ctx.font = "800 40px system-ui, sans-serif";
+      ctx.fillText("Misgana Abera · CDC & Data Engineering", 78, 120);
+      ctx.fillStyle = "#5d5349"; ctx.font = "600 20px system-ui, sans-serif";
+      ctx.fillText("Oracle → Debezium → Kafka → ClickHouse → Superset / Grafana", 78, 165);
+      const stagesShort = ["INGEST", "CDC", "STREAM", "STORE", "SERVE"];
+      stagesShort.forEach((s, i) => {
+        const x = 78 + i * 212, y = 235;
+        ctx.fillStyle = i === activeIdx ? "#6b3f22" : "#ffffff";
+        ctx.beginPath(); ctx.roundRect(x, y, 192, 130, 16); ctx.fill();
+        ctx.fillStyle = i === activeIdx ? "#ffffff" : "#1b1714";
+        ctx.font = "800 22px system-ui, sans-serif";
+        ctx.fillText(`0${i + 1} · ${s}`, x + 18, y + 72);
+      });
+      ctx.fillStyle = "#1d6f63"; ctx.font = "700 18px monospace";
+      ctx.fillText("GitHub: milkof2016-lab  |  LinkedIn  |  Facebook", 78, 520);
+      const a = document.createElement("a");
+      a.download = "misgana-pipeline-poster.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      toast("Poster PNG downloaded");
+    });
+
+    const filterBtns = [...document.querySelectorAll(".filter-btn")];
+    const projects = [...document.querySelectorAll(".proj")];
+    const searchInput = document.getElementById("projectSearch");
+    let cat = "all";
+    function filterProjects() {
+      const q = searchInput.value.trim().toLowerCase();
+      projects.forEach((p) => {
+        const ok = (cat === "all" || p.dataset.cat === cat) && (!q || p.textContent.toLowerCase().includes(q));
+        p.style.display = ok ? "" : "none";
+      });
+    }
+    filterBtns.forEach((b) => b.addEventListener("click", () => {
+      cat = b.dataset.cat;
+      filterBtns.forEach((x) => x.classList.toggle("primary", x === b));
+      filterProjects();
+    }));
+    searchInput.addEventListener("input", filterProjects);
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      toast("Message preview saved locally");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
