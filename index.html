@@ -651,6 +651,35 @@
     }
     @media (max-width: 900px) { .connector-dots-layer { display: none; } }
 
+  
+    /* VIDEO1_POSTA_MATCH */
+    .flow-arrow-layer,
+    .flow-arrow-node,
+    .process-flow-strip,
+    .data-packet,
+    .pkt-alt,
+    #flowPayload { display: none !important; }
+
+    #postMover {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      z-index: 45 !important;
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 999px !important;
+      display: grid !important;
+      place-items: center !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 0 0 4px var(--glow), 0 6px 14px rgba(0,0,0,0.22) !important;
+      pointer-events: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      will-change: transform !important;
+    }
+
   </style>
 </head>
 <body id="home">
@@ -1810,6 +1839,61 @@
           characterData: true
         });
       }
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      document.querySelectorAll(".flow-arrow-layer, #processFlowStrip").forEach((el) => el.remove());
+
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      if (!track || stages.length < 2) return;
+
+      let mover = document.getElementById("postMover");
+      if (!mover) {
+        mover = document.createElement("div");
+        mover.id = "postMover";
+        track.appendChild(mover);
+      }
+      mover.setAttribute("aria-hidden", "true");
+      mover.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+
+      const cycleMs = 5200;
+      const t0 = performance.now();
+      let lastActive = -1;
+
+      function glideVideoPosta(now) {
+        const tr = track.getBoundingClientRect();
+        const centers = stages.map((s) => {
+          const r = s.getBoundingClientRect();
+          return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+        });
+
+        const segs = centers.length - 1;
+        const u = ((now - t0) % cycleMs) / cycleMs;
+        const scaled = u * segs;
+        const i = Math.min(segs - 1, Math.floor(scaled));
+        const frac = scaled - i;
+
+        const a = centers[i];
+        const b = centers[i + 1];
+        const x = a.x + (b.x - a.x) * frac;
+        const y = a.y + (b.y - a.y) * frac;
+
+        mover.style.transform = `translate3d(${(x - 15).toFixed(1)}px, ${(y - 15).toFixed(1)}px, 0)`;
+
+        const active = frac > 0.6 ? i + 1 : i;
+        if (active !== lastActive) {
+          lastActive = active;
+          stages.forEach((el, idx) => el.classList.toggle("active", idx === active));
+        }
+
+        requestAnimationFrame(glideVideoPosta);
+      }
+
+      requestAnimationFrame(glideVideoPosta);
     })();
   </script>
 
