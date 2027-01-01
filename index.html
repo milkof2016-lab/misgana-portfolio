@@ -481,6 +481,89 @@
     }
     @media (max-width: 900px) { .stages::after { display: none; } }
 
+  
+    /* POSTA_ONLY_CONNECTOR_STYLE */
+    .flow-arrow-layer,
+    .flow-arrow-node,
+    .process-flow-strip,
+    .data-packet,
+    .pkt-alt,
+    #flowPayload { display: none !important; }
+
+    .stages {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .stages::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 50%;
+      height: 2px;
+      background: var(--line);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .stages::after {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--teal), var(--accent), transparent);
+      background-size: 200% 100%;
+      animation: postaTrackFlow 3.2s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes postaTrackFlow {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .stage {
+      position: relative;
+      z-index: 2;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .stage.active, .stage.flow-lit {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent);
+    }
+    #postMover {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      z-index: 50 !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 999px !important;
+      display: grid !important;
+      place-items: center !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 5px var(--glow), 0 8px 18px rgba(0,0,0,0.24) !important;
+      pointer-events: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    @media (max-width: 900px) {
+      .stages { grid-template-columns: 1fr; gap: 10px; }
+      .stages::before, .stages::after {
+        left: 50%; right: auto; top: 5%; bottom: 5%;
+        width: 2px; height: auto; transform: translateX(-50%);
+      }
+    }
+
   </style>
 </head>
 <body id="home">
@@ -1424,6 +1507,61 @@
           el.title = contracts[i] || titles[i];
         }
       });
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      document.querySelectorAll(".flow-arrow-layer, #processFlowStrip").forEach((el) => el.remove());
+
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      if (!track || stages.length < 2) return;
+
+      let mover = document.getElementById("postMover");
+      if (!mover) {
+        mover = document.createElement("div");
+        mover.id = "postMover";
+        track.appendChild(mover);
+      }
+      mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+
+      const cycleMs = 4600;
+      const t0 = performance.now();
+      let lastStage = -1;
+
+      function runPostaOnly(now) {
+        const tr = track.getBoundingClientRect();
+        const centers = stages.map((s) => {
+          const r = s.getBoundingClientRect();
+          return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+        });
+
+        const segs = centers.length - 1;
+        const u = ((now - t0) % cycleMs) / cycleMs;
+        const scaled = u * segs;
+        const i = Math.min(segs - 1, Math.floor(scaled));
+        const frac = scaled - i;
+
+        const a = centers[i];
+        const b = centers[i + 1];
+        const arc = window.innerWidth > 900 ? Math.sin(frac * Math.PI) * 12 : 0;
+        const x = a.x + (b.x - a.x) * frac;
+        const y = a.y + (b.y - a.y) * frac - arc;
+
+        mover.style.transform = `translate3d(${(x - 17).toFixed(1)}px, ${(y - 17).toFixed(1)}px, 0)`;
+
+        const active = frac > 0.65 ? i + 1 : i;
+        if (active !== lastStage) {
+          lastStage = active;
+          stages.forEach((el, k) => el.classList.toggle("active", k === active));
+        }
+
+        requestAnimationFrame(runPostaOnly);
+      }
+
+      requestAnimationFrame(runPostaOnly);
     })();
   </script>
 
