@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>>
-<<html lang="en" data-theme="light">>
-<<head>>
-  <<meta charset="UTF-8" />>
-  <<meta name="viewport" content="width=device-width, initial-scale=1.0" />>
-  <<title>>Misgana Abera · DEO — Data Engineering Portfolio<</title>>
-  <<style>>
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misgana Abera · DEO — Data Engineering Portfolio</title>
+  <style>
     :root {
       --bg: #f7f4ec; --card: #efe9dc; --surface: #ffffff; --ink: #1b1714;
       --muted: #5d5349; --line: #d8cebc; --accent: #6b3f22; --accent-2: #c98a2e;
@@ -634,204 +634,157 @@
       }
     }
 
-  <
-    /* CONNECTOR_DOTS_CONTINUOUS */
-    .connector-dots-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 12;
-      overflow: hidden;
-    }
-    .connector-dot {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--teal);
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 24%, transparent);
-      transform: translate3d(-999px, -50%, 0);
-      will-change: transform, opacity;
-    }
-    .connector-dot.is-accent {
-      background: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
-    }
-    @media (max-width: 900px) {
-      .connector-dots-layer { display: none; }
-    }
+  </style>
+</head>
+<body id="home">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="live-dot"></span> Misgana Abera · DEO</div>
+      <nav class="nav">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn" id="themeBtn" type="button">Light / dark</button>
+        <button class="btn icon-btn" id="posterBtn" type="button" title="Download Poster PNG" aria-label="Download Poster PNG">PNG</button>
+      </div>
+    </div>
+  </header>
 
-  
-    /* SAFE_CONNECTOR_DOTS */
-    .connector-dots-layer {
-      position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden;
-    }
-    .connector-dot {
-      position: absolute; top: 50%; left: 0; width: 8px; height: 8px; border-radius: 999px;
-      background: var(--teal); border: 1.5px solid #ffffff;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 24%, transparent);
-      transform: translate3d(-999px, -50%, 0); will-change: transform, opacity;
-    }
-    .connector-dot.is-accent {
-      background: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
-    }
-    @media (max-width: 900px) { .connector-dots-layer { display: none; } }
+  <main class="wrap">
+    <section class="hero-stage">
+      <div class="hero-left">
+        <div>
+          <div class="eyebrow">Data Engineering &amp; Operations Officer · DEO</div>
+          <h1>Engineering Data.<br />Unlocking Intelligence.<br /><span>Driving Impact.</span></h1>
+          <p><strong>Misgana Abera Binagde</strong> — building Oracle ETL/CDC pipelines, Kafka streams, ClickHouse marts, and Superset &amp; Power BI dashboards.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <a class="btn primary" href="#projects">See my work</a>
+            <a class="btn" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
 
-  </style>>
-<</head>>
-<<body id="home">>
-  <<header class="topbar">>
-    <<div class="topbar-inner">>
-      <<div class="brand"><span class="live-dot"></span>> Misgana Abera · DEO<</div>>
-      <<nav class="nav">>
-        <<a href="#home">>Home<</a><a href="#about">>About<</a><a href="#projects">>Projects<</a><a href="#skills">>Skills<</a><a href="#contact">>Contact<</a>>
-      <</nav>>
-      <<div style="display:flex;gap:8px;align-items:center;">>
-        <<button class="btn" id="themeBtn" type="button">>Light / dark<</button>>
-        <<button class="btn icon-btn" id="posterBtn" type="button" title="Download Poster PNG" aria-label="Download Poster PNG">>PNG<</button>>
-      <</div>>
-    <</div>>
-  <</header>>
+        <section class="pipeline-box" id="pipeline">
+          <div class="pipeline-head">
+            <div>
+              <h2 style="margin:0;font-size:20px;">Follow an event through my stack</h2>
+              <div style="font-size:12.5px;color:var(--muted);">Click any stage or Send an event</div>
+            </div>
+            <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
+          </div>
+          <div class="stage-track" id="stageTrack">
+            <svg class="bus-svg" aria-hidden="true">
+              <path class="bus-base" id="busBase" d=""></path>
+              <path class="bus-flow" id="busFlow" d=""></path>
+            </svg>
+            <div class="post-mover" id="postMover" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <div class="stages" id="stages">
+            <div class="stage active" data-i="0"><div class="stage-code">01 · INGEST</div><div class="stage-name">INGEST</div><div class="stage-tools">Oracle 26i (ODB)</div></div>
+            <div class="stage" data-i="1"><div class="stage-code">02 · CAPTURE</div><div class="stage-name">CDC</div><div class="stage-tools">Debezium LogMiner</div></div>
+            <div class="stage" data-i="2"><div class="stage-code">03 · STREAM</div><div class="stage-name">STREAM</div><div class="stage-tools">Apache Kafka</div></div>
+            <div class="stage" data-i="3"><div class="stage-code">04 · STORE</div><div class="stage-name">STORE</div><div class="stage-tools">ClickHouse</div></div>
+            <div class="stage" data-i="4"><div class="stage-code">05 · SERVE</div><div class="stage-name">SERVE &amp; MONITOR</div><div class="stage-tools">Superset · Grafana</div></div>
+          </div>
+          </div>
+          <div class="telemetry">
+            <div id="stageDesc"><strong>01 · INGEST:</strong> Oracle 26i (ODB) source commit captured.</div>
+            <div class="metrics">
+              <div class="metric"><div class="lbl">Events Traced</div><div class="val" id="mEvents">1,241</div></div>
+              <div class="metric"><div class="lbl">CDC Lag (ms)</div><div class="val" id="mLag">219</div></div>
+              <div class="metric"><div class="lbl">ClickHouse Rows/s</div><div class="val" id="mRows">4,680</div></div>
+              <div class="metric"><div class="lbl">Health</div><div class="val">99.9%</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
 
-  <<main class="wrap">>
-    <<section class="hero-stage">>
-      <<div class="hero-left">>
-        <<div>>
-          <<div class="eyebrow">>Data Engineering &amp; Operations Officer · DEO<</div>>
-          <<h1>>Engineering Data.<<br />>Unlocking Intelligence.<<br /><span>>Driving Impact.<</span></h1>>
-          <<p><strong>>Misgana Abera Binagde<</strong>> — building Oracle ETL/CDC pipelines, Kafka streams, ClickHouse marts, and Superset &amp; Power BI dashboards.<</p>>
-          <<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">>
-            <<a class="btn primary" href="#projects">>See my work<</a>>
-            <<a class="btn" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener noreferrer">>GitHub<</a>>
-            <<a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">>LinkedIn<</a>>
-            <<a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">>Facebook<</a>>
-          <</div>>
-        <</div>>
-
-        <<section class="pipeline-box" id="pipeline">>
-          <<div class="pipeline-head">>
-            <<div>>
-              <<h2 style="margin:0;font-size:20px;">>Follow an event through my stack<</h2>>
-              <<div style="font-size:12.5px;color:var(--muted);">>Click any stage or Send an event<</div>>
-            <</div>>
-            <<button class="btn primary" id="sendEventBtn" type="button">>Send an event<</button>>
-          <</div>>
-          <<div class="stage-track" id="stageTrack">>
-            <<svg class="bus-svg" aria-hidden="true">>
-              <<path class="bus-base" id="busBase" d=""></path>>
-              <<path class="bus-flow" id="busFlow" d=""></path>>
-            <</svg>>
-            <<div class="post-mover" id="postMover" aria-hidden="true">>
-              <<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">>
-                <<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>>
-              <</svg>>
-            <</div>>
-            <<div class="stages" id="stages">>
-            <<div class="stage active" data-i="0"><div class="stage-code">>01 · INGEST<</div><div class="stage-name">>INGEST<</div><div class="stage-tools">>Oracle 26i (ODB)<</div></div>>
-            <<div class="stage" data-i="1"><div class="stage-code">>02 · CAPTURE<</div><div class="stage-name">>CDC<</div><div class="stage-tools">>Debezium LogMiner<</div></div>>
-            <<div class="stage" data-i="2"><div class="stage-code">>03 · STREAM<</div><div class="stage-name">>STREAM<</div><div class="stage-tools">>Apache Kafka<</div></div>>
-            <<div class="stage" data-i="3"><div class="stage-code">>04 · STORE<</div><div class="stage-name">>STORE<</div><div class="stage-tools">>ClickHouse<</div></div>>
-            <<div class="stage" data-i="4"><div class="stage-code">>05 · SERVE<</div><div class="stage-name">>SERVE &amp; MONITOR<</div><div class="stage-tools">>Superset · Grafana<</div></div>>
-          <</div>>
-          <</div>>
-          <<div class="telemetry">>
-            <<div id="stageDesc"><strong>>01 · INGEST:<</strong>> Oracle 26i (ODB) source commit captured.<</div>>
-            <<div class="metrics">>
-              <<div class="metric"><div class="lbl">>Events Traced<</div><div class="val" id="mEvents">>1,241<</div></div>>
-              <<div class="metric"><div class="lbl">>CDC Lag (ms)<</div><div class="val" id="mLag">>219<</div></div>>
-              <<div class="metric"><div class="lbl">>ClickHouse Rows/s<</div><div class="val" id="mRows">>4,680<</div></div>>
-              <<div class="metric"><div class="lbl">>Health<</div><div class="val">>99.9%<</div></div>>
-            <</div>>
-          <</div>>
-        <</section>>
-      <</div>>
-
-      <<aside class="portrait">>
-        <<div class="photo-frame">>
-          <<div class="photo-inner">>
-            <<img id="profileImg" src="profile.jpg?v=20270101" alt="Misgana Abera Binagde" onload="this.style.display='block';document.getElementById('photoFallback').style.display='none';" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid';" />>
-            <<div class="photo-fallback" id="photoFallback" style="display:none;">>MA<</div>>
-          <</div>>
-        <</div>>
-        <<div style="font-weight:800;font-size:14px;">>Misgana Abera<</div>>
-        <<div style="font-size:11.5px;color:var(--muted);margin-bottom:9px;">>DEO Officer<</div>>
-        <<label class="btn" style="cursor:pointer;justify-content:center;width:100%;padding:6px 10px;font-size:12px;">>
-          Preview photo <<input type="file" id="photoInput" accept="image/*" hidden />>
-        <</label>>
+      <aside class="portrait">
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <img id="profileImg" src="profile.jpg?v=20270101" alt="Misgana Abera Binagde" onload="this.style.display='block';document.getElementById('photoFallback').style.display='none';" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid';" />
+            <div class="photo-fallback" id="photoFallback" style="display:none;">MA</div>
+          </div>
+        </div>
+        <div style="font-weight:800;font-size:14px;">Misgana Abera</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:9px;">DEO Officer</div>
+        <label class="btn" style="cursor:pointer;justify-content:center;width:100%;padding:6px 10px;font-size:12px;">
+          Preview photo <input type="file" id="photoInput" accept="image/*" hidden />
+        </label>
       
-        <<div class="rta-card" id="rtaChart">>
-          <<div class="rta-head">>
-            <<span class="rta-title">>Ethiopian RTA Regions Status<</span>>
-            <<button class="btn" id="rtaCycleBtn" type="button" style="padding:4px 9px;font-size:11px;">>Simulate<</button>>
-          <</div>>
-          <<div class="rta-sub" id="rtaSub"><span class="rta-live-dot" aria-hidden="true"></span>Regional corridor status ? <span id="rtaModeLabel">simulated feed</span> ? <span id="rtaSyncTime">Synced</span></div>>
-          <<div class="rta-bars" id="rtaBars">>
-            <<div class="rta-row"><span>>Addis Ababa<</span><div class="rta-track"><div class="rta-fill" data-v="92" style="width:92%"></div></div><span>>92%<</span></div>>
-            <<div class="rta-row"><span>>Oromia<</span><div class="rta-track"><div class="rta-fill" data-v="84" style="width:84%"></div></div><span>>84%<</span></div>>
-            <<div class="rta-row"><span>>Amhara<</span><div class="rta-track"><div class="rta-fill" data-v="71" style="width:71%"></div></div><span>>71%<</span></div>>
-            <<div class="rta-row"><span>>Sidama<</span><div class="rta-track"><div class="rta-fill" data-v="63" style="width:63%"></div></div><span>>63%<</span></div>>
-            <<div class="rta-row"><span>>Tigray<</span><div class="rta-track"><div class="rta-fill" data-v="58" style="width:58%"></div></div><span>>58%<</span></div>>
-            <<div class="rta-row"><span>>Somali<</span><div class="rta-track"><div class="rta-fill" data-v="52" style="width:52%"></div></div><span>>52%<</span></div>>
-          <</div>>
-        <</div>>
-      <</aside>>
-    <</section>>
+        <div class="rta-card" id="rtaChart">
+          <div class="rta-head">
+            <span class="rta-title">Ethiopian RTA Regions Status</span>
+            <button class="btn" id="rtaCycleBtn" type="button" style="padding:4px 9px;font-size:11px;">Simulate</button>
+          </div>
+          <div class="rta-sub" id="rtaSub">Regional corridor status ? <span id="rtaModeLabel">Simulated feed</span> ? <span id="rtaSyncTime">Synced</span></div>
+          <div class="rta-bars" id="rtaBars">
+            <div class="rta-row"><span>Addis Ababa</span><div class="rta-track"><div class="rta-fill" data-v="92" style="width:92%"></div></div><span>92%</span></div>
+            <div class="rta-row"><span>Oromia</span><div class="rta-track"><div class="rta-fill" data-v="84" style="width:84%"></div></div><span>84%</span></div>
+            <div class="rta-row"><span>Amhara</span><div class="rta-track"><div class="rta-fill" data-v="71" style="width:71%"></div></div><span>71%</span></div>
+            <div class="rta-row"><span>Sidama</span><div class="rta-track"><div class="rta-fill" data-v="63" style="width:63%"></div></div><span>63%</span></div>
+            <div class="rta-row"><span>Tigray</span><div class="rta-track"><div class="rta-fill" data-v="58" style="width:58%"></div></div><span>58%</span></div>
+            <div class="rta-row"><span>Somali</span><div class="rta-track"><div class="rta-fill" data-v="52" style="width:52%"></div></div><span>52%</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
 
-    <<section class="section" id="about">>
-      <<h2>>About &amp; Background<</h2>>
-      <<div class="grid-2">>
-        <<div class="card"><strong>>Current Role<</strong><p style="color:var(--muted);margin:8px 0 0;font-size:14px;">>Data Engineering and Operations Officer managing ETL/CDC pipelines, metadata governance, and BI reporting.<</p></div>>
-        <<div class="card"><strong>>Career &amp; Foundations<</strong><p style="color:var(--muted);margin:8px 0 0;font-size:14px;">>Prior experience in health analytics (Addis Ababa Health Bureau / CDC, St. Paul&apos;s Hospital) and ICT leadership.<</p></div>>
-      <</div>>
-    <</section>>
+    <section class="section" id="about">
+      <h2>About &amp; Background</h2>
+      <div class="grid-2">
+        <div class="card"><strong>Current Role</strong><p style="color:var(--muted);margin:8px 0 0;font-size:14px;">Data Engineering and Operations Officer managing ETL/CDC pipelines, metadata governance, and BI reporting.</p></div>
+        <div class="card"><strong>Career &amp; Foundations</strong><p style="color:var(--muted);margin:8px 0 0;font-size:14px;">Prior experience in health analytics (Addis Ababa Health Bureau / CDC, St. Paul&apos;s Hospital) and ICT leadership.</p></div>
+      </div>
+    </section>
 
-    <<section class="section" id="projects">>
-      <<h2>>Selected Work &amp; Innovations<</h2>>
-      <<div class="filter-bar">>
-        <<button class="btn primary filter-btn" data-cat="all" type="button">>All<</button>>
-        <<button class="btn filter-btn" data-cat="cdc" type="button">>CDC &amp; Streaming<</button>>
-        <<button class="btn filter-btn" data-cat="superset" type="button">>Superset (3)<</button>>
-        <<button class="btn filter-btn" data-cat="bi" type="button">>BI &amp; Catalog<</button>>
-      <</div>>
-      <<input class="search" id="projectSearch" type="search" placeholder="Search projects &amp; Superset dashboards..." />>
-      <<div class="grid-3" id="projectGrid">>
-        <<article class="card proj" data-cat="cdc"><div class="chip">>CDC &amp; Streaming<</div><h3>>Oracle → Kafka → ClickHouse CDC<</h3><p style="color:var(--muted);font-size:14px;">>Containerized real-time pipeline with Debezium, Kafka, ClickHouse, and Grafana.<</p></article>>
-        <<article class="card proj" data-cat="bi"><div class="chip">>BI &amp; Catalog<</div><h3>>Data Dictionary &amp; Ops Portals<</h3><p style="color:var(--muted);font-size:14px;">>Metadata catalog portals, FastAPI services, and Streamlit operational trackers.<</p></article>>
-        <<article class="card proj" data-cat="cdc"><div class="chip">>Star Schema<</div><h3>>Corridor &amp; Health Analytics<</h3><p style="color:var(--muted);font-size:14px;">>Multi-table modeling and reconciliation checks across traffic and health datasets.<</p></article>>
-      <</div>>
+    <section class="section" id="projects">
+      <h2>Selected Work &amp; Innovations</h2>
+      <div class="filter-bar">
+        <button class="btn primary filter-btn" data-cat="all" type="button">All</button>
+        <button class="btn filter-btn" data-cat="cdc" type="button">CDC &amp; Streaming</button>
+        <button class="btn filter-btn" data-cat="superset" type="button">Superset (3)</button>
+        <button class="btn filter-btn" data-cat="bi" type="button">BI &amp; Catalog</button>
+      </div>
+      <input class="search" id="projectSearch" type="search" placeholder="Search projects &amp; Superset dashboards..." />
+      <div class="grid-3" id="projectGrid">
+        <article class="card proj" data-cat="cdc"><div class="chip">CDC &amp; Streaming</div><h3>Oracle → Kafka → ClickHouse CDC</h3><p style="color:var(--muted);font-size:14px;">Containerized real-time pipeline with Debezium, Kafka, ClickHouse, and Grafana.</p></article>
+        <article class="card proj" data-cat="bi"><div class="chip">BI &amp; Catalog</div><h3>Data Dictionary &amp; Ops Portals</h3><p style="color:var(--muted);font-size:14px;">Metadata catalog portals, FastAPI services, and Streamlit operational trackers.</p></article>
+        <article class="card proj" data-cat="cdc"><div class="chip">Star Schema</div><h3>Corridor &amp; Health Analytics</h3><p style="color:var(--muted);font-size:14px;">Multi-table modeling and reconciliation checks across traffic and health datasets.</p></article>
+      </div>
 
-      <<h3 class="sub-heading">>Apache Superset Dashboards (3)<</h3>>
-      <<div class="grid-3" id="supersetGrid">>
-        <<article class="card proj" data-cat="superset"><div class="chip">>Apache Superset · 1<</div><h3>>Ethiopian Traffic &amp; Corridor Flow<</h3><p style="color:var(--muted);font-size:14px;">>Corridor volume, peak-hour congestion trends, and route delay monitoring.<</p></article>>
-        <<article class="card proj" data-cat="superset"><div class="chip">>Apache Superset · 2<</div><h3>>Transit &amp; Fleet Utilization<</h3><p style="color:var(--muted);font-size:14px;">>Public transport occupancy bars, dispatch punctuality KPIs, and corridor incidents.<</p></article>>
-        <<article class="card proj" data-cat="superset"><div class="chip">>Apache Superset · 3<</div><h3>>Health Service &amp; Referral Flow<</h3><p style="color:var(--muted);font-size:14px;">>Outpatient visit volumes, referral turnaround times, and facility readiness metrics.<</p></article>>
-      <</div>>
-    <</section>>
+      <h3 class="sub-heading">Apache Superset Dashboards (3)</h3>
+      <div class="grid-3" id="supersetGrid">
+        <article class="card proj" data-cat="superset"><div class="chip">Apache Superset · 1</div><h3>Ethiopian Traffic &amp; Corridor Flow</h3><p style="color:var(--muted);font-size:14px;">Corridor volume, peak-hour congestion trends, and route delay monitoring.</p></article>
+        <article class="card proj" data-cat="superset"><div class="chip">Apache Superset · 2</div><h3>Transit &amp; Fleet Utilization</h3><p style="color:var(--muted);font-size:14px;">Public transport occupancy bars, dispatch punctuality KPIs, and corridor incidents.</p></article>
+        <article class="card proj" data-cat="superset"><div class="chip">Apache Superset · 3</div><h3>Health Service &amp; Referral Flow</h3><p style="color:var(--muted);font-size:14px;">Outpatient visit volumes, referral turnaround times, and facility readiness metrics.</p></article>
+      </div>
+    </section>
 
-    <<section class="section" id="skills">>
-      <<h2>>Technologies &amp; Expertise<</h2>>
-      <<div class="grid-2">>
-        <<div class="card"><strong>>Move &amp; CDC<</strong><div class="chips"><span class="chip">>Oracle DB<</span><span class="chip">>Debezium CDC<</span><span class="chip">>Apache Kafka<</span></div></div>>
-        <<div class="card"><strong>>Store &amp; Serve<</strong><div class="chips"><span class="chip">>ClickHouse<</span><span class="chip">>Apache Superset<</span><span class="chip">>Power BI<</span><span class="chip">>Grafana<</span></div></div>>
-      <</div>>
-    <</section>>
+    <section class="section" id="skills">
+      <h2>Technologies &amp; Expertise</h2>
+      <div class="grid-2">
+        <div class="card"><strong>Move &amp; CDC</strong><div class="chips"><span class="chip">Oracle DB</span><span class="chip">Debezium CDC</span><span class="chip">Apache Kafka</span></div></div>
+        <div class="card"><strong>Store &amp; Serve</strong><div class="chips"><span class="chip">ClickHouse</span><span class="chip">Apache Superset</span><span class="chip">Power BI</span><span class="chip">Grafana</span></div></div>
+      </div>
+    </section>
 
-    <<section class="section" id="contact">>
-      <<h2>>Contact<</h2>>
-      <<form class="card" id="contactForm">>
-        <<input type="text" placeholder="Your name" required />>
-        <<textarea rows="3" placeholder="Message" required></textarea>>
-        <<button class="btn primary" type="submit">>Send message<</button>>
-      <</form>>
-    <</section>>
-  <</main>>
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <form class="card" id="contactForm">
+        <input type="text" placeholder="Your name" required />
+        <textarea rows="3" placeholder="Message" required></textarea>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
 
-  <<div class="toast" id="toast"></div>>
-  <<script>>
+  <div class="toast" id="toast"></div>
+  <script>
     const toastEl = document.getElementById("toast");
     const toast = (m) => { toastEl.textContent = m; toastEl.classList.add("show"); setTimeout(() => toastEl.classList.remove("show"), 2000); };
     document.getElementById("themeBtn").addEventListener("click", () => {
@@ -855,12 +808,12 @@
     function setStage(i) {
       idx = i;
       stageEls.forEach((el, k) => el.classList.toggle("active", k === i));
-      document.getElementById("stageDesc").innerHTML = "<<strong>>" + msgs[i].split(":")[0] + ":<</strong>>" + msgs[i].split(":")[1];
+      document.getElementById("stageDesc").innerHTML = "<strong>" + msgs[i].split(":")[0] + ":</strong>" + msgs[i].split(":")[1];
     }
     stageEls.forEach((el) => el.addEventListener("click", () => setStage(Number(el.dataset.i))));
     document.getElementById("sendEventBtn").addEventListener("click", async () => {
       events += 1; document.getElementById("mEvents").textContent = events.toLocaleString();
-      for (let i = 0; i << stageEls.length; i++) { setStage(i); await new Promise((r) =>> setTimeout(r, 260)); }
+      for (let i = 0; i < stageEls.length; i++) { setStage(i); await new Promise((r) => setTimeout(r, 260)); }
     });
     setInterval(() => setStage((idx + 1) % stageEls.length), 2400);
     const filterBtns = [...document.querySelectorAll(".filter-btn")];
@@ -877,9 +830,9 @@
     search.addEventListener("input", applyFilter);
     document.getElementById("contactForm").addEventListener("submit", (e) => { e.preventDefault(); toast("Saved locally"); e.target.reset(); });
     document.getElementById("posterBtn").addEventListener("click", () => toast("Portfolio ready"));
-  <</script>>
+  </script>
 
-  <<script>>
+  <script>
     (function () {
       const track = document.getElementById("stageTrack");
       const mover = document.getElementById("postMover");
@@ -890,11 +843,11 @@
       const eventsEl = document.getElementById("mEvents");
 
       const stageMsgs = [
-        "<<strong>>01 ? INGEST (Source):<</strong>> Oracle 26i (ODB) commit captured.",
-        "<<strong>>02 ? CDC:<</strong>> Debezium LogMiner extracted row delta.",
-        "<<strong>>03 ? STREAM:<</strong>> Apache Kafka ordered partition stream.",
-        "<<strong>>04 ? STORE:<</strong>> ClickHouse materialized corridor mart.",
-        "<<strong>>05 ? SERVE (Superset):<</strong>> Live RTA bar chart &amp; dashboards synced."
+        "<strong>01  ? INGEST (Source):</strong> Oracle 26i (ODB) commit captured.",
+        "<strong>02  ? CDC:</strong> Debezium LogMiner extracted row delta.",
+        "<strong>03  ? STREAM:</strong> Apache Kafka ordered partition stream.",
+        "<strong>04  ? STORE:</strong> ClickHouse materialized corridor mart.",
+        "<strong>05  ? SERVE (Superset):</strong> Live RTA bar chart &amp; dashboards synced."
       ];
 
       let speedMult = 1;
@@ -916,8 +869,8 @@
       function layoutBus() {
         if (!busBase || !busFlow) return;
         const pts = centers();
-        if (pts.length << 2) return;
-        const d = pts.map((p, i) =>> `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+        if (pts.length < 2) return;
+        const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
         busBase.setAttribute("d", d);
         busFlow.setAttribute("d", d);
       }
@@ -941,8 +894,8 @@
           const scaled = u * segs;
           const seg = Math.min(segs - 1, Math.floor(scaled));
           const t = scaled - seg;
-          const ease = t << 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-          const arc = window.innerWidth >> 900 ? Math.sin(t * Math.PI) * 14 : 0;
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const arc = window.innerWidth > 900 ? Math.sin(t * Math.PI) * 14 : 0;
           const x = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * ease;
           const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - arc;
           mover.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
@@ -1004,9 +957,9 @@
       animateRtaBars(false);
       requestAnimationFrame(tick);
     })();
-  <</script>>
+  </script>
 
-<<script>>
+<script>
     (function () {
       const existing = document.getElementById("navPostaDot");
       if (existing) existing.remove();
@@ -1015,7 +968,7 @@
       dot.id = "navPostaDot";
       dot.className = "nav-posta-dot show";
       dot.setAttribute("aria-hidden", "true");
-      dot.innerHTML = '<<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>>';
+      dot.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
       document.body.appendChild(dot);
 
       const navLinks = [...document.querySelectorAll(".nav a")];
@@ -1049,7 +1002,7 @@
           const href = a.getAttribute("href") || "";
           if (!href.startsWith("#")) continue;
           const sec = document.querySelector(href);
-          if (sec && sec.offsetTop <<= y) current = a;
+          if (sec && sec.offsetTop <= y) current = a;
         }
         return current;
       }
@@ -1058,7 +1011,7 @@
         let activeEl = lockedEl || hoverEl;
         if (!activeEl) {
           if (window.scrollY < 80) {
-            if (now - lastTourTime >> 1700 && navLinks.length > 0) {
+            if (now - lastTourTime > 1700 && navLinks.length > 0) {
               tourIndex = (tourIndex + 1) % navLinks.length;
               lastTourTime = now;
             }
@@ -1107,9 +1060,9 @@
 
       requestAnimationFrame(step);
     })();
-  <</script>>
+  </script>
 
-  <<script>>
+  <script>
     (function () {
       const stages = [...document.querySelectorAll("#stages .stage")];
       const track = document.getElementById("stageTrack") || document.getElementById("stages");
@@ -1121,14 +1074,14 @@
         track.appendChild(mover);
       }
       if (mover && !mover.innerHTML.trim()) {
-        mover.innerHTML = '<<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>>';
+        mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
       }
 
       let navDot = document.getElementById("navPostaDot");
       if (!navDot) {
         navDot = document.createElement("div");
         navDot.id = "navPostaDot";
-        navDot.innerHTML = '<<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>>';
+        navDot.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
         document.body.appendChild(navDot);
       }
 
@@ -1178,17 +1131,17 @@
       }
       requestAnimationFrame(frame);
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       const navDot = document.getElementById("navPostaDot");
       if (navDot) navDot.remove();
 
       const stages = [...document.querySelectorAll("#stages .stage")];
       const track = document.getElementById("stageTrack") || document.getElementById("stages");
-      if (!track || stages.length << 2) return;
+      if (!track || stages.length < 2) return;
 
       let mover = document.getElementById("postMover");
       if (!mover) {
@@ -1196,7 +1149,7 @@
         mover.id = "postMover";
         track.appendChild(mover);
       }
-      mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>>';
+      mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
 
       const t0 = performance.now();
       let lastIdx = -1;
@@ -1233,14 +1186,14 @@
       }
       requestAnimationFrame(runPipelineLoop);
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       const stages = [...document.querySelectorAll("#stages .stage")];
       const telemetry = document.querySelector(".telemetry");
-      if (!telemetry || stages.length << 2) return;
+      if (!telemetry || stages.length < 2) return;
 
       let seqBar = document.getElementById("flowSeqBar");
       if (!seqBar) {
@@ -1301,8 +1254,8 @@
         }
       ];
 
-      seqBar.innerHTML = sequenceData.map((s, i) =>>
-        `<<div class="flow-seq-step" data-seq="${i}"><strong>>${s.code}<</strong><div>>${s.label}<</div><span style="color:var(--muted);">>${s.detail}<</span></div>>`
+      seqBar.innerHTML = sequenceData.map((s, i) =>
+        `<div class="flow-seq-step" data-seq="${i}"><strong>${s.code}</strong><div>${s.label}</div><span style="color:var(--muted);">${s.detail}</span></div>`
       ).join("");
 
       const steps = [...seqBar.querySelectorAll(".flow-seq-step")];
@@ -1314,14 +1267,14 @@
         const item = sequenceData[idx % sequenceData.length];
         steps.forEach((el, k) => el.classList.toggle("is-active", k === idx));
         if (descEl) {
-          descEl.innerHTML = `<<strong>>${item.code}:<</strong>> ${item.label} ? <<code>>${item.detail}<</code>>`;
+          descEl.innerHTML = `<strong>${item.code}:</strong> ${item.label} ? <code>${item.detail}</code>`;
         }
         if (mLag) mLag.textContent = item.lag.replace("ms", "");
         if (mRows) mRows.textContent = item.rows;
         const batchId = `BATCH-${String(7400 + (idx * 17) + (Math.floor(performance.now() / 5000) % 90))}`;
         payloadBar.innerHTML = `
-          <<span>>SEQ: <<code>>${item.code}<</code>> ? <<code>>${item.topic}<</code></span>>
-          <<span>>${batchId} ? LAG <<code>>${item.lag}<</code></span>>
+          <span>SEQ: <code>${item.code}</code> ? <code>${item.topic}</code></span>
+          <span>${batchId} ? LAG <code>${item.lag}</code></span>
         `;
       }
 
@@ -1341,14 +1294,14 @@
 
       syncSequence(0);
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       const track = document.getElementById("stageTrack") || document.getElementById("stages");
       const stages = [...document.querySelectorAll("#stages .stage")];
-      if (!track || stages.length << 2) return;
+      if (!track || stages.length < 2) return;
 
       const labels = [
         "SCN #984120",
@@ -1358,7 +1311,7 @@
         "RTA 92%"
       ];
 
-      const packets = [0, 1, 2].map((i) =>> {
+      const packets = [0, 1, 2].map((i) => {
         const el = document.createElement("div");
         el.className = i === 0 ? "data-packet" : "data-packet pkt-alt";
         el.setAttribute("aria-hidden", "true");
@@ -1391,7 +1344,7 @@
           const y = a.y + (b.y - a.y) * t + laneOffset - Math.sin(t * Math.PI) * 6;
 
           pkt.el.textContent = labels[(seg + idx) % labels.length];
-          pkt.el.style.opacity = t << 0.08 ? String(t / 0.08) : t >> 0.92 ? String((1 - t) / 0.08) : "0.96";
+          pkt.el.style.opacity = t < 0.08 ? String(t / 0.08) : t > 0.92 ? String((1 - t) / 0.08) : "0.96";
           pkt.el.style.transform = `translate3d(${(x - 28).toFixed(1)}px, ${(y - 10).toFixed(1)}px, 0)`;
         });
 
@@ -1400,14 +1353,14 @@
 
       requestAnimationFrame(movePackets);
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       const stages = [...document.querySelectorAll("#stages .stage")];
       const track = document.getElementById("stageTrack") || document.getElementById("stages");
-      if (!track || stages.length << 2) return;
+      if (!track || stages.length < 2) return;
 
       let mover = document.getElementById("postMover");
       if (!mover) {
@@ -1416,7 +1369,7 @@
         track.appendChild(mover);
       }
       if (!mover.innerHTML.trim()) {
-        mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>>';
+        mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
       }
 
       const cycleMs = 4800;
@@ -1438,11 +1391,11 @@
         const scaled = u * segs;
         const i = Math.min(segs - 1, Math.floor(scaled));
         const frac = scaled - i;
-        const ease = frac << 0.5 ? 2 * frac * frac : 1 - Math.pow(-2 * frac + 2, 2) / 2;
+        const ease = frac < 0.5 ? 2 * frac * frac : 1 - Math.pow(-2 * frac + 2, 2) / 2;
 
         const a = centers[i];
         const b = centers[i + 1];
-        const arc = window.innerWidth >> 900 ? Math.sin(frac * Math.PI) * 14 : 0;
+        const arc = window.innerWidth > 900 ? Math.sin(frac * Math.PI) * 14 : 0;
         const x = a.x + (b.x - a.x) * ease;
         const y = a.y + (b.y - a.y) * ease - arc;
 
@@ -1478,10 +1431,10 @@
       setInterval(ensureRunning, 1200);
       rafId = requestAnimationFrame(stepMover);
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       const rtaCard = document.getElementById("rtaChart");
       const rtaBtn = document.getElementById("rtaCycleBtn");
@@ -1489,7 +1442,7 @@
 
       const subEl = document.getElementById("rtaSub");
       if (subEl && !subEl.querySelector(".rta-live-dot")) {
-        subEl.innerHTML = '<<span class="rta-live-dot" aria-hidden="true"></span>>' + subEl.innerHTML;
+        subEl.innerHTML = '<span class="rta-live-dot" aria-hidden="true"></span>' + subEl.innerHTML;
       }
 
       let strip = document.getElementById("rtaMetaStrip");
@@ -1497,7 +1450,7 @@
         strip = document.createElement("div");
         strip.id = "rtaMetaStrip";
         strip.className = "rta-meta-strip";
-        strip.innerHTML = '<<span>>SRC: synthetic_corridor_v1<</span><button type="button" class="rta-pill-btn" id="rtaSourceToggle">>Mode: Simulated<</button>>';
+        strip.innerHTML = '<span>SRC: synthetic_corridor_v1</span><button type="button" class="rta-pill-btn" id="rtaSourceToggle">Mode: Simulated</button>';
         rtaCard.appendChild(strip);
       }
 
@@ -1523,14 +1476,14 @@
         });
       }
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       const stages = [...document.querySelectorAll("#stages .stage")];
       const track = document.getElementById("stageTrack") || document.getElementById("stages");
-      if (!track || stages.length << 2) return;
+      if (!track || stages.length < 2) return;
 
       // 1. Connector arrows between consecutive pipeline stages
       let arrowLayer = track.querySelector(".flow-arrow-layer");
@@ -1545,7 +1498,7 @@
       while (arrowLayer.children.length < gapCount) {
         const node = document.createElement("div");
         node.className = "flow-arrow-node";
-        node.innerHTML = '<span class="pf-arr">>&rarr;<</span>>';
+        node.innerHTML = '<span class="pf-arr">&rarr;</span>';
         arrowLayer.appendChild(node);
       }
       const arrowNodes = [...arrowLayer.children];
@@ -1559,7 +1512,7 @@
         strip.className = "process-flow-strip";
         const labels = ["01 INGEST", "02 CDC", "03 STREAM", "04 STORE", "05 SERVE"];
         strip.innerHTML = labels
-          .map((lbl, i) => `<<span class="pf-item" data-pf="${i}">>${lbl}<</span>>${i << labels.length - 1 ? '<span class="pf-arrow">>&rarr;<</span>>' : ""}`)
+          .map((lbl, i) => `<span class="pf-item" data-pf="${i}">${lbl}</span>${i < labels.length - 1 ? '<span class="pf-arrow">&rarr;</span>' : ""}`)
           .join("");
         telemetry.parentNode.insertBefore(strip, telemetry.nextSibling);
       }
@@ -1567,7 +1520,7 @@
 
       function positionArrows() {
         const tr = track.getBoundingClientRect();
-        for (let i = 0; i << gapCount; i++) {
+        for (let i = 0; i < gapCount; i++) {
           const rA = stages[i].getBoundingClientRect();
           const rB = stages[i + 1].getBoundingClientRect();
           const midX = ((rA.right + rB.left) / 2) - tr.left;
@@ -1586,7 +1539,7 @@
         const activeGap = Math.floor(u * gapCount) % gapCount;
         const activeStage = Math.floor(u * stages.length) % stages.length;
 
-        arrowNodes.forEach((n, idx) =>> n.classList.toggle("is-lit", idx === activeGap));
+        arrowNodes.forEach((n, idx) => n.classList.toggle("is-lit", idx === activeGap));
         pfItems.forEach((el, idx) => el.classList.toggle("is-active", idx === activeStage));
         requestAnimationFrame(tickArrows);
       }
@@ -1594,10 +1547,10 @@
       window.addEventListener("resize", positionArrows);
       requestAnimationFrame(tickArrows);
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       const contracts = [
         "SCN + LogMiner",
@@ -1611,7 +1564,7 @@
         if (!st.querySelector(".de-meta-row") && contracts[i]) {
           const row = document.createElement("div");
           row.className = "de-meta-row";
-          row.innerHTML = `<<span class="de-chip">>${contracts[i]}<</span>>`;
+          row.innerHTML = `<span class="de-chip">${contracts[i]}</span>`;
           st.appendChild(row);
         }
       });
@@ -1625,16 +1578,16 @@
         }
       });
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       document.querySelectorAll(".flow-arrow-layer, #processFlowStrip").forEach((el) => el.remove());
 
       const track = document.getElementById("stageTrack") || document.getElementById("stages");
       const stages = [...document.querySelectorAll("#stages .stage")];
-      if (!track || stages.length << 2) return;
+      if (!track || stages.length < 2) return;
 
       let mover = document.getElementById("postMover");
       if (!mover) {
@@ -1642,7 +1595,7 @@
         mover.id = "postMover";
         track.appendChild(mover);
       }
-      mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>>';
+      mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
 
       const cycleMs = 4600;
       const t0 = performance.now();
@@ -1680,16 +1633,16 @@
 
       requestAnimationFrame(runPostaOnly);
     })();
-  <</script>>
+  </script>
 
 
-  <<script>>
+  <script>
     (function () {
       document.querySelectorAll(".flow-arrow-layer, #processFlowStrip").forEach((el) => el.remove());
 
       const track = document.getElementById("stageTrack") || document.getElementById("stages");
       const stages = [...document.querySelectorAll("#stages .stage")];
-      if (!track || stages.length << 2) return;
+      if (!track || stages.length < 2) return;
 
       let mover = document.getElementById("postMover");
       if (!mover) {
@@ -1697,7 +1650,7 @@
         mover.id = "postMover";
         track.appendChild(mover);
       }
-      mover.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>>';
+      mover.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
 
       const cycleMs = 5000;
       const t0 = performance.now();
@@ -1734,76 +1687,7 @@
 
       requestAnimationFrame(glidePosta);
     })();
-  <</script>>
-
-<
-  <script>
-    (function () {
-      const track = document.getElementById("stageTrack") || document.getElementById("stages");
-      const stages = [...document.querySelectorAll("#stages .stage")];
-      if (!track || stages.length < 2) return;
-
-      let layer = track.querySelector(".connector-dots-layer");
-      if (!layer) {
-        layer = document.createElement("div");
-        layer.className = "connector-dots-layer";
-        layer.setAttribute("aria-hidden", "true");
-        track.appendChild(layer);
-      }
-
-      const dotCount = 6;
-      while (layer.children.length < dotCount) {
-        const d = document.createElement("span");
-        d.className = layer.children.length % 2 === 0 ? "connector-dot" : "connector-dot is-accent";
-        layer.appendChild(d);
-      }
-      const dots = [...layer.children];
-
-      // Scrub any stray '?' text in visible UI labels (excluding links/code)
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach((n) => {
-        const pEl = n.parentElement;
-        if (!pEl || ["SCRIPT", "STYLE", "CODE", "PRE", "A"].includes(pEl.tagName)) return;
-        if (n.nodeValue && n.nodeValue.includes("?")) {
-          n.nodeValue = n.nodeValue
-            .replace(/\s*\?\s*/g, " ? ")
-            .replace(/(^\s*?\s*|\s*?\s*$)/g, "");
-        }
-      });
-
-      const cycleMs = 3600;
-      const t0 = performance.now();
-
-      function tickDots(now) {
-        const tr = track.getBoundingClientRect();
-        const centers = stages.map((s) => {
-          const r = s.getBoundingClientRect();
-          return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
-        });
-
-        const segs = centers.length - 1;
-        dots.forEach((dot, idx) => {
-          const u = (((now - t0) / cycleMs) + idx / dotCount) % 1;
-          const scaled = u * segs;
-          const i = Math.min(segs - 1, Math.floor(scaled));
-          const frac = scaled - i;
-          const a = centers[i];
-          const b = centers[i + 1];
-          const x = a.x + (b.x - a.x) * frac;
-          const y = a.y + (b.y - a.y) * frac;
-
-          dot.style.opacity = frac < 0.08 || frac > 0.92 ? "0.25" : "0.95";
-          dot.style.transform = `translate3d(${(x - 4).toFixed(1)}px, ${(y - 4).toFixed(1)}px, 0)`;
-        });
-
-        requestAnimationFrame(tickDots);
-      }
-
-      requestAnimationFrame(tickDots);
-    })();
   </script>
 
-</body>>
-<</html>
+</body>
+</html>
