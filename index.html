@@ -447,6 +447,40 @@
       .flow-arrow-layer { display: none; }
     }
 
+  
+    /* DE_POLISH_V1 */
+    .de-meta-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .de-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--accent) 8%, var(--card));
+      color: var(--muted);
+    }
+    .stages::after {
+      content: "";
+      position: absolute; left: 8%; right: 8%; top: 50%; height: 2px;
+      transform: translateY(-50%); z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--accent-2), var(--teal), transparent);
+      background-size: 220% 100%;
+      animation: deStreamLine 3.6s linear infinite;
+      opacity: 0.65;
+    }
+    @keyframes deStreamLine {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .stage {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .stage:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .flow-arrow-node.is-lit {
+      box-shadow: 0 0 0 5px var(--glow), 0 6px 16px rgba(0,0,0,0.22);
+    }
+    @media (max-width: 900px) { .stages::after { display: none; } }
+
   </style>
 </head>
 <body id="home">
@@ -1359,6 +1393,37 @@
 
       window.addEventListener("resize", positionArrows);
       requestAnimationFrame(tickArrows);
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const contracts = [
+        "SCN + LogMiner",
+        "Keyed Topic ? 3p",
+        "ReplacingMergeTree",
+        "Hourly Mart",
+        "Superset + SLA"
+      ];
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      stages.forEach((st, i) => {
+        if (!st.querySelector(".de-meta-row") && contracts[i]) {
+          const row = document.createElement("div");
+          row.className = "de-meta-row";
+          row.innerHTML = `<span class="de-chip">${contracts[i]}</span>`;
+          st.appendChild(row);
+        }
+      });
+
+      const pfItems = [...document.querySelectorAll("#processFlowStrip .pf-item")];
+      const titles = ["INGEST", "CDC", "STREAM", "STORE", "SERVE"];
+      pfItems.forEach((el, i) => {
+        if (titles[i] && !el.dataset.upgraded) {
+          el.dataset.upgraded = "1";
+          el.title = contracts[i] || titles[i];
+        }
+      });
     })();
   </script>
 
