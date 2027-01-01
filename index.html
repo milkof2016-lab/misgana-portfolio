@@ -307,6 +307,48 @@
       font-size: 11.5px; overflow-x: auto;
     }
 
+  /* CLEAN_PIPELINE_STYLE */
+
+    .stages {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .stages::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 2px;
+      background: var(--line);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .stage {
+      position: relative;
+      z-index: 2;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .stage.active, .stage.flow-lit {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent);
+    }
+    .bus-svg { display: none !important; }
+    .flow-seq-bar, .flow-payload { display: none !important; }
+    @media (max-width: 900px) {
+      .stages { grid-template-columns: 1fr; gap: 10px; }
+      .stages::before {
+        left: 50%; right: auto; top: 6%; bottom: 6%;
+        width: 2px; height: auto; transform: translateX(-50%);
+      }
+    }
+
   </style>
 </head>
 <body id="home">
@@ -394,7 +436,7 @@
             <span class="rta-title">Ethiopian RTA Regions Status</span>
             <button class="btn" id="rtaCycleBtn" type="button" style="padding:4px 9px;font-size:11px;">Simulate</button>
           </div>
-          <div class="rta-sub">Corridor flow &amp; telemetry status by region (sample)</div>
+          <div class="rta-sub">Sample telemetry ? Regional corridor status</div>
           <div class="rta-bars" id="rtaBars">
             <div class="rta-row"><span>Addis Ababa</span><div class="rta-track"><div class="rta-fill" data-v="92" style="width:92%"></div></div><span>92%</span></div>
             <div class="rta-row"><span>Oromia</span><div class="rta-track"><div class="rta-fill" data-v="84" style="width:84%"></div></div><span>84%</span></div>
