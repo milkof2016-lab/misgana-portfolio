@@ -349,6 +349,28 @@
       }
     }
 
+  
+    .rta-live-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 999px;
+      background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.22);
+      margin-right: 6px; vertical-align: middle; animation: rtaPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes rtaPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    .rta-meta-strip {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 10.5px; color: var(--muted); margin-top: 10px; padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .rta-pill-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+      border-radius: 999px; padding: 2px 8px; font-size: 10px; cursor: pointer;
+    }
+    .rta-pill-btn:hover { color: var(--text); border-color: var(--accent); }
+
   </style>
 </head>
 <body id="home">
@@ -436,7 +458,7 @@
             <span class="rta-title">Ethiopian RTA Regions Status</span>
             <button class="btn" id="rtaCycleBtn" type="button" style="padding:4px 9px;font-size:11px;">Simulate</button>
           </div>
-          <div class="rta-sub">Sample telemetry ? Regional corridor status</div>
+          <div class="rta-sub" id="rtaSub">Regional corridor status ? <span id="rtaModeLabel">Simulated feed</span> ? <span id="rtaSyncTime">Synced</span></div>
           <div class="rta-bars" id="rtaBars">
             <div class="rta-row"><span>Addis Ababa</span><div class="rta-track"><div class="rta-fill" data-v="92" style="width:92%"></div></div><span>92%</span></div>
             <div class="rta-row"><span>Oromia</span><div class="rta-track"><div class="rta-fill" data-v="84" style="width:84%"></div></div><span>84%</span></div>
@@ -1145,6 +1167,51 @@
 
       setInterval(ensureRunning, 1200);
       rafId = requestAnimationFrame(stepMover);
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const rtaCard = document.getElementById("rtaChart");
+      const rtaBtn = document.getElementById("rtaCycleBtn");
+      if (!rtaCard) return;
+
+      const subEl = document.getElementById("rtaSub");
+      if (subEl && !subEl.querySelector(".rta-live-dot")) {
+        subEl.innerHTML = '<span class="rta-live-dot" aria-hidden="true"></span>' + subEl.innerHTML;
+      }
+
+      let strip = document.getElementById("rtaMetaStrip");
+      if (!strip) {
+        strip = document.createElement("div");
+        strip.id = "rtaMetaStrip";
+        strip.className = "rta-meta-strip";
+        strip.innerHTML = '<span>SRC: synthetic_corridor_v1</span><button type="button" class="rta-pill-btn" id="rtaSourceToggle">Mode: Simulated</button>';
+        rtaCard.appendChild(strip);
+      }
+
+      const timeEl = document.getElementById("rtaSyncTime");
+      const toggleBtn = document.getElementById("rtaSourceToggle");
+      let mode = "Simulated";
+
+      function stamp() {
+        if (!timeEl) return;
+        const now = new Date();
+        timeEl.textContent = "Updated " + now.toTimeString().slice(0, 8) + " EAT";
+      }
+      stamp();
+
+      if (rtaBtn) rtaBtn.addEventListener("click", stamp);
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          mode = mode === "Simulated" ? "Snapshot (CSV)" : "Simulated";
+          toggleBtn.textContent = "Mode: " + mode;
+          const modeLabel = document.getElementById("rtaModeLabel");
+          if (modeLabel) modeLabel.textContent = mode.toLowerCase();
+          stamp();
+        });
+      }
     })();
   </script>
 
