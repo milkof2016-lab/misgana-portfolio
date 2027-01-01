@@ -1070,5 +1070,83 @@
     })();
   </script>
 
+
+  <script>
+    (function () {
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      if (!track || stages.length < 2) return;
+
+      let mover = document.getElementById("postMover");
+      if (!mover) {
+        mover = document.createElement("div");
+        mover.id = "postMover";
+        track.appendChild(mover);
+      }
+      if (!mover.innerHTML.trim()) {
+        mover.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+      }
+
+      const cycleMs = 4800;
+      const t0 = performance.now();
+      let lastTick = performance.now();
+      let rafId = null;
+      let lastStage = -1;
+
+      function stepMover(now) {
+        lastTick = now;
+        const tr = track.getBoundingClientRect();
+        const centers = stages.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+        });
+
+        const segs = centers.length - 1;
+        const u = ((now - t0) % cycleMs) / cycleMs;
+        const scaled = u * segs;
+        const i = Math.min(segs - 1, Math.floor(scaled));
+        const frac = scaled - i;
+        const ease = frac < 0.5 ? 2 * frac * frac : 1 - Math.pow(-2 * frac + 2, 2) / 2;
+
+        const a = centers[i];
+        const b = centers[i + 1];
+        const arc = window.innerWidth > 900 ? Math.sin(frac * Math.PI) * 14 : 0;
+        const x = a.x + (b.x - a.x) * ease;
+        const y = a.y + (b.y - a.y) * ease - arc;
+
+        mover.style.left = "0px";
+        mover.style.top = "0px";
+        mover.style.opacity = "1";
+        mover.style.visibility = "visible";
+        mover.style.transform = `translate3d(${(x - 17).toFixed(1)}px, ${(y - 17).toFixed(1)}px, 0)`;
+
+        const st = frac > 0.65 ? i + 1 : i;
+        if (st !== lastStage) {
+          lastStage = st;
+          stages.forEach((el, k) => el.classList.toggle("active", k === st));
+        }
+
+        rafId = requestAnimationFrame(stepMover);
+      }
+
+      function ensureRunning() {
+        if (performance.now() - lastTick > 400) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(stepMover);
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          lastTick = 0;
+          ensureRunning();
+        }
+      });
+
+      setInterval(ensureRunning, 1200);
+      rafId = requestAnimationFrame(stepMover);
+    })();
+  </script>
+
 </body>
 </html>
