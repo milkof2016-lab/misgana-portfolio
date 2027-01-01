@@ -106,21 +106,20 @@
     }
     .icon-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
 
-    /* Hide Burst (3x) and Live Flow toggle from UI as requested */
     #burstBtn, #liveToggleBtn { display: none !important; }
 
     .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 20px 76px; }
 
-    /* Pipeline first, then Hero aligned with profile photo */
-    .pipeline-top { margin-top: 4px; }
-
-    .hero {
+    /* Hero + Photo paired side-by-side at top */
+    .hero-stage {
       display: grid;
-      grid-template-columns: 1.45fr 0.78fr;
-      gap: 28px;
-      align-items: center;
-      padding: 28px 0 34px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 24px;
+      align-items: start;
+      padding: 12px 0 18px;
     }
+
+    .hero-left { display: grid; gap: 18px; }
 
     .eyebrow {
       display: inline-flex;
@@ -132,21 +131,21 @@
       color: var(--teal);
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .hero h1 {
-      margin: 0 0 12px;
+    .hero-left h1 {
+      margin: 0 0 10px;
       font-size: clamp(26px, 3.6vw, 40px);
       line-height: 1.1;
       letter-spacing: -0.025em;
     }
-    .hero h1 span {
+    .hero-left h1 span {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); font-size: 16px; line-height: 1.62; max-width: 64ch; }
+    .hero-left p { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin: 0; max-width: 64ch; }
 
     .portrait {
       background: var(--card);
@@ -155,6 +154,8 @@
       padding: 18px;
       text-align: center;
       box-shadow: 0 14px 32px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 76px;
     }
 
     .photo-ring {
@@ -182,14 +183,14 @@
     .photo-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .photo-fallback { font-size: 40px; font-weight: 900; color: var(--accent); place-items: center; width: 100%; height: 100%; }
 
-    .section { margin-top: 34px; }
+    .section { margin-top: 30px; }
     .section h2 { margin: 0 0 14px; font-size: 26px; letter-spacing: -0.02em; }
 
     .pipeline-box {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 24px;
+      padding: 20px;
       position: relative;
       overflow: hidden;
     }
@@ -213,7 +214,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .stage-track { position: relative; }
@@ -240,8 +241,8 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
@@ -256,8 +257,8 @@
 
     .post-trail {
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       background: var(--accent-2);
       pointer-events: none;
@@ -273,7 +274,7 @@
     .stages {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
+      gap: 10px;
       position: relative;
       z-index: 2;
     }
@@ -281,16 +282,16 @@
     .stage {
       background: var(--surface);
       border: 1.5px solid var(--line);
-      border-radius: var(--radius);
-      padding: 15px 12px;
+      border-radius: 14px;
+      padding: 12px 10px;
       cursor: pointer;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .stage:hover { transform: translateY(-4px); border-color: var(--accent-2); }
+    .stage:hover { transform: translateY(-3px); border-color: var(--accent-2); }
     .stage.active {
       border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--glow), 0 14px 26px rgba(0,0,0,0.1);
-      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 0 0 4px var(--glow), 0 12px 22px rgba(0,0,0,0.1);
+      transform: translateY(-4px) scale(1.02);
     }
     .stage.pulse { animation: pulseRing 0.7s ease; }
     @keyframes pulseRing {
@@ -298,26 +299,26 @@
       100% { box-shadow: 0 0 0 22px rgba(201, 138, 46, 0); }
     }
 
-    .stage-code { font-size: 11px; font-weight: 800; color: var(--accent); }
-    .stage-name { font-size: 15px; font-weight: 800; margin: 4px 0; }
-    .stage-tools { font-size: 12px; color: var(--muted); }
+    .stage-code { font-size: 10.5px; font-weight: 800; color: var(--accent); }
+    .stage-name { font-size: 13.5px; font-weight: 800; margin: 3px 0; }
+    .stage-tools { font-size: 11px; color: var(--muted); }
 
     .telemetry {
-      margin-top: 16px;
+      margin-top: 14px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 15px 16px;
+      padding: 14px 16px;
     }
 
-    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
-    .metric { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
-    .metric .lbl { font-size: 11.5px; color: var(--muted); }
-    .metric .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .metric { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; }
+    .metric .lbl { font-size: 11px; color: var(--muted); }
+    .metric .val { font-size: 20px; font-weight: 800; margin-top: 3px; }
 
-    .bars { margin-top: 14px; display: grid; gap: 10px; }
-    .bar-row { display: grid; grid-template-columns: 160px 1fr 48px; align-items: center; gap: 10px; font-size: 12.5px; }
-    .bar-track { height: 9px; background: var(--card); border-radius: 999px; overflow: hidden; }
+    .bars { margin-top: 12px; display: grid; gap: 9px; }
+    .bar-row { display: grid; grid-template-columns: 150px 1fr 46px; align-items: center; gap: 10px; font-size: 12px; }
+    .bar-track { height: 8px; background: var(--card); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--teal)); transition: width 0.5s ease; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -353,9 +354,13 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 980px) {
+      .hero-stage { grid-template-columns: 1fr; }
+      .portrait { position: static; }
+    }
     @media (max-width: 900px) {
       .bus-svg { display: none; }
-      .hero, .grid-3, .grid-2, .metrics, .contact-grid, .stages { grid-template-columns: 1fr; }
+      .grid-3, .grid-2, .metrics, .contact-grid, .stages { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -382,72 +387,72 @@
   </header>
 
   <main class="wrap">
-    <section class="section pipeline-top" id="pipeline">
-      <div class="pipeline-box">
-        <div class="pipeline-head">
-          <div>
-            <h2 style="margin:0;">Follow an event through my stack</h2>
-            <div style="font-size:13.5px;color:var(--muted);">Click any stage or &ldquo;Send an event&rdquo; to trace INGEST → CDC → STREAM → STORE → SERVE &amp; MONITOR</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
-            <button class="btn" id="burstBtn" type="button" aria-hidden="true">Burst (3x)</button>
-            <button class="btn" id="liveToggleBtn" type="button" aria-hidden="true">Live Flow: On</button>
+    <section class="hero-stage">
+      <div class="hero-left">
+        <div>
+          <div class="eyebrow">Data Engineering &amp; Operations Officer · DEO</div>
+          <h1>Engineering Data.<br />Unlocking Intelligence.<br /><span>Driving Impact.</span></h1>
+          <p>
+            <strong>Misgana Abera Binagde</strong>, Data Engineering &amp; Operations Officer — building Oracle ETL/CDC
+            pipelines, Kafka streams, ClickHouse marts, and Superset &amp; Power BI dashboards.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <a class="btn primary" href="#projects">See my work</a>
+            <a class="btn" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">Facebook</a>
           </div>
         </div>
 
-        <div class="stage-track" id="stageTrack">
-          <svg class="bus-svg" aria-hidden="true">
-            <path class="bus-base" id="busBase" d=""></path>
-            <path class="bus-flow" id="busFlow" d=""></path>
-          </svg>
+        <section class="pipeline-box" id="pipeline">
+          <div class="pipeline-head">
+            <div>
+              <h2 style="margin:0;font-size:20px;">Follow an event through my stack</h2>
+              <div style="font-size:12.5px;color:var(--muted);">Click any stage or &ldquo;Send an event&rdquo; to trace INGEST → CDC → STREAM → STORE → SERVE &amp; MONITOR</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
+              <button class="btn" id="burstBtn" type="button" aria-hidden="true">Burst (3x)</button>
+              <button class="btn" id="liveToggleBtn" type="button" aria-hidden="true">Live Flow: On</button>
+            </div>
+          </div>
 
-          <div class="post-mover" id="postMover" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          <div class="stage-track" id="stageTrack">
+            <svg class="bus-svg" aria-hidden="true">
+              <path class="bus-base" id="busBase" d=""></path>
+              <path class="bus-flow" id="busFlow" d=""></path>
             </svg>
+
+            <div class="post-mover" id="postMover" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+
+            <div class="stages" id="stages">
+              <div class="stage active" data-i="0"><div class="stage-code">01 · INGEST</div><div class="stage-name">INGEST</div><div class="stage-tools">Oracle 26i (ODB)</div></div>
+              <div class="stage" data-i="1"><div class="stage-code">02 · CAPTURE</div><div class="stage-name">CDC</div><div class="stage-tools">Debezium LogMiner</div></div>
+              <div class="stage" data-i="2"><div class="stage-code">03 · STREAM</div><div class="stage-name">STREAM</div><div class="stage-tools">Apache Kafka</div></div>
+              <div class="stage" data-i="3"><div class="stage-code">04 · MATERIALIZE</div><div class="stage-name">STORE</div><div class="stage-tools">ClickHouse</div></div>
+              <div class="stage" data-i="4"><div class="stage-code">05 · BI &amp; TELEMETRY</div><div class="stage-name">SERVE &amp; MONITOR</div><div class="stage-tools">Superset · Grafana</div></div>
+            </div>
           </div>
 
-          <div class="stages" id="stages">
-            <div class="stage active" data-i="0"><div class="stage-code">01 · INGEST</div><div class="stage-name">INGEST</div><div class="stage-tools">Oracle 26i (ODB)</div></div>
-            <div class="stage" data-i="1"><div class="stage-code">02 · CAPTURE</div><div class="stage-name">CDC</div><div class="stage-tools">Debezium LogMiner</div></div>
-            <div class="stage" data-i="2"><div class="stage-code">03 · STREAM</div><div class="stage-name">STREAM</div><div class="stage-tools">Apache Kafka</div></div>
-            <div class="stage" data-i="3"><div class="stage-code">04 · MATERIALIZE</div><div class="stage-name">STORE</div><div class="stage-tools">ClickHouse</div></div>
-            <div class="stage" data-i="4"><div class="stage-code">05 · BI &amp; TELEMETRY</div><div class="stage-name">SERVE &amp; MONITOR</div><div class="stage-tools">Superset · Grafana · cAdvisor</div></div>
+          <div class="telemetry">
+            <div id="stageDesc"><strong>01 · INGEST:</strong> Oracle 26i (ODB) source commit captured.</div>
+            <div class="metrics">
+              <div class="metric"><div class="lbl">Events Traced</div><div class="val" id="mEvents">1,241</div></div>
+              <div class="metric"><div class="lbl">CDC Lag (ms)</div><div class="val" id="mLag">219</div></div>
+              <div class="metric"><div class="lbl">ClickHouse Rows/s</div><div class="val" id="mRows">4,680</div></div>
+              <div class="metric"><div class="lbl">Container Health</div><div class="val">99.9%</div></div>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span>Oracle / CDC</span><div class="bar-track"><div class="bar-fill" id="bCdc" style="width:83%"></div></div><span id="tCdc">83%</span></div>
+              <div class="bar-row"><span>Kafka Throughput</span><div class="bar-track"><div class="bar-fill" id="bKafka" style="width:87%"></div></div><span id="tKafka">87%</span></div>
+              <div class="bar-row"><span>Superset / Grafana</span><div class="bar-track"><div class="bar-fill" id="bBi" style="width:92%"></div></div><span id="tBi">92%</span></div>
+            </div>
           </div>
-        </div>
-
-        <div class="telemetry">
-          <div id="stageDesc"><strong>01 · INGEST:</strong> Oracle 26i (ODB) source commit captured.</div>
-          <div class="metrics">
-            <div class="metric"><div class="lbl">Events Traced</div><div class="val" id="mEvents">1,241</div></div>
-            <div class="metric"><div class="lbl">CDC Lag (ms)</div><div class="val" id="mLag">219</div></div>
-            <div class="metric"><div class="lbl">ClickHouse Rows/s</div><div class="val" id="mRows">4,680</div></div>
-            <div class="metric"><div class="lbl">Container Health</div><div class="val">99.9%</div></div>
-          </div>
-          <div class="bars">
-            <div class="bar-row"><span>Oracle / CDC</span><div class="bar-track"><div class="bar-fill" id="bCdc" style="width:83%"></div></div><span id="tCdc">83%</span></div>
-            <div class="bar-row"><span>Kafka Throughput</span><div class="bar-track"><div class="bar-fill" id="bKafka" style="width:87%"></div></div><span id="tKafka">87%</span></div>
-            <div class="bar-row"><span>Superset / Grafana</span><div class="bar-track"><div class="bar-fill" id="bBi" style="width:92%"></div></div><span id="tBi">92%</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Data Engineering &amp; Operations Officer · DEO</div>
-        <h1>Engineering Data.<br />Unlocking Intelligence.<br /><span>Driving Impact.</span></h1>
-        <p>
-          <strong>Misgana Abera Binagde</strong>, Data Engineering &amp; Operations Officer — building Oracle ETL/CDC
-          pipelines, Kafka streams, ClickHouse marts, and Superset &amp; Power BI dashboards.
-        </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-          <a class="btn primary" href="#projects">See my work</a>
-          <a class="btn" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        </div>
+        </section>
       </div>
 
       <aside class="portrait">
@@ -553,6 +558,7 @@
     document.getElementById("themeBtn").addEventListener("click", () => {
       const h = document.documentElement;
       h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
+      requestAnimationFrame(layoutBus);
     });
 
     let lastObjectUrl = null;
@@ -682,7 +688,7 @@
 
         const isMobile = window.innerWidth <= 900;
         const x = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * ease;
-        const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - (isMobile ? 0 : Math.sin(localT * Math.PI) * 20);
+        const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - (isMobile ? 0 : Math.sin(localT * Math.PI) * 16);
         mover.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
 
         const idx = localT > 0.65 ? seg + 1 : seg;
