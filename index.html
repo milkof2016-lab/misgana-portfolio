@@ -564,6 +564,76 @@
       }
     }
 
+  
+    /* REF_STYLE_POSTA_ONLY */
+    .flow-arrow-layer,
+    .flow-arrow-node,
+    .process-flow-strip,
+    .data-packet,
+    .pkt-alt,
+    #flowPayload { display: none !important; }
+
+    #stages, .stages {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    #stages::before, .stages::before {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 50%;
+      height: 2px;
+      background: var(--line);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    #stages::after, .stages::after { display: none !important; }
+
+    #stages .stage, .stages .stage {
+      position: relative;
+      z-index: 2;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #stages .stage.active, .stages .stage.active {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+    }
+
+    #postMover {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      z-index: 40 !important;
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 999px !important;
+      display: grid !important;
+      place-items: center !important;
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35) !important;
+      pointer-events: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      will-change: transform !important;
+    }
+
+    @media (max-width: 900px) {
+      #stages, .stages { grid-template-columns: 1fr; gap: 10px; }
+      #stages::before, .stages::before {
+        left: 50%; right: auto; top: 5%; bottom: 5%;
+        width: 2px; height: auto; transform: translateX(-50%);
+      }
+    }
+
   </style>
 </head>
 <body id="home">
@@ -1562,6 +1632,60 @@
       }
 
       requestAnimationFrame(runPostaOnly);
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      document.querySelectorAll(".flow-arrow-layer, #processFlowStrip").forEach((el) => el.remove());
+
+      const track = document.getElementById("stageTrack") || document.getElementById("stages");
+      const stages = [...document.querySelectorAll("#stages .stage")];
+      if (!track || stages.length < 2) return;
+
+      let mover = document.getElementById("postMover");
+      if (!mover) {
+        mover = document.createElement("div");
+        mover.id = "postMover";
+        track.appendChild(mover);
+      }
+      mover.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+
+      const cycleMs = 5000;
+      const t0 = performance.now();
+      let lastStage = -1;
+
+      function glidePosta(now) {
+        const tr = track.getBoundingClientRect();
+        const centers = stages.map((s) => {
+          const r = s.getBoundingClientRect();
+          return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+        });
+
+        const segs = centers.length - 1;
+        const u = ((now - t0) % cycleMs) / cycleMs;
+        const scaled = u * segs;
+        const i = Math.min(segs - 1, Math.floor(scaled));
+        const frac = scaled - i;
+
+        const a = centers[i];
+        const b = centers[i + 1];
+        const x = a.x + (b.x - a.x) * frac;
+        const y = a.y + (b.y - a.y) * frac;
+
+        mover.style.transform = `translate3d(${(x - 15).toFixed(1)}px, ${(y - 15).toFixed(1)}px, 0)`;
+
+        const active = frac > 0.65 ? i + 1 : i;
+        if (active !== lastStage) {
+          lastStage = active;
+          stages.forEach((el, k) => el.classList.toggle("active", k === active));
+        }
+
+        requestAnimationFrame(glidePosta);
+      }
+
+      requestAnimationFrame(glidePosta);
     })();
   </script>
 
