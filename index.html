@@ -79,8 +79,8 @@
       100% { box-shadow: 0 0 0 0 rgba(29, 111, 99, 0); }
     }
 
-    .nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
-    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 700; }
     .nav a:hover { color: var(--accent); }
 
     .btn {
@@ -105,6 +105,9 @@
       border: none;
     }
     .icon-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
+
+    /* Hide Burst (3x) and Live Flow toggle from UI as requested */
+    #burstBtn, #liveToggleBtn { display: none !important; }
 
     .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 76px; }
 
@@ -140,7 +143,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); font-size: 16px; line-height: 1.62; max-width: 62ch; }
+    .hero p { color: var(--muted); font-size: 16px; line-height: 1.62; max-width: 64ch; }
 
     .portrait {
       background: var(--card);
@@ -173,7 +176,7 @@
       place-items: center;
       animation: ringSpin 9s linear infinite reverse;
     }
-    .photo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .photo-fallback { font-size: 40px; font-weight: 900; color: var(--accent); place-items: center; width: 100%; height: 100%; }
 
     .section { margin-top: 34px; }
@@ -353,15 +356,15 @@
     }
   </style>
 </head>
-<body>
+<body id="home">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand"><span class="live-dot"></span> Misgana Abera · DEO</div>
       <nav class="nav">
-        <a href="#pipeline">Pipeline</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -378,11 +381,12 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow">Data Engineering · CDC · BI &amp; Observability</div>
+        <div class="eyebrow">Data Engineering &amp; Operations Officer · MSc in Computer Science</div>
         <h1>Engineering Data.<br />Unlocking Intelligence.<br /><span>Driving Impact.</span></h1>
         <p>
-          I&apos;m <strong>Misgana Abera Binagde</strong>, Data Engineer — building reliable Oracle ETL/CDC pipelines,
-          Kafka streaming workflows, ClickHouse OLAP marts, and executive dashboards in Apache Superset &amp; Power BI.
+          I&apos;m <strong>Misgana Abera Binagde</strong>, <strong>Data Engineering and Operations Officer</strong> with an
+          <strong>MSc in Computer Science</strong> — building reliable Oracle ETL/CDC pipelines, Kafka streaming workflows,
+          ClickHouse OLAP marts, and executive dashboards in Apache Superset &amp; Power BI.
         </p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
           <a class="btn primary" href="#projects">See my work</a>
@@ -395,17 +399,39 @@
       <aside class="portrait">
         <div class="photo-ring">
           <div class="photo-inner" id="photoBox">
-            <img id="profileImg" src="profile.jpg" alt="Misgana Abera Binagde" onload="this.style.display='block'; document.getElementById('photoFallback').style.display='none';" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';" />
+            <img id="profileImg" src="profile.jpg?v=20270101" alt="Misgana Abera Binagde" onload="this.style.display='block'; document.getElementById('photoFallback').style.display='none';" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';" />
             <div class="photo-fallback" id="photoFallback" style="display:none;">MA</div>
           </div>
         </div>
         <div style="font-weight:800;">Misgana Abera Binagde</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Data Engineering &amp; Operations</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Data Engineering &amp; Operations Officer · MSc CS</div>
         <label class="btn" style="cursor:pointer;justify-content:center;width:100%;">
           Preview photo
           <input type="file" id="photoInput" accept="image/*" hidden />
         </label>
       </aside>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About &amp; Background</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Current Role &amp; Education</strong>
+          <p style="color:var(--muted);margin:8px 0 0;font-size:14px;line-height:1.6;">
+            <strong>Data Engineering and Operations Officer</strong> managing post-ETL monitoring, Oracle CDC/SQL pipelines,
+            metadata governance, and BI reporting. Holds an <strong>MSc in Computer Science</strong> and a
+            <strong>BSc in Information Technology</strong> (Wollega University).
+          </p>
+        </div>
+        <div class="card">
+          <strong>Career &amp; Certified Foundations</strong>
+          <p style="color:var(--muted);margin:8px 0 0;font-size:14px;line-height:1.6;">
+            Prior experience as Data Analyst (Addis Ababa Health Bureau / CDC), Data Encoder (St. Paul&apos;s Hospital
+            Millennium Medical College), and ICT Team Leader (NEBE 6th General Election). Certified in Cisco CCNA and
+            Udacity Nanodegrees (AI Fundamentals, Data Analysis, Programming, Android).
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="pipeline">
@@ -417,8 +443,8 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
-            <button class="btn" id="burstBtn" type="button">Burst (3x)</button>
-            <button class="btn" id="liveToggleBtn" type="button">Live Flow: On</button>
+            <button class="btn" id="burstBtn" type="button" aria-hidden="true">Burst (3x)</button>
+            <button class="btn" id="liveToggleBtn" type="button" aria-hidden="true">Live Flow: On</button>
           </div>
         </div>
 
@@ -465,13 +491,13 @@
       <div class="filter-bar">
         <button class="btn primary filter-btn" data-cat="all" type="button">All</button>
         <button class="btn filter-btn" data-cat="cdc" type="button">CDC &amp; Streaming</button>
-        <button class="btn filter-btn" data-cat="sql" type="button">Oracle SQL</button>
+        <button class="btn filter-btn" data-cat="sql" type="button">Oracle SQL &amp; Health</button>
         <button class="btn filter-btn" data-cat="bi" type="button">BI &amp; Catalog</button>
       </div>
       <input class="search" id="projectSearch" type="search" placeholder="Search projects..." />
       <div class="grid-3" id="projectGrid">
         <article class="card proj" data-cat="cdc"><div class="chip">CDC &amp; Streaming</div><h3>Oracle → Kafka → ClickHouse CDC</h3><p style="color:var(--muted);font-size:14px;">Containerized real-time pipeline using Debezium, Kafka (KRaft), ClickHouse, Grafana, and cAdvisor.</p></article>
-        <article class="card proj" data-cat="sql"><div class="chip">Oracle SQL</div><h3>Core Banking &amp; Regulatory Views</h3><p style="color:var(--muted);font-size:14px;">Structured Oracle SQL views, RTGS summaries, and post-ETL reconciliation queries for banking reporting.</p></article>
+        <article class="card proj" data-cat="sql"><div class="chip">Oracle SQL &amp; Health</div><h3>Banking &amp; CDC Health Analytics</h3><p style="color:var(--muted);font-size:14px;">Oracle SQL views, reconciliation checks, and SMART CARE / REDCap / EMR analytical reporting.</p></article>
         <article class="card proj" data-cat="bi"><div class="chip">BI &amp; Catalog</div><h3>Data Dictionary &amp; Ops Portals</h3><p style="color:var(--muted);font-size:14px;">Apache Superset, Power BI star schemas, FastAPI metadata services, and Streamlit operational trackers.</p></article>
       </div>
     </section>
@@ -486,20 +512,12 @@
       </div>
     </section>
 
-    <section class="section" id="education">
-      <h2>Academic Background</h2>
-      <div class="grid-2">
-        <div class="card"><strong>Data Engineering &amp; Operations Experience</strong><p style="color:var(--muted);margin:6px 0 0;">Banking ETL, Standby Monitoring, Metadata Catalog &amp; BI Delivery.</p></div>
-        <div class="card"><strong>Computing &amp; Analytics Foundation</strong><p style="color:var(--muted);margin:6px 0 0;">Database systems, SQL warehousing, Python automation, and executive reporting.</p></div>
-      </div>
-    </section>
-
     <section class="section" id="contact">
       <h2>Let&apos;s Connect &amp; Collaborate</h2>
       <div class="contact-grid">
         <div class="card">
           <p style="margin-top:0;color:var(--muted);">Open to data engineering architecture discussions, CDC/OLAP consulting, and BI collaborations.</p>
-          <div class="card" style="background:var(--surface);"><strong>Recent Note</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">Static portfolio hosted on GitHub Pages; form preview runs locally.</p></div>
+          <div class="card" style="background:var(--surface);"><strong>Direct Contact</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">miswachee@gmail.com · Addis Ababa, Ethiopia</p></div>
         </div>
         <form class="card" id="contactForm">
           <input type="text" placeholder="Your name" required />
@@ -516,7 +534,7 @@
         <a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
-      <span style="font-size:13px;color:var(--muted);">Misgana Abera Binagde · Addis Ababa</span>
+      <span style="font-size:13px;color:var(--muted);">Misgana Abera Binagde · MSc CS · Addis Ababa</span>
     </footer>
   </main>
 
@@ -536,12 +554,15 @@
       h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
     });
 
+    let lastObjectUrl = null;
     document.getElementById("photoInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+      lastObjectUrl = URL.createObjectURL(file);
       const img = document.getElementById("profileImg");
       const fb = document.getElementById("photoFallback");
-      img.src = URL.createObjectURL(file);
+      img.src = lastObjectUrl;
       img.style.display = "block";
       fb.style.display = "none";
       toast("Photo preview loaded");
@@ -562,7 +583,6 @@
     const tCdc = document.getElementById("tCdc");
     const tKafka = document.getElementById("tKafka");
     const tBi = document.getElementById("tBi");
-    const liveBtn = document.getElementById("liveToggleBtn");
 
     const msgs = [
       "01 · INGEST: Oracle 26i (ODB) source commit captured.",
@@ -575,7 +595,7 @@
     let activeIdx = 0;
     let eventsCount = 1241;
     let running = false;
-    let liveEnabled = true;
+    const liveEnabled = true;
     let lastStageIdx = -1;
     let lastTrailAt = 0;
     const cycleMs = 5200;
@@ -649,18 +669,6 @@
       try { await runTrace(); } finally { running = false; }
     });
 
-    document.getElementById("burstBtn").addEventListener("click", async () => {
-      if (running) return;
-      running = true;
-      try { for (let k = 0; k < 3; k++) await runTrace(); } finally { running = false; }
-    });
-
-    liveBtn.addEventListener("click", () => {
-      liveEnabled = !liveEnabled;
-      liveBtn.textContent = liveEnabled ? "Live Flow: On" : "Live Flow: Off";
-      if (liveEnabled) startTime = performance.now();
-    });
-
     function tick(now) {
       if (liveEnabled && !running && mover) {
         const pts = getCenters();
@@ -690,6 +698,13 @@
       requestAnimationFrame(tick);
     }
 
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        startTime = performance.now();
+        layoutBus();
+      }
+    });
+
     window.addEventListener("resize", layoutBus);
     layoutBus();
     requestAnimationFrame(tick);
@@ -700,8 +715,8 @@
       const ctx = c.getContext("2d");
       ctx.fillStyle = "#f7f4ec"; ctx.fillRect(0, 0, 1200, 630);
       ctx.fillStyle = "#efe9dc"; ctx.beginPath(); ctx.roundRect(40, 40, 1120, 550, 22); ctx.fill();
-      ctx.fillStyle = "#6b3f22"; ctx.font = "800 40px system-ui, sans-serif";
-      ctx.fillText("Misgana Abera · CDC & Data Engineering", 78, 120);
+      ctx.fillStyle = "#6b3f22"; ctx.font = "800 38px system-ui, sans-serif";
+      ctx.fillText("Misgana Abera · DEO & MSc CS", 78, 120);
       ctx.fillStyle = "#5d5349"; ctx.font = "600 20px system-ui, sans-serif";
       ctx.fillText("Oracle → Debezium → Kafka → ClickHouse → Superset / Grafana", 78, 165);
       const stagesShort = ["INGEST", "CDC", "STREAM", "STORE", "SERVE"];
