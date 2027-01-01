@@ -110,10 +110,9 @@
 
     .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 20px 76px; }
 
-    /* Hero + Photo paired side-by-side at top */
     .hero-stage {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      grid-template-columns: minmax(0, 1.48fr) minmax(210px, 0.52fr);
       gap: 24px;
       align-items: start;
       padding: 12px 0 18px;
@@ -147,41 +146,40 @@
     }
     .hero-left p { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin: 0; max-width: 64ch; }
 
+    /* Compact modern squircle portrait frame */
     .portrait {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 14px;
       text-align: center;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.06);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
       position: sticky;
       top: 76px;
     }
 
-    .photo-ring {
-      width: 152px;
-      height: 152px;
-      margin: 0 auto 12px;
-      border-radius: 999px;
-      padding: 4px;
-      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--teal), var(--accent));
-      animation: ringSpin 9s linear infinite;
+    .photo-frame {
+      width: 112px;
+      height: 122px;
+      margin: 0 auto 10px;
+      border-radius: 24px;
+      padding: 3px;
+      background: linear-gradient(145deg, var(--accent), var(--accent-2), var(--teal));
+      box-shadow: 0 8px 18px var(--glow);
       position: relative;
     }
-    @keyframes ringSpin { to { transform: rotate(360deg); } }
 
     .photo-inner {
       width: 100%;
       height: 100%;
-      border-radius: 999px;
+      border-radius: 21px;
       overflow: hidden;
       background: var(--surface);
       display: grid;
       place-items: center;
-      animation: ringSpin 9s linear infinite reverse;
     }
     .photo-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-    .photo-fallback { font-size: 40px; font-weight: 900; color: var(--accent); place-items: center; width: 100%; height: 100%; }
+    .photo-fallback { font-size: 30px; font-weight: 900; color: var(--accent); place-items: center; width: 100%; height: 100%; }
 
     .section { margin-top: 30px; }
     .section h2 { margin: 0 0 14px; font-size: 26px; letter-spacing: -0.02em; }
@@ -327,6 +325,8 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; }
 
+    .sub-heading { margin: 22px 0 12px; font-size: 18px; font-weight: 800; color: var(--accent); }
+
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .search {
       width: 100%; padding: 10px 14px; border-radius: 10px;
@@ -411,362 +411,4 @@
               <div style="font-size:12.5px;color:var(--muted);">Click any stage or &ldquo;Send an event&rdquo; to trace INGEST → CDC → STREAM → STORE → SERVE &amp; MONITOR</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
-              <button class="btn" id="burstBtn" type="button" aria-hidden="true">Burst (3x)</button>
-              <button class="btn" id="liveToggleBtn" type="button" aria-hidden="true">Live Flow: On</button>
-            </div>
-          </div>
-
-          <div class="stage-track" id="stageTrack">
-            <svg class="bus-svg" aria-hidden="true">
-              <path class="bus-base" id="busBase" d=""></path>
-              <path class="bus-flow" id="busFlow" d=""></path>
-            </svg>
-
-            <div class="post-mover" id="postMover" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-              </svg>
-            </div>
-
-            <div class="stages" id="stages">
-              <div class="stage active" data-i="0"><div class="stage-code">01 · INGEST</div><div class="stage-name">INGEST</div><div class="stage-tools">Oracle 26i (ODB)</div></div>
-              <div class="stage" data-i="1"><div class="stage-code">02 · CAPTURE</div><div class="stage-name">CDC</div><div class="stage-tools">Debezium LogMiner</div></div>
-              <div class="stage" data-i="2"><div class="stage-code">03 · STREAM</div><div class="stage-name">STREAM</div><div class="stage-tools">Apache Kafka</div></div>
-              <div class="stage" data-i="3"><div class="stage-code">04 · MATERIALIZE</div><div class="stage-name">STORE</div><div class="stage-tools">ClickHouse</div></div>
-              <div class="stage" data-i="4"><div class="stage-code">05 · BI &amp; TELEMETRY</div><div class="stage-name">SERVE &amp; MONITOR</div><div class="stage-tools">Superset · Grafana</div></div>
-            </div>
-          </div>
-
-          <div class="telemetry">
-            <div id="stageDesc"><strong>01 · INGEST:</strong> Oracle 26i (ODB) source commit captured.</div>
-            <div class="metrics">
-              <div class="metric"><div class="lbl">Events Traced</div><div class="val" id="mEvents">1,241</div></div>
-              <div class="metric"><div class="lbl">CDC Lag (ms)</div><div class="val" id="mLag">219</div></div>
-              <div class="metric"><div class="lbl">ClickHouse Rows/s</div><div class="val" id="mRows">4,680</div></div>
-              <div class="metric"><div class="lbl">Container Health</div><div class="val">99.9%</div></div>
-            </div>
-            <div class="bars">
-              <div class="bar-row"><span>Oracle / CDC</span><div class="bar-track"><div class="bar-fill" id="bCdc" style="width:83%"></div></div><span id="tCdc">83%</span></div>
-              <div class="bar-row"><span>Kafka Throughput</span><div class="bar-track"><div class="bar-fill" id="bKafka" style="width:87%"></div></div><span id="tKafka">87%</span></div>
-              <div class="bar-row"><span>Superset / Grafana</span><div class="bar-track"><div class="bar-fill" id="bBi" style="width:92%"></div></div><span id="tBi">92%</span></div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <aside class="portrait">
-        <div class="photo-ring">
-          <div class="photo-inner" id="photoBox">
-            <img id="profileImg" src="profile.jpg?v=20270101" alt="Misgana Abera Binagde" onload="this.style.display='block'; document.getElementById('photoFallback').style.display='none';" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';" />
-            <div class="photo-fallback" id="photoFallback" style="display:none;">MA</div>
-          </div>
-        </div>
-        <div style="font-weight:800;">Misgana Abera Binagde</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Data Engineering &amp; Operations Officer</div>
-        <label class="btn" style="cursor:pointer;justify-content:center;width:100%;">
-          Preview photo
-          <input type="file" id="photoInput" accept="image/*" hidden />
-        </label>
-      </aside>
-    </section>
-
-    <section class="section" id="about">
-      <h2>About &amp; Background</h2>
-      <div class="grid-2">
-        <div class="card">
-          <strong>Current Role &amp; Education</strong>
-          <p style="color:var(--muted);margin:8px 0 0;font-size:14px;line-height:1.6;">
-            Data Engineering and Operations Officer managing post-ETL monitoring, Oracle CDC/SQL pipelines,
-            metadata governance, and BI reporting. Holds a BSc in Information Technology (Wollega University).
-          </p>
-        </div>
-        <div class="card">
-          <strong>Career &amp; Certified Foundations</strong>
-          <p style="color:var(--muted);margin:8px 0 0;font-size:14px;line-height:1.6;">
-            Prior experience as Data Analyst (Addis Ababa Health Bureau / CDC), Data Encoder (St. Paul&apos;s Hospital
-            Millennium Medical College), and ICT Team Leader (NEBE 6th General Election). Certified in Cisco CCNA and
-            Udacity Nanodegrees (AI Fundamentals, Data Analysis, Programming, Android).
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <h2>Selected Work &amp; Innovations</h2>
-      <div class="filter-bar">
-        <button class="btn primary filter-btn" data-cat="all" type="button">All</button>
-        <button class="btn filter-btn" data-cat="cdc" type="button">CDC &amp; Streaming</button>
-        <button class="btn filter-btn" data-cat="sql" type="button">Oracle SQL &amp; Health</button>
-        <button class="btn filter-btn" data-cat="bi" type="button">BI &amp; Catalog</button>
-      </div>
-      <input class="search" id="projectSearch" type="search" placeholder="Search projects..." />
-      <div class="grid-3" id="projectGrid">
-        <article class="card proj" data-cat="cdc"><div class="chip">CDC &amp; Streaming</div><h3>Oracle → Kafka → ClickHouse CDC</h3><p style="color:var(--muted);font-size:14px;">Containerized real-time pipeline using Debezium, Kafka (KRaft), ClickHouse, Grafana, and cAdvisor.</p></article>
-        <article class="card proj" data-cat="sql"><div class="chip">Oracle SQL &amp; Health</div><h3>Banking &amp; CDC Health Analytics</h3><p style="color:var(--muted);font-size:14px;">Oracle SQL views, reconciliation checks, and SMART CARE / REDCap / EMR analytical reporting.</p></article>
-        <article class="card proj" data-cat="bi"><div class="chip">BI &amp; Catalog</div><h3>Data Dictionary &amp; Ops Portals</h3><p style="color:var(--muted);font-size:14px;">Apache Superset, Power BI star schemas, FastAPI metadata services, and Streamlit operational trackers.</p></article>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <h2>Technologies &amp; Expertise</h2>
-      <div class="grid-2">
-        <div class="card"><strong>Move &amp; CDC data</strong><div class="chips"><span class="chip">Oracle DB</span><span class="chip">Debezium CDC</span><span class="chip">Apache Kafka</span><span class="chip">Data Pump / ETL</span></div></div>
-        <div class="card"><strong>Store &amp; model</strong><div class="chips"><span class="chip">ClickHouse</span><span class="chip">Oracle SQL</span><span class="chip">Star Schema</span><span class="chip">PostgreSQL</span></div></div>
-        <div class="card"><strong>Serve &amp; monitor</strong><div class="chips"><span class="chip">Apache Superset</span><span class="chip">Power BI</span><span class="chip">Grafana</span><span class="chip">cAdvisor</span></div></div>
-        <div class="card"><strong>Automate &amp; govern</strong><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI / Streamlit</span><span class="chip">Docker</span><span class="chip">Data Lineage</span></div></div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <h2>Let&apos;s Connect &amp; Collaborate</h2>
-      <div class="contact-grid">
-        <div class="card">
-          <p style="margin-top:0;color:var(--muted);">Open to data engineering architecture discussions, CDC/OLAP consulting, and BI collaborations.</p>
-          <div class="card" style="background:var(--surface);"><strong>Direct Contact</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">miswachee@gmail.com · Addis Ababa, Ethiopia</p></div>
-        </div>
-        <form class="card" id="contactForm">
-          <input type="text" placeholder="Your name" required />
-          <input type="text" placeholder="Role or organization" />
-          <textarea rows="4" placeholder="Message" required></textarea>
-          <button class="btn primary" type="submit" style="width:100%;justify-content:center;">Send message</button>
-        </form>
-      </div>
-    </section>
-
-    <footer class="footer-links">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">Facebook</a>
-      </div>
-      <span style="font-size:13px;color:var(--muted);">Misgana Abera Binagde · Addis Ababa</span>
-    </footer>
-  </main>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const toastEl = document.getElementById("toast");
-    function toast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
-    }
-
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      const h = document.documentElement;
-      h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
-      requestAnimationFrame(layoutBus);
-    });
-
-    let lastObjectUrl = null;
-    document.getElementById("photoInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
-      lastObjectUrl = URL.createObjectURL(file);
-      const img = document.getElementById("profileImg");
-      const fb = document.getElementById("photoFallback");
-      img.src = lastObjectUrl;
-      img.style.display = "block";
-      fb.style.display = "none";
-      toast("Photo preview loaded");
-    });
-
-    const track = document.getElementById("stageTrack");
-    const mover = document.getElementById("postMover");
-    const busBase = document.getElementById("busBase");
-    const busFlow = document.getElementById("busFlow");
-    const stageEls = [...document.querySelectorAll(".stage")];
-    const stageDesc = document.getElementById("stageDesc");
-    const mEvents = document.getElementById("mEvents");
-    const mLag = document.getElementById("mLag");
-    const mRows = document.getElementById("mRows");
-    const bCdc = document.getElementById("bCdc");
-    const bKafka = document.getElementById("bKafka");
-    const bBi = document.getElementById("bBi");
-    const tCdc = document.getElementById("tCdc");
-    const tKafka = document.getElementById("tKafka");
-    const tBi = document.getElementById("tBi");
-
-    const msgs = [
-      "01 · INGEST: Oracle 26i (ODB) source commit captured.",
-      "02 · CAPTURE: Debezium LogMiner extracted change from redo logs.",
-      "03 · STREAM: Apache Kafka partitioned and buffered event stream.",
-      "04 · STORE: ClickHouse materialized analytical rows.",
-      "05 · SERVE & MONITOR: Superset refreshed; Grafana & cAdvisor healthy."
-    ];
-
-    let activeIdx = 0;
-    let eventsCount = 1241;
-    let running = false;
-    const liveEnabled = true;
-    let lastStageIdx = -1;
-    let lastTrailAt = 0;
-    const cycleMs = 5200;
-    let startTime = performance.now();
-
-    function getCenters() {
-      const r0 = track.getBoundingClientRect();
-      return stageEls.map((el) => {
-        const r = el.getBoundingClientRect();
-        return { x: r.left + r.width / 2 - r0.left, y: r.top + r.height / 2 - r0.top };
-      });
-    }
-
-    function layoutBus() {
-      if (!busBase || !busFlow || window.innerWidth <= 900) return;
-      const pts = getCenters();
-      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-      busBase.setAttribute("d", d);
-      busFlow.setAttribute("d", d);
-    }
-
-    function selectStage(i) {
-      activeIdx = i;
-      lastStageIdx = i;
-      stageEls.forEach((el, idx) => el.classList.toggle("active", idx === i));
-      const parts = msgs[i].split(":");
-      stageDesc.innerHTML = `<strong>${parts[0]}:</strong>${parts.slice(1).join(":")}`;
-    }
-
-    stageEls.forEach((el) => el.addEventListener("click", () => selectStage(Number(el.dataset.i))));
-
-    function spawnTrail(x, y) {
-      const dot = document.createElement("div");
-      dot.className = "post-trail";
-      dot.style.left = `${x}px`;
-      dot.style.top = `${y}px`;
-      track.appendChild(dot);
-      setTimeout(() => dot.remove(), 450);
-    }
-
-    function bumpMetrics() {
-      eventsCount += 1;
-      mEvents.textContent = eventsCount.toLocaleString();
-      mLag.textContent = String(150 + Math.floor(Math.random() * 80));
-      mRows.textContent = String(4500 + Math.floor(Math.random() * 900));
-
-      const cdc = 78 + Math.floor(Math.random() * 14);
-      const kafka = 82 + Math.floor(Math.random() * 12);
-      const bi = 88 + Math.floor(Math.random() * 10);
-      if (bCdc && tCdc) { bCdc.style.width = `${cdc}%`; tCdc.textContent = `${cdc}%`; }
-      if (bKafka && tKafka) { bKafka.style.width = `${kafka}%`; tKafka.textContent = `${kafka}%`; }
-      if (bBi && tBi) { bBi.style.width = `${bi}%`; tBi.textContent = `${bi}%`; }
-    }
-
-    async function runTrace() {
-      bumpMetrics();
-      selectStage(0);
-      for (let i = 0; i < stageEls.length - 1; i++) {
-        await new Promise((r) => setTimeout(r, 340));
-        selectStage(i + 1);
-        stageEls[i + 1].classList.remove("pulse");
-        void stageEls[i + 1].offsetWidth;
-        stageEls[i + 1].classList.add("pulse");
-      }
-    }
-
-    document.getElementById("sendEventBtn").addEventListener("click", async () => {
-      if (running) return;
-      running = true;
-      startTime = performance.now();
-      try { await runTrace(); } finally { running = false; }
-    });
-
-    function tick(now) {
-      if (liveEnabled && !running && mover) {
-        const pts = getCenters();
-        const segCount = pts.length - 1;
-        const u = ((now - startTime) % cycleMs) / cycleMs;
-        const scaled = u * segCount;
-        const seg = Math.min(segCount - 1, Math.floor(scaled));
-        const localT = scaled - seg;
-        const ease = localT < 0.5 ? 2 * localT * localT : 1 - Math.pow(-2 * localT + 2, 2) / 2;
-
-        const isMobile = window.innerWidth <= 900;
-        const x = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * ease;
-        const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - (isMobile ? 0 : Math.sin(localT * Math.PI) * 16);
-        mover.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-
-        const idx = localT > 0.65 ? seg + 1 : seg;
-        if (idx !== lastStageIdx) {
-          selectStage(idx);
-          if (idx === 0) bumpMetrics();
-        }
-
-        if (now - lastTrailAt > 85) {
-          spawnTrail(x, y);
-          lastTrailAt = now;
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
-        startTime = performance.now();
-        layoutBus();
-      }
-    });
-
-    window.addEventListener("resize", layoutBus);
-    layoutBus();
-    requestAnimationFrame(tick);
-
-    document.getElementById("posterBtn").addEventListener("click", () => {
-      const c = document.createElement("canvas");
-      c.width = 1200; c.height = 630;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#f7f4ec"; ctx.fillRect(0, 0, 1200, 630);
-      ctx.fillStyle = "#efe9dc"; ctx.beginPath(); ctx.roundRect(40, 40, 1120, 550, 22); ctx.fill();
-      ctx.fillStyle = "#6b3f22"; ctx.font = "800 38px system-ui, sans-serif";
-      ctx.fillText("Misgana Abera · DEO Portfolio", 78, 120);
-      ctx.fillStyle = "#5d5349"; ctx.font = "600 20px system-ui, sans-serif";
-      ctx.fillText("Oracle → Debezium → Kafka → ClickHouse → Superset / Grafana", 78, 165);
-      const stagesShort = ["INGEST", "CDC", "STREAM", "STORE", "SERVE"];
-      stagesShort.forEach((s, i) => {
-        const x = 78 + i * 212, y = 235;
-        ctx.fillStyle = i === activeIdx ? "#6b3f22" : "#ffffff";
-        ctx.beginPath(); ctx.roundRect(x, y, 192, 130, 16); ctx.fill();
-        ctx.fillStyle = i === activeIdx ? "#ffffff" : "#1b1714";
-        ctx.font = "800 22px system-ui, sans-serif";
-        ctx.fillText(`0${i + 1} · ${s}`, x + 18, y + 72);
-      });
-      ctx.fillStyle = "#1d6f63"; ctx.font = "700 18px monospace";
-      ctx.fillText("GitHub: milkof2016-lab  |  LinkedIn  |  Facebook", 78, 520);
-      const a = document.createElement("a");
-      a.download = "misgana-pipeline-poster.png";
-      a.href = c.toDataURL("image/png");
-      a.click();
-      toast("Poster PNG downloaded");
-    });
-
-    const filterBtns = [...document.querySelectorAll(".filter-btn")];
-    const projects = [...document.querySelectorAll(".proj")];
-    const searchInput = document.getElementById("projectSearch");
-    let cat = "all";
-    function filterProjects() {
-      const q = searchInput.value.trim().toLowerCase();
-      projects.forEach((p) => {
-        const ok = (cat === "all" || p.dataset.cat === cat) && (!q || p.textContent.toLowerCase().includes(q));
-        p.style.display = ok ? "" : "none";
-      });
-    }
-    filterBtns.forEach((b) => b.addEventListener("click", () => {
-      cat = b.dataset.cat;
-      filterBtns.forEach((x) => x.classList.toggle("primary", x === b));
-      filterProjects();
-    }));
-    searchInput.addEventListener("input", filterProjects);
-
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      toast("Message preview saved locally");
-      e.target.reset();
-    });
-  </script>
-</body>
-</html>
+              <button class="
