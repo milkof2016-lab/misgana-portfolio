@@ -6,46 +6,52 @@
   <title>Misgana Abera · DEO — Data Engineering Portfolio</title>
   <style>
     :root {
-      --bg: #faf9f5;
-      --card: #f3efe6;
+      --bg: #f7f4ec;
+      --card: #efe9dc;
       --surface: #ffffff;
-      --ink: #141413;
-      --muted: #5c5a54;
-      --line: #dcd6c8;
-      --brown: #5c4028;
-      --gold: #b8963e;
-      --gold-soft: rgba(184, 150, 62, 0.22);
-      --radius: 14px;
+      --ink: #1b1714;
+      --muted: #5d5349;
+      --line: #d8cebc;
+      --accent: #6b3f22;
+      --accent-2: #c98a2e;
+      --teal: #1d6f63;
+      --glow: rgba(201, 138, 46, 0.28);
+      --radius: 16px;
     }
 
     html[data-theme="dark"] {
-      --bg: #14110e;
-      --card: #1f1a15;
-      --surface: #27211b;
-      --ink: #f4efe6;
-      --muted: #b9afa0;
-      --line: #3c3329;
-      --brown: #d4a359;
-      --gold: #e0b85c;
-      --gold-soft: rgba(224, 184, 92, 0.24);
+      --bg: #120f0d;
+      --card: #1d1713;
+      --surface: #261f19;
+      --ink: #f6f1e7;
+      --muted: #bfb3a3;
+      --line: #3b3026;
+      --accent: #e09f3e;
+      --accent-2: #f4c96b;
+      --teal: #38b29d;
+      --glow: rgba(224, 159, 62, 0.3);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(900px 420px at 12% -6%, rgba(201, 138, 46, 0.14), transparent 60%),
+        radial-gradient(760px 380px at 92% 4%, rgba(29, 111, 99, 0.11), transparent 60%),
+        var(--bg);
       color: var(--ink);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -60,81 +66,128 @@
       gap: 12px;
     }
 
-    .brand { font-weight: 800; font-size: 15px; }
-    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 13.5px; }
+    .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .live-dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 0 0 var(--teal);
+      animation: livePing 2s infinite;
+    }
+    @keyframes livePing {
+      0% { box-shadow: 0 0 0 0 rgba(29, 111, 99, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(29, 111, 99, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(29, 111, 99, 0); }
+    }
+
+    .nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
     .nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    .nav a:hover { color: var(--ink); }
+    .nav a:hover { color: var(--accent); }
 
     .btn {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
       padding: 8px 14px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
     .btn.primary {
-      background: var(--brown);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      border-color: var(--brown);
+      border: none;
     }
-    html[data-theme="dark"] .btn.primary { color: #14110e; }
+    .icon-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
 
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 72px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 76px; }
 
     .hero {
       display: grid;
-      grid-template-columns: 1.45fr 0.75fr;
+      grid-template-columns: 1.45fr 0.78fr;
       gap: 28px;
       align-items: center;
-      padding: 24px 0 36px;
+      padding: 18px 0 34px;
     }
 
     .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--teal) 14%, transparent);
+      color: var(--teal);
       font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
       margin: 0 0 12px;
       font-size: clamp(34px, 5vw, 54px);
-      line-height: 1.06;
+      line-height: 1.05;
       letter-spacing: -0.03em;
     }
-
-    .hero h1 span { color: var(--brown); }
-    .hero p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 16px; line-height: 1.62; max-width: 62ch; }
 
     .portrait {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 20px;
+      padding: 18px;
       text-align: center;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.06);
     }
 
-    .portrait-avatar {
-      width: 120px;
-      height: 120px;
+    .photo-ring {
+      width: 152px;
+      height: 152px;
       margin: 0 auto 12px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--brown), var(--gold));
-      color: #fff;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--teal), var(--accent));
+      animation: ringSpin 9s linear infinite;
+      position: relative;
+    }
+
+    @keyframes ringSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
       display: grid;
       place-items: center;
-      font-size: 38px;
-      font-weight: 800;
+      animation: ringSpin 9s linear infinite reverse;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--accent);
     }
 
     .section { margin-top: 34px; }
@@ -143,8 +196,24 @@
     .pipeline-box {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pipeline-box::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--teal), var(--accent-2), var(--accent));
+      background-size: 220% 100%;
+      animation: sheen 5s linear infinite;
+    }
+    @keyframes sheen {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
     }
 
     .pipeline-head {
@@ -156,128 +225,144 @@
       margin-bottom: 18px;
     }
 
+    .stage-track { position: relative; }
+    .bus-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+    .bus-base { fill: none; stroke: var(--line); stroke-width: 3; }
+    .bus-flow {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 3.5;
+      stroke-dasharray: 10 14;
+      animation: flowMove 1.15s linear infinite;
+    }
+    @keyframes flowMove { to { stroke-dashoffset: -48; } }
+
     .stages {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
       position: relative;
+      z-index: 2;
     }
 
     .stage {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px 12px;
+      padding: 15px 12px;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
+    .stage:hover { transform: translateY(-4px); border-color: var(--accent-2); }
     .stage.active {
-      border-color: var(--brown);
-      box-shadow: 0 0 0 3px var(--gold-soft);
-      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--glow), 0 14px 26px rgba(0,0,0,0.1);
+      transform: translateY(-5px) scale(1.02);
+    }
+    .stage.pulse { animation: pulseRing 0.7s ease; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(201, 138, 46, 0.7); }
+      100% { box-shadow: 0 0 0 22px rgba(201, 138, 46, 0); }
     }
 
-    .stage-code { font-size: 11px; font-weight: 800; color: var(--brown); }
+    .stage-code { font-size: 11px; font-weight: 800; color: var(--accent); }
     .stage-name { font-size: 15px; font-weight: 800; margin: 4px 0; }
     .stage-tools { font-size: 12px; color: var(--muted); }
+
+    .packet {
+      position: fixed;
+      width: 16px; height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #fff, var(--accent-2) 55%, var(--accent));
+      box-shadow: 0 0 0 6px var(--glow), 0 0 20px var(--accent-2);
+      pointer-events: none;
+      z-index: 999;
+      transform: translate(-50%, -50%);
+    }
+    .trail {
+      position: fixed;
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      pointer-events: none;
+      z-index: 998;
+      transform: translate(-50%, -50%);
+      animation: trailFade 0.45s ease forwards;
+    }
+    @keyframes trailFade {
+      from { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(0.15); }
+    }
 
     .telemetry {
       margin-top: 16px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 15px 16px;
     }
 
-    .telemetry-line { font-size: 13.5px; margin-bottom: 12px; }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .metric {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    .metric { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
     .metric .lbl { font-size: 11.5px; color: var(--muted); }
     .metric .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
 
     .bars { margin-top: 14px; display: grid; gap: 10px; }
     .bar-row { display: grid; grid-template-columns: 160px 1fr 48px; align-items: center; gap: 10px; font-size: 12.5px; }
     .bar-track { height: 9px; background: var(--card); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--brown), var(--gold)); width: 80%; transition: width 0.5s ease; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--teal)); transition: width 0.5s ease; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; }
 
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .search {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      margin-bottom: 14px;
-      font-size: 14px;
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      margin-bottom: 14px; font-size: 14px;
     }
 
     .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; }
     .contact-grid input, .contact-grid textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      margin-bottom: 10px;
-      font-family: inherit;
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      margin-bottom: 10px; font-family: inherit;
     }
 
     .footer-links {
-      margin-top: 38px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
+      margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
     }
 
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 1200;
+      background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 13px; opacity: 0; transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
     @media (max-width: 900px) {
-      .hero, .grid-3, .grid-2, .metrics, .contact-grid { grid-template-columns: 1fr; }
-      .stages { grid-template-columns: 1fr; }
+      .bus-svg { display: none; }
+      .hero, .grid-3, .grid-2, .metrics, .contact-grid, .stages { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">Misgana Abera · DEO</div>
+      <div class="brand"><span class="live-dot"></span> Misgana Abera · DEO</div>
       <nav class="nav">
         <a href="#pipeline">Pipeline</a>
         <a href="#projects">Projects</a>
@@ -287,6 +372,11 @@
       </nav>
       <div style="display:flex;gap:8px;align-items:center;">
         <button class="btn" id="themeBtn" type="button">Light / dark</button>
+        <button class="btn icon-btn" id="posterBtn" type="button" title="Download Poster PNG" aria-label="Download Poster PNG">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 4v4h10V6H7zm0 7v2h6v-2H7zm0 4v2h10v-2H7z"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -309,9 +399,18 @@
       </div>
 
       <aside class="portrait">
-        <div class="portrait-avatar">MA</div>
+        <div class="photo-ring">
+          <div class="photo-inner" id="photoBox">
+            <img id="profileImg" src="avatar.jpg" alt="Misgana Abera Binagde" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';" />
+            <div class="photo-fallback" id="photoFallback" style="display:none;">MA</div>
+          </div>
+        </div>
         <div style="font-weight:800;">Misgana Abera Binagde</div>
-        <div style="font-size:13px;color:var(--muted);">Data Engineering &amp; Operations</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Data Engineering &amp; Operations</div>
+        <label class="btn" style="cursor:pointer;justify-content:center;width:100%;">
+          Preview photo
+          <input type="file" id="photoInput" accept="image/*" hidden />
+        </label>
       </aside>
     </section>
 
@@ -322,41 +421,28 @@
             <h2 style="margin:0;">Follow an event through my stack</h2>
             <div style="font-size:13.5px;color:var(--muted);">Click any stage or &ldquo;Send an event&rdquo; to trace INGEST → CDC → STREAM → STORE → SERVE &amp; MONITOR</div>
           </div>
-          <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn primary" id="sendEventBtn" type="button">Send an event</button>
+            <button class="btn" id="burstBtn" type="button">Burst (3x)</button>
+          </div>
         </div>
 
-        <div class="stages" id="stages">
-          <div class="stage active" data-i="0">
-            <div class="stage-code">01 · INGEST</div>
-            <div class="stage-name">INGEST</div>
-            <div class="stage-tools">Oracle 26i (ODB)</div>
-          </div>
-          <div class="stage" data-i="1">
-            <div class="stage-code">02 · CAPTURE</div>
-            <div class="stage-name">CDC</div>
-            <div class="stage-tools">Debezium LogMiner</div>
-          </div>
-          <div class="stage" data-i="2">
-            <div class="stage-code">03 · STREAM</div>
-            <div class="stage-name">STREAM</div>
-            <div class="stage-tools">Apache Kafka</div>
-          </div>
-          <div class="stage" data-i="3">
-            <div class="stage-code">04 · MATERIALIZE</div>
-            <div class="stage-name">STORE</div>
-            <div class="stage-tools">ClickHouse</div>
-          </div>
-          <div class="stage" data-i="4">
-            <div class="stage-code">05 · BI &amp; TELEMETRY</div>
-            <div class="stage-name">SERVE &amp; MONITOR</div>
-            <div class="stage-tools">Superset · Grafana · cAdvisor</div>
+        <div class="stage-track" id="stageTrack">
+          <svg class="bus-svg" aria-hidden="true">
+            <path class="bus-base" id="busBase" d=""></path>
+            <path class="bus-flow" id="busFlow" d=""></path>
+          </svg>
+          <div class="stages" id="stages">
+            <div class="stage active" data-i="0"><div class="stage-code">01 · INGEST</div><div class="stage-name">INGEST</div><div class="stage-tools">Oracle 26i (ODB)</div></div>
+            <div class="stage" data-i="1"><div class="stage-code">02 · CAPTURE</div><div class="stage-name">CDC</div><div class="stage-tools">Debezium LogMiner</div></div>
+            <div class="stage" data-i="2"><div class="stage-code">03 · STREAM</div><div class="stage-name">STREAM</div><div class="stage-tools">Apache Kafka</div></div>
+            <div class="stage" data-i="3"><div class="stage-code">04 · MATERIALIZE</div><div class="stage-name">STORE</div><div class="stage-tools">ClickHouse</div></div>
+            <div class="stage" data-i="4"><div class="stage-code">05 · BI &amp; TELEMETRY</div><div class="stage-name">SERVE &amp; MONITOR</div><div class="stage-tools">Superset · Grafana · cAdvisor</div></div>
           </div>
         </div>
 
         <div class="telemetry">
-          <div class="telemetry-line" id="stageDesc">
-            <strong>01 · INGEST:</strong> Oracle 26i (ODB) source commit captured.
-          </div>
+          <div id="stageDesc"><strong>01 · INGEST:</strong> Oracle 26i (ODB) source commit captured.</div>
           <div class="metrics">
             <div class="metric"><div class="lbl">Events Traced</div><div class="val" id="mEvents">1,241</div></div>
             <div class="metric"><div class="lbl">CDC Lag (ms)</div><div class="val" id="mLag">219</div></div>
@@ -382,161 +468,7 @@
       </div>
       <input class="search" id="projectSearch" type="search" placeholder="Search projects..." />
       <div class="grid-3" id="projectGrid">
-        <article class="card proj" data-cat="cdc">
-          <div class="chip">CDC &amp; Streaming</div>
-          <h3>Oracle → Kafka → ClickHouse CDC</h3>
-          <p style="color:var(--muted);font-size:14px;">Containerized real-time pipeline using Debezium, Kafka (KRaft), ClickHouse, Grafana, and cAdvisor.</p>
-        </article>
-        <article class="card proj" data-cat="sql">
-          <div class="chip">Oracle SQL</div>
-          <h3>Core Banking &amp; Regulatory Views</h3>
-          <p style="color:var(--muted);font-size:14px;">Structured Oracle SQL views, RTGS summaries, and post-ETL reconciliation queries for banking reporting.</p>
-        </article>
-        <article class="card proj" data-cat="bi">
-          <div class="chip">BI &amp; Catalog</div>
-          <h3>Data Dictionary &amp; Ops Portals</h3>
-          <p style="color:var(--muted);font-size:14px;">Apache Superset, Power BI star schemas, FastAPI metadata services, and Streamlit operational trackers.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <h2>Technologies &amp; Expertise</h2>
-      <div class="grid-2">
-        <div class="card">
-          <strong>Move &amp; CDC data</strong>
-          <div class="chips"><span class="chip">Oracle DB</span><span class="chip">Debezium CDC</span><span class="chip">Apache Kafka</span><span class="chip">Data Pump / ETL</span></div>
-        </div>
-        <div class="card">
-          <strong>Store &amp; model</strong>
-          <div class="chips"><span class="chip">ClickHouse</span><span class="chip">Oracle SQL</span><span class="chip">Star Schema</span><span class="chip">PostgreSQL</span></div>
-        </div>
-        <div class="card">
-          <strong>Serve &amp; monitor</strong>
-          <div class="chips"><span class="chip">Apache Superset</span><span class="chip">Power BI</span><span class="chip">Grafana</span><span class="chip">cAdvisor</span></div>
-        </div>
-        <div class="card">
-          <strong>Automate &amp; govern</strong>
-          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI / Streamlit</span><span class="chip">Docker</span><span class="chip">Data Lineage</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="education">
-      <h2>Academic Background</h2>
-      <div class="grid-2">
-        <div class="card">
-          <strong>Data Engineering &amp; Operations Experience</strong>
-          <p style="color:var(--muted);margin:6px 0 0;">Banking ETL, Standby Monitoring, Metadata Catalog &amp; BI Delivery.</p>
-        </div>
-        <div class="card">
-          <strong>Computing &amp; Analytics Foundation</strong>
-          <p style="color:var(--muted);margin:6px 0 0;">Database systems, SQL warehousing, Python automation, and executive reporting.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <h2>Let&apos;s Connect &amp; Collaborate</h2>
-      <div class="contact-grid">
-        <div class="card">
-          <p style="margin-top:0;color:var(--muted);">Open to data engineering architecture discussions, CDC/OLAP consulting, and BI collaborations.</p>
-          <div class="card" style="background:var(--surface);">
-            <strong>Recent Note</strong>
-            <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">Static portfolio hosted on GitHub Pages; form preview runs locally.</p>
-          </div>
-        </div>
-        <form class="card" id="contactForm">
-          <input type="text" placeholder="Your name" required />
-          <input type="text" placeholder="Role or organization" />
-          <textarea rows="4" placeholder="Message" required></textarea>
-          <button class="btn primary" type="submit" style="width:100%;justify-content:center;">Send message</button>
-        </form>
-      </div>
-    </section>
-
-    <footer class="footer-links">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="https://github.com/milkof2016-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3B3rlfE03VSYGYBVJ9GU1v9A%3D%3D" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="https://www.facebook.com/share/1MfF5VE52f/" target="_blank" rel="noopener noreferrer">Facebook</a>
-      </div>
-      <span style="font-size:13px;color:var(--muted);">Misgana Abera Binagde · Addis Ababa</span>
-    </footer>
-  </main>
-
-  <script>
-    const themeBtn = document.getElementById("themeBtn");
-    themeBtn.addEventListener("click", () => {
-      const html = document.documentElement;
-      html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-    });
-
-    const stageMessages = [
-      "01 · INGEST: Oracle 26i (ODB) source commit captured.",
-      "02 · CAPTURE: Debezium LogMiner extracted change from redo logs.",
-      "03 · STREAM: Apache Kafka partitioned and buffered event stream.",
-      "04 · STORE: ClickHouse materialized analytical rows.",
-      "05 · SERVE & MONITOR: Superset refreshed; Grafana & cAdvisor healthy."
-    ];
-
-    const stageEls = [...document.querySelectorAll(".stage")];
-    const stageDesc = document.getElementById("stageDesc");
-    const mEvents = document.getElementById("mEvents");
-    const mLag = document.getElementById("mLag");
-    const mRows = document.getElementById("mRows");
-
-    let eventsCount = 1241;
-    let animating = false;
-
-    function activateStage(i) {
-      stageEls.forEach((el, idx) => el.classList.toggle("active", idx === i));
-      stageDesc.innerHTML = `<strong>${stageMessages[i].split(":")[0]}:</strong>${stageMessages[i].split(":").slice(1).join(":")}`;
-    }
-
-    stageEls.forEach((el) => el.addEventListener("click", () => activateStage(Number(el.dataset.i))));
-
-    document.getElementById("sendEventBtn").addEventListener("click", async () => {
-      if (animating) return;
-      animating = true;
-      eventsCount += 1;
-      mEvents.textContent = eventsCount.toLocaleString();
-      mLag.textContent = String(155 + Math.floor(Math.random() * 75));
-      mRows.textContent = String(4500 + Math.floor(Math.random() * 900));
-
-      for (let i = 0; i < stageEls.length; i++) {
-        activateStage(i);
-        await new Promise((r) => setTimeout(r, 380));
-      }
-      animating = false;
-    });
-
-    const filterBtns = [...document.querySelectorAll(".filter-btn")];
-    const projects = [...document.querySelectorAll(".proj")];
-    const searchInput = document.getElementById("projectSearch");
-    let currentCat = "all";
-
-    function applyFilters() {
-      const q = searchInput.value.trim().toLowerCase();
-      projects.forEach((p) => {
-        const matchCat = currentCat === "all" || p.dataset.cat === currentCat;
-        const matchText = !q || p.textContent.toLowerCase().includes(q);
-        p.style.display = matchCat && matchText ? "" : "none";
-      });
-    }
-
-    filterBtns.forEach((btn) => btn.addEventListener("click", () => {
-      currentCat = btn.dataset.cat;
-      filterBtns.forEach((b) => b.classList.toggle("primary", b === btn));
-      applyFilters();
-    }));
-    searchInput.addEventListener("input", applyFilters);
-
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      alert("Local preview: message noted.");
-      e.target.reset();
-    });
-  </script>
-</body>
-</html>
+        <article class="card proj" data-cat="cdc"><div class="chip">CDC &amp; Streaming</div><h3>Oracle → Kafka → ClickHouse CDC</h3><p style="color:var(--muted);font-size:14px;">Containerized real-time pipeline using Debezium, Kafka (KRaft), ClickHouse, Grafana, and cAdvisor.</p></article>
+        <article class="card proj" data-cat="sql"><div class="chip">Oracle SQL</div><h3>Core Banking &amp; Regulatory Views</h3><p style="color:var(--muted);font-size:14px;">Structured Oracle SQL views, RTGS summaries, and post-ETL reconciliation queries for banking reporting.</p></article>
+        <article class="card proj" data-cat="bi"><div class="chip">BI &amp; Catalog</div><h3>Data Dictionary &amp; Ops Portals</h3><p style="color:var(--muted);font-size:14px;">Apache Superset, Power BI star schemas, FastAPI metadata services, and Streamlit operational trackers.</p></article>
+      
