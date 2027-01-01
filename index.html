@@ -138,6 +138,26 @@
       box-shadow: 0 0 0 3px var(--glow);
     }
 
+  
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .wrap { padding: 18px 14px 68px; }
+    @media (max-width: 900px) {
+      .topbar-inner { padding: 10px 12px; gap: 8px; }
+      .nav { gap: 10px; font-size: 12.5px; }
+      .hero-stage { grid-template-columns: 1fr; gap: 16px; }
+      .hero-right { position: static; grid-template-columns: 1fr; gap: 14px; }
+      .pipeline-box { padding: 14px; border-radius: 16px; }
+      .stage-track { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: stretch; }
+      .bus-svg { display: block; position: relative; width: 28px; height: auto; min-height: 100%; }
+      .stages { grid-template-columns: 1fr; gap: 8px; }
+      .stage { padding: 10px 12px; }
+      .post-mover { width: 28px; height: 28px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .grid-3, .grid-2, .contact-grid { grid-template-columns: 1fr; gap: 12px; }
+      .rta-row { grid-template-columns: 78px 1fr 40px; font-size: 11.5px; gap: 6px; }
+      .btn { min-height: 36px; }
+    }
+
   </style>
 </head>
 <body id="home">
@@ -347,11 +367,11 @@
       const eventsEl = document.getElementById("mEvents");
 
       const stageMsgs = [
-        "<strong>01 ? INGEST (Source):</strong> Oracle 26i (ODB) commit captured.",
-        "<strong>02 ? CDC:</strong> Debezium LogMiner extracted row delta.",
-        "<strong>03 ? STREAM:</strong> Apache Kafka ordered partition stream.",
-        "<strong>04 ? STORE:</strong> ClickHouse materialized corridor mart.",
-        "<strong>05 ? SERVE (Superset):</strong> Live RTA bar chart &amp; dashboards synced."
+        "<strong>01  ? INGEST (Source):</strong> Oracle 26i (ODB) commit captured.",
+        "<strong>02  ? CDC:</strong> Debezium LogMiner extracted row delta.",
+        "<strong>03  ? STREAM:</strong> Apache Kafka ordered partition stream.",
+        "<strong>04  ? STORE:</strong> ClickHouse materialized corridor mart.",
+        "<strong>05  ? SERVE (Superset):</strong> Live RTA bar chart &amp; dashboards synced."
       ];
 
       let speedMult = 1;
@@ -371,22 +391,13 @@
       }
 
       function layoutBus() {
-        if (!busBase || !busFlow || window.innerWidth <= 900) return;
+        if (!busBase || !busFlow) return;
         const pts = centers();
         if (pts.length < 2) return;
         const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
         busBase.setAttribute("d", d);
         busFlow.setAttribute("d", d);
       }
-
-      function highlightStage(i) {
-        stageEls.forEach((el, k) => {
-          el.classList.toggle("active", k === i);
-          el.classList.toggle("flow-lit", k <= i);
-        });
-        if (descEl && stageMsgs[i]) descEl.innerHTML = stageMsgs[i];
-      }
-
       function spawnTrail(x, y) {
         if (!track) return;
         const dot = document.createElement("div");
@@ -396,13 +407,11 @@
         track.appendChild(dot);
         setTimeout(() => dot.remove(), 450);
       }
-
       function tick(now) {
         const dt = Math.min(80, now - lastNow);
         lastNow = now;
         virtualMs += dt * speedMult;
-
-        if (mover && stageEls.length > 1 && window.innerWidth > 900) {
+        if (mover && stageEls.length > 1) {
           const pts = centers();
           const segs = pts.length - 1;
           const u = (virtualMs % baseCycleMs) / baseCycleMs;
@@ -410,22 +419,16 @@
           const seg = Math.min(segs - 1, Math.floor(scaled));
           const t = scaled - seg;
           const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-
+          const arc = window.innerWidth > 900 ? Math.sin(t * Math.PI) * 14 : 0;
           const x = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * ease;
-          const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - Math.sin(t * Math.PI) * 14;
+          const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * ease - arc;
           mover.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-
           const st = t > 0.7 ? seg + 1 : seg;
-          if (st !== lastStage) {
-            lastStage = st;
-            highlightStage(st);
-          }
-          if (now - lastTrail > (speedMult > 1.5 ? 45 : 85)) {
-            spawnTrail(x, y);
-            lastTrail = now;
-          }
+          if (st !== lastStage) { lastStage = st; highlightStage(st); }
+          if (now - lastTrail > (speedMult > 1.5 ? 45 : 95)) { spawnTrail(x, y); lastTrail = now; }
         }
         requestAnimationFrame(tick);
+      }
       }
 
       stageEls.forEach((el, i) => {
