@@ -1769,5 +1769,49 @@
     })();
   </script>
 
+
+  <script>
+    (function () {
+      function cleanCorridorText() {
+        const sub = document.getElementById("rtaSub");
+        if (sub) {
+          const walker = document.createTreeWalker(sub, NodeFilter.SHOW_TEXT);
+          const nodes = [];
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+          nodes.forEach((n) => {
+            if (!n.nodeValue) return;
+            n.nodeValue = n.nodeValue
+              .replace(/\s*\?\s*/g, " ? ")
+              .replace(/^[\s?]+|[\s?]+$/g, "");
+          });
+        }
+
+        const bodyWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const bodyNodes = [];
+        while (bodyWalker.nextNode()) bodyNodes.push(bodyWalker.currentNode);
+        bodyNodes.forEach((n) => {
+          const el = n.parentElement;
+          if (!el || ["SCRIPT", "STYLE", "CODE", "PRE", "A"].includes(el.tagName)) return;
+          if (!n.nodeValue) return;
+          if (n.nodeValue.includes("Regional corridor status") || n.nodeValue.includes("Simulated feed") || n.nodeValue.includes("EAT")) {
+            n.nodeValue = n.nodeValue
+              .replace(/\s*\?\s*/g, " ? ")
+              .replace(/\s*?\s*$/g, "");
+          }
+        });
+      }
+
+      cleanCorridorText();
+      const target = document.getElementById("rtaSub") || document.getElementById("rtaChart");
+      if (target) {
+        new MutationObserver(cleanCorridorText).observe(target, {
+          childList: true,
+          subtree: true,
+          characterData: true
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>
